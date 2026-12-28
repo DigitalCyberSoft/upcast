@@ -27,7 +27,10 @@ Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
   damaged download is flagged.
 - **Playback everywhere.**
   - A phone and browser web app at `/app/`.
-  - An Android TV app (see [tools/upcast-tv](tools/upcast-tv/README.md)).
+  - An Android TV app:
+    [download it](https://github.com/DigitalCyberSoft/upcast/releases/download/tv-app/upcast-tv.apk)
+    from GitHub, which is also where it gets its updates (see
+    [tools/upcast-tv](tools/upcast-tv/README.md)).
   - Native casting to Chromecast and Google TV.
 - **Streaming that fits the device.** Plays the original file directly when the
   device can decode it. Otherwise it streams HLS: it copies the video when the

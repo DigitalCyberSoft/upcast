@@ -10,6 +10,8 @@ public class AppBridge {
     private final MainActivity act;
     AppBridge(MainActivity act) { this.act = act; }
     @JavascriptInterface public void downloadUpdate() { act.requestDownloadUpdate(); }
+    // The newest app there is, for Settings (Updates.newest): {name, newer, from}, "" when unknown.
+    @JavascriptInterface public String newestApp() { return act.updates.newest(); }
     // Hold the screen on while the receiver's player plays (a lease it renews; see
     // MainActivity.setKeepAwake). Feature-detected by the receiver: older apps lack it.
     @JavascriptInterface public void keepAwake(boolean on) { act.setKeepAwake(on); }

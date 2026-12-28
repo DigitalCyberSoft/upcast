@@ -35,12 +35,12 @@ var upcastApk []byte
 // It MUST match android:versionName in tools/upcast-tv/AndroidManifest.xml (bump
 // both together and rebuild the APK). The running app reports its own versionName
 // as ?apkv=; the receiver Settings tab compares the two to flag an outdated app.
-const ApkVersion = "1.9"
+const ApkVersion = "1.10"
 
 // ApkVersionCode is the app's android:versionCode, kept in sync with
 // tools/upcast-tv/AndroidManifest.xml (TestApkVersionMatchesManifest). The TV app
-// updates itself from the server offering the highest one.
-const ApkVersionCode = 10
+// updates itself from GitHub, or from a server that offers a higher one.
+const ApkVersionCode = 11
 
 // GetApk serves the Android TV APK at /get.apk for sideloading.
 func (ks *KeystoneServer) GetApk(w http.ResponseWriter, r *http.Request) {

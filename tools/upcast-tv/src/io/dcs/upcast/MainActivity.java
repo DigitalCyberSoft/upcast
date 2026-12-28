@@ -35,6 +35,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.DatagramPacket;
 import java.net.HttpURLConnection;
@@ -75,47 +76,48 @@ public class MainActivity extends Activity {
     static final String K_PEERS = "peers";
     static final String K_PAGE = "page_prefs"; // the receiver page's settings (AppBridge.prefs)
 
-    // ---------- newest server: the receiver and the app come from whichever serves the latest ----------
-    // GET /app-version on each server: {receiverCommit (unix time of the receiver it serves),
-    // apkVersionCode}. A server too old to answer counts as commit 0, so any newer one wins.
-    final Map<String, long[]> peerVer = new java.util.HashMap<>();  // ip -> {receiverCommit, apkVersionCode}
-    static long[] fetchVersion(String ip) {
+    // ---------- newest server: the receiver comes from whichever serves the latest ----------
+    // GET /app-version on each server: receiverCommit, the unix time of the receiver it serves, and
+    // the app it offers (kept in updates). A server too old to answer counts as commit 0, so any
+    // newer one wins.
+    Updates updates;
+    static String apkOn(String ip) { return "http://" + ip + ":" + PORT + "/get.apk"; }
+    Long fetchVersion(String ip) {
         HttpURLConnection c = null;
         try {
             c = (HttpURLConnection) new URL("http://" + ip + ":" + PORT + "/app-version?keystoneId=receiver&keystoneVersion=2").openConnection();
             c.setConnectTimeout(1500);
             c.setReadTimeout(1500);
-            if (c.getResponseCode() != 200) return new long[]{0, 0};   // reachable, predates /app-version
+            if (c.getResponseCode() != 200) return 0L;   // reachable, predates /app-version
             InputStream in = c.getInputStream();
             byte[] buf = new byte[4096]; int n, tot = 0;
             while ((n = in.read(buf, tot, buf.length - tot)) > 0 && tot < buf.length) tot += n;
             JSONObject j = new JSONObject(new String(buf, 0, tot));
-            return new long[]{j.optLong("receiverCommit", 0), j.optLong("apkVersionCode", 0)};
+            updates.offer(apkOn(ip), j.optLong("apkVersionCode"), j.optString("apkVersion"));
+            return j.optLong("receiverCommit", 0);
         } catch (Exception e) {
+            updates.offer(apkOn(ip), 0, "");
             return null;  // not reachable
         } finally {
             if (c != null) c.disconnect();
         }
     }
     // Versions of every ip, fetched in parallel (one dead address costs at most the timeout).
-    Map<String, long[]> fetchVersions(List<String> ips) {
-        final Map<String, long[]> out = new LinkedHashMap<>();
+    Map<String, Long> fetchVersions(List<String> ips) {
+        final Map<String, Long> out = new LinkedHashMap<>();
         List<Thread> ts = new ArrayList<>();
         for (final String ip : ips) {
-            Thread t = new Thread(() -> { long[] v = fetchVersion(ip); synchronized (out) { if (v != null) out.put(ip, v); } });
+            Thread t = new Thread(() -> { Long v = fetchVersion(ip); synchronized (out) { if (v != null) out.put(ip, v); } });
             ts.add(t); t.start();
         }
         for (Thread t : ts) { try { t.join(2000); } catch (InterruptedException e) {} }
-        synchronized (out) {
-            synchronized (peerVer) { peerVer.putAll(out); }
-            return new LinkedHashMap<>(out);
-        }
+        synchronized (out) { return new LinkedHashMap<>(out); }
     }
     // The reachable server serving the newest receiver; prefer (the saved one) wins a tie.
-    static String newest(Map<String, long[]> vers, String prefer) {
+    static String newest(Map<String, Long> vers, String prefer) {
         String best = null; long bestC = -1;
-        if (prefer != null && vers.containsKey(prefer)) { best = prefer; bestC = vers.get(prefer)[0]; }
-        for (Map.Entry<String, long[]> e : vers.entrySet()) if (e.getValue()[0] > bestC) { best = e.getKey(); bestC = e.getValue()[0]; }
+        if (prefer != null && vers.containsKey(prefer)) { best = prefer; bestC = vers.get(prefer); }
+        for (Map.Entry<String, Long> e : vers.entrySet()) if (e.getValue() > bestC) { best = e.getKey(); bestC = e.getValue(); }
         return best;
     }
     String nameOf(String ip) { synchronized (peerSeen) { Object[] v = peerSeen.get(ip); return v != null ? (String) v[0] : ip; } }
@@ -173,7 +175,8 @@ public class MainActivity extends Activity {
             }
             List<String> ips;
             synchronized (peerSeen) { ips = new ArrayList<>(peerSeen.keySet()); }
-            final Map<String, long[]> vers = fetchVersions(ips);
+            new Thread(() -> updates.askGithubIfDue()).start();   // of its own: without internet it can take a while
+            final Map<String, Long> vers = fetchVersions(ips);
             final String best = newest(vers, curIp);
             final String now = peersJson(false);
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(K_PEERS, peersJson(true)).apply();
@@ -205,6 +208,7 @@ public class MainActivity extends Activity {
         WebView.setWebContentsDebuggingEnabled(true);
         loadPeers();
         SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+        updates = new Updates(p, versionCode());
         final String ip = p.getString(K_IP, null);
         final String name = p.getString(K_NAME, "");
         message("Connecting...");
@@ -499,42 +503,50 @@ public class MainActivity extends Activity {
     }
 
     // ---------- update: download the latest APK onto THIS device ----------
-    // Called from the receiver via window.UpcastApp.downloadUpdate() (see AppBridge). Downloads
-    // /get.apk to app storage on a background thread, then launches the system package installer
-    // via UpdateProvider (a content:// URI - the installer rejects file:// on API 24+). This
-    // downloads AND installs in one press instead of only dropping a notification. A background
-    // Thread + lambdas are used (no BroadcastReceiver): a nested receiver class trips build-tools
-    // 34's r8 internal NPE, but a top-level provider + lambda runnables dex cleanly.
+    // Called from the receiver via window.UpcastApp.downloadUpdate() (see AppBridge). Gets the newest
+    // app (Updates: GitHub, or a server) into app storage on a background thread, then opens the
+    // system package installer via UpdateProvider (a content:// URI - the installer rejects file://
+    // on API 24+). This downloads AND installs in one press instead of only dropping a notification.
+    // A background Thread + lambdas are used (no BroadcastReceiver): a nested receiver class trips
+    // build-tools 34's r8 internal NPE, but a top-level provider + lambda runnables dex cleanly.
+    long versionCode() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+    }
     void requestDownloadUpdate() { ui.post(() -> doDownloadUpdate()); }
     void doDownloadUpdate() {
-        if (curIp == null || curIp.isEmpty()) { toast("Not connected"); return; }
         toast("Downloading update...");
-        // From the server offering the newest app (highest versionCode); this one on a tie.
-        String from = curIp; long bestCode = -1;
-        synchronized (peerVer) {
-            if (peerVer.containsKey(curIp)) bestCode = peerVer.get(curIp)[1];
-            for (Map.Entry<String, long[]> e : peerVer.entrySet()) if (e.getValue()[1] > bestCode) { from = e.getKey(); bestCode = e.getValue()[1]; }
-        }
-        final String url = "http://" + from + ":" + PORT + "/get.apk";
         new Thread(() -> {
             File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
             if (dir == null) { ui.post(() -> toast("No storage for update")); return; }
             File out = new File(dir, "upcast-tv.apk");
-            try {
-                HttpURLConnection cn = (HttpURLConnection) new URL(url).openConnection();
-                cn.setConnectTimeout(15000); cn.setReadTimeout(60000); cn.setInstanceFollowRedirects(true);
-                int code = cn.getResponseCode();
-                if (code != 200) { cn.disconnect(); ui.post(() -> toast("Update failed: HTTP " + code)); return; }
-                InputStream in = cn.getInputStream();
-                FileOutputStream fo = new FileOutputStream(out);
+            updates.askGithub();
+            String failed = "nothing newer than this app was found";
+            for (String url : updates.sources()) {
+                try {
+                    download(url, out);
+                    ui.post(() -> promptInstall(out));
+                    return;
+                } catch (Exception e) {   // the next place may still have it
+                    failed = Uri.parse(url).getHost() + ": " + e.getMessage();
+                    android.util.Log.w("Upcast", "no update from " + url, e);
+                }
+            }
+            final String why = failed;
+            ui.post(() -> toast("Update failed: " + why));
+        }).start();
+    }
+    static void download(String url, File out) throws IOException {
+        HttpURLConnection cn = (HttpURLConnection) new URL(url).openConnection();
+        try {
+            cn.setConnectTimeout(15000); cn.setReadTimeout(60000);
+            if (cn.getResponseCode() != 200) throw new IOException("HTTP " + cn.getResponseCode());
+            try (InputStream in = cn.getInputStream(); FileOutputStream fo = new FileOutputStream(out)) {
                 byte[] buf = new byte[65536]; int n;
                 while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
-                fo.flush(); fo.close(); in.close(); cn.disconnect();
-                ui.post(() -> promptInstall(out));
-            } catch (Exception e) {
-                ui.post(() -> toast("Update failed: " + e.getMessage()));
             }
-        }).start();
+        } finally {
+            cn.disconnect();
+        }
     }
     // Launch the system installer for the downloaded APK. On O+ the app must first hold the
     // per-app "install unknown apps" permission; if it does not, send the user to that toggle

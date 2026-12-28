@@ -2460,11 +2460,15 @@
     // older app that predates version reporting (isApp but no apkv). In a plain browser/mock
     // (no ?app=1) there is no installed app, so just note the latest available.
     var latestApk = (typeof UPCAST_APK_VER === 'string' && UPCAST_APK_VER) ? UPCAST_APK_VER : '';
+    // From 1.10 on the app looks for its update itself, on GitHub and on every server.
+    var found = null;
+    try { if (window.UpcastApp && typeof window.UpcastApp.newestApp === 'function') found = JSON.parse(window.UpcastApp.newestApp() || 'null'); } catch (e) { blog('settings', 'newestApp failed: ' + e); }
+    if (found) latestApk = found.name;
     var appVer, appNote, appWarn = false;
     if (isApp) {
       appVer = apkv ? ('v' + apkv) : 'v?';
       if (!latestApk) appNote = 'installed';
-      else if (apkv && apkv === latestApk) appNote = 'up to date';
+      else if (found ? !found.newer : (apkv && apkv === latestApk)) appNote = 'up to date';
       else { appNote = 'Update available (v' + latestApk + ')'; appWarn = true; }
     } else { appVer = 'browser'; appNote = latestApk ? ('app v' + latestApk + ' available') : ''; }
     var box = document.createElement('div'); box.className = 'set-versions';
@@ -2508,7 +2512,7 @@
       '<div class="set-qr-h">' + (canDownload ? 'Update the Upcast app' : 'Get the Upcast app') + (latestApk ? (' v' + esc(latestApk)) : '') + '</div>' +
       (canDownload ?
         ('<div class="set-apk-dl"><span class="ic">&#8681;</span>Download &amp; install on this TV</div>' +
-         '<div class="set-qr-cap">Press <b>OK</b> to update this TV now. You may be asked once to allow installs from Upcast.</div>' +
+         '<div class="set-qr-cap">Press <b>OK</b> to update this TV now' + (found && found.from === 'GitHub' ? ', from GitHub' : '') + '. You may be asked once to allow installs from Upcast.</div>' +
          '<div class="set-apk-alt">or install on another device</div>' +
          '<img class="set-qr-img small" src="' + BASE + '/get.apk/qr?' + AUTH + '&_=' + Date.now() + '" alt="APK download QR">' +
          '<div class="set-qr-id">' + esc(BASE + '/get.apk') + '</div>')

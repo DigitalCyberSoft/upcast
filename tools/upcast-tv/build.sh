@@ -12,6 +12,9 @@
 # Signed with your own key: UPCAST_KEYSTORE, or ~/.config/upcast/tv-signing.p12, made on the first
 # run together with its password file. Keep both, and never commit them: a TV takes an update only
 # when it is signed with the same key.
+# An app that had another key before: put that one next to it as tv-old.keystore (+ .pass), and the
+# handover made with "apksigner rotate" as tv-signing.lineage. A TV with the older app then takes the
+# update too. Android before 9 does not know handovers, and keeps checking the old key.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -62,6 +65,8 @@ mkdir -p "$WORK/classes"
 
 # 4. add classes.dex into the APK, align, sign
 KS="${UPCAST_KEYSTORE:-$HOME/.config/upcast/tv-signing.p12}"
+OLD="$(dirname "$KS")/tv-old.keystore"
+LINEAGE="$(dirname "$KS")/tv-signing.lineage"
 if [ ! -f "$KS" ]; then
   ( umask 077; mkdir -p "$(dirname "$KS")"
     head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' > "$KS.pass"
@@ -69,11 +74,13 @@ if [ ! -f "$KS" ]; then
       -alias upcast -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Upcast TV app" )
   echo "made a signing key: $KS (keep it, with $KS.pass)"
 fi
+SIGN=(--ks "$KS" --ks-pass "file:$KS.pass" --ks-key-alias upcast)
+if [ -f "$LINEAGE" ]; then
+  SIGN=(--ks "$OLD" --ks-pass "file:$OLD.pass" --next-signer "${SIGN[@]}" --lineage "$LINEAGE" --rotation-min-sdk-version 28)
+fi
 ( cd "$WORK" && zip -qj base.apk classes.dex )
 "$BT/zipalign" -f 4 "$WORK/base.apk" "$WORK/aligned.apk"
-"$BT/apksigner" sign --v4-signing-enabled false \
-  --ks "$KS" --ks-pass "file:$KS.pass" --ks-key-alias upcast \
-  --out "$OUT" "$WORK/aligned.apk"
+"$BT/apksigner" sign --v4-signing-enabled false "${SIGN[@]}" --out "$OUT" "$WORK/aligned.apk"
 
 echo "built -> $OUT ($(stat -c%s "$OUT") bytes)"
 "$BT/aapt2" dump badging "$OUT" 2>/dev/null | grep -E "^package:|launchable-activity:|sdkVersion:|targetSdkVersion:" || true

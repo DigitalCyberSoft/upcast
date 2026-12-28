@@ -44,6 +44,9 @@ type CastSession struct {
 	// buildTracks; flipped by SetSubtitles).
 	subtitleTrackID int
 	subtitlesActive bool
+	// subtitlesOff is set while the viewer has the subtitles of this film turned
+	// off. The track they had stays selected, for the toggle to come back to.
+	subtitlesOff bool
 
 	// Per-device media-profile cache (refs #47): the eureka probe runs once
 	// per device, not per load.
@@ -757,7 +760,7 @@ func (cs *CastSession) LoadMedia(mediaURL string, metadata *media.MediaMetadata,
 func (cs *CastSession) buildTracks() ([]cast.Track, int, int) {
 	all := cs.ds.tracks.Tracks()
 	sort.Slice(all, func(i, j int) bool { return all[i].Identifier < all[j].Identifier })
-	selected := cs.ds.tracks.SelectedTrack()
+	selected := cs.shownSubtitle()
 	ids := cs.castTrackIDs()
 
 	var out []cast.Track
@@ -1104,7 +1107,7 @@ func videostreamMediaType(metadata *media.MediaMetadata, contentType string) str
 func (cs *CastSession) pushVideostreamSubtitles(cl *cast.Client) {
 	all := cs.ds.tracks.Tracks()
 	sort.Slice(all, func(i, j int) bool { return all[i].Identifier < all[j].Identifier })
-	selected := cs.ds.tracks.SelectedTrack()
+	selected := cs.shownSubtitle()
 
 	_ = cl.ClearVideostreamTracks()
 	var activeTrack *cast.VideostreamTrack
@@ -1564,6 +1567,27 @@ func (cs *CastSession) MediaTitle() string {
 	return cl.Status().Title
 }
 
+// shownSubtitle is the subtitle track the viewer sees, nil when there is none or they are turned off.
+// What the clients and the receiver are told goes by this one. Going by the selected track, a client
+// that had turned them off still saw that track as chosen, and would not choose it again; and loading
+// the film again, for another sound track or quality, brought them back.
+func (cs *CastSession) shownSubtitle() *subtitles.Track {
+	cs.mu.Lock()
+	off := cs.subtitlesOff
+	cs.mu.Unlock()
+	if off {
+		return nil
+	}
+	return cs.ds.tracks.SelectedTrack()
+}
+
+// forgetSubtitlesOff is for when they are turned on, and for the next film.
+func (cs *CastSession) forgetSubtitlesOff() {
+	cs.mu.Lock()
+	defer cs.mu.Unlock()
+	cs.subtitlesOff = false
+}
+
 // SetSubtitles toggles the subtitle track on the live media session - the
 // keystone /tracks?on= endpoint (kept as a compat shim; the per-track
 // /select-subtitle endpoint is the new path). On re-activates the current
@@ -1630,7 +1654,7 @@ func (cs *CastSession) SelectSubtitleTrack(identifier string) error {
 			return err
 		}
 		cs.mu.Lock()
-		cs.subtitlesActive = false
+		cs.subtitlesActive, cs.subtitlesOff = false, true
 		cs.mu.Unlock()
 		cs.toast("Subtitles", "Off")
 		return nil
@@ -1640,6 +1664,7 @@ func (cs *CastSession) SelectSubtitleTrack(identifier string) error {
 		return errNoMedia // unknown track
 	}
 	cs.ds.tracks.SelectTrack(identifier)
+	cs.forgetSubtitlesOff()
 	if custom {
 		// Render the selected track on the TV over the videostream bus. A
 		// servable URL is required; an unservable track falls through to a full

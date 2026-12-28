@@ -244,6 +244,7 @@ func (ds *DesktopSession) wireEvents() {
 			_ = ds.st.Progress().SetFileProgress(path, currentTime, duration)
 		}
 		ds.tracks.Reset()
+		ds.cast.forgetSubtitlesOff()
 		ds.recent(true)
 	}
 	// The receiver fetching the media proves the TV can reach this desktop -

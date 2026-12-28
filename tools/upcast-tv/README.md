@@ -37,8 +37,6 @@ reinstalling the app.
     newest receiver. The saved server wins a tie.
   - While running, it moves to a newer server it hears, but only when the page
     says nothing is playing or previewing (`window.UPCAST_CAN_SWITCH`).
-  - "Download & install" in Settings fetches the update from the server
-    offering the highest versionCode.
 - **Settings follow the TV (1.9+).** The page keeps its settings in
   localStorage, which the browser keeps per server address. The app holds one
   copy (`UpcastApp.prefs()` / `savePrefs(json)`, `SharedPreferences` key
@@ -52,8 +50,14 @@ reinstalling the app.
   JS `keydown` events, which drive the receiver's remote UI.
 - **Screen.** Held on only while a video plays, as a lease the page renews
   (`UpcastApp.keepAwake`), so the TV can still sleep and start its screensaver.
-- **Self-update.** Downloads `/get.apk` and opens the system installer through
-  a `content://` URI (`UpdateProvider`).
+- **Self-update (GitHub first from 1.10+).** Once a day the app asks GitHub
+  which app is the newest: `upcast-tv.json` in the release `tv-app` of this
+  repository. Settings shows it, and "Get the latest app" downloads
+  `upcast-tv.apk` from the same release and opens the system installer through a
+  `content://` URI (`UpdateProvider`).
+  - A server on the network that offers a newer app than GitHub goes first, and
+    a server is asked when GitHub does not answer (`Updates.java`).
+  - The TV sends GitHub nothing but the request itself.
 - **Deep links.** See below.
 
 ## Source
@@ -63,6 +67,8 @@ reinstalling the app.
 - `src/io/dcs/upcast/AppBridge.java`: the `window.UpcastApp` JS bridge
   (`servers()`, `switchServer()`, `keepAwake()`, `downloadUpdate()`, `prefs()`,
   `savePrefs()`).
+- `src/io/dcs/upcast/Updates.java`: which newer app there is, on GitHub and on the
+  servers.
 - `src/io/dcs/upcast/UpdateProvider.java`: serves the downloaded APK to the
   installer.
 - `AndroidManifest.xml`: `LEANBACK_LAUNCHER` + `LAUNCHER`, INTERNET, Wi-Fi
@@ -70,7 +76,8 @@ reinstalling the app.
 - `res/`: launcher icon and TV banner.
 - The signing key is not in the repo. `build.sh` makes one of your own at
   `~/.config/upcast/tv-signing.p12` on its first run. Keep it: a TV takes an
-  update only when it is signed with the same key.
+  update only when it is signed with the same key. For the same reason, change
+  the address in `Updates.java` when you give your own build to others.
 
 Keep every class top-level. build-tools 34's d8 crashes dexing a nested or
 anonymous class compiled by a current JDK; lambdas are fine.
@@ -92,8 +99,11 @@ Rebuild and redeploy the server afterwards so `/get.apk` serves it.
 2. Bump `ApkVersionCode` and `ApkVersion` in
    `internal/keystone/receiverdebug.go`. `TestApkVersionMatchesManifest` fails
    when the two disagree. Settings compares the app's version with
-   `ApkVersion` to show "Update available", and the app updates from the
-   highest `ApkVersionCode`.
+   `ApkVersion` to show "Update available", and from 1.10 on the app
+   compares version codes itself.
+3. Build it, and put it on GitHub with `tools/upcast-tv/release.sh`. TVs find it
+   within a day, or at once when somebody opens "Get the latest app" and presses
+   OK.
 
 ## Testing on a TV
 

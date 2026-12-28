@@ -890,7 +890,7 @@ func (ds *DesktopSession) TrackList() (subtitle, audio []keystone.TrackInfo, err
 	if src == nil {
 		return nil, nil, nil
 	}
-	sel := ds.tracks.SelectedTrack()
+	sel := ds.cast.shownSubtitle()
 	for i, t := range ds.tracks.Tracks() {
 		subtitle = append(subtitle, keystone.TrackInfo{
 			Index:      i,
