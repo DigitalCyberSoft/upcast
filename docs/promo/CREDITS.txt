@@ -1,0 +1,31 @@
+Upcast promo video: credits
+
+Keep the film credit whenever you share the video. The licences require it. It is also on the end card.
+
+FILMS
+Shown under Creative Commons Attribution. Changes: cut to short clips, shown inside the Upcast screens, and film frames turned into posters. No film sound is used.
+
+Elephants Dream, 2006, Orange Open Movie Project, Blender Foundation. CC BY 2.5
+Big Buck Bunny, 2008, Blender Foundation, www.bigbuckbunny.org. CC BY 3.0
+Sintel, 2010, Blender Foundation, www.sintel.org. CC BY 3.0 (English and Spanish subtitles from the same project)
+Tears of Steel, 2012, Blender Foundation, mango.blender.org. CC BY 3.0
+Caminandes 1: Llama Drama, 2013, Pablo Vazquez, Beorn Leonard, Francesco Siddi. CC BY 3.0
+Caminandes 2: Gran Dillama, 2013, Blender Institute, studio.blender.org. CC BY 4.0
+Caminandes 3: Llamigos, 2016, Blender Institute. CC BY 3.0
+Glass Half, 2015, Blender Institute. CC BY 3.0
+Spring, 2019, Andy Goralczyk, Blender Animation Studio. CC BY 4.0
+Coffee Run, 2020, Blender Animation Studio. CC BY 4.0
+Sprite Fright, 2021, Blender Studio. CC BY 4.0
+Charge, 2022, Blender Studio. CC BY 4.0
+Wing It!, 2023, Blender Studio. CC BY 4.0
+
+Licences: https://creativecommons.org/licenses/by/2.5/ , https://creativecommons.org/licenses/by/3.0/ , https://creativecommons.org/licenses/by/4.0/
+
+VOICE
+Synthetic voice made with Kokoro-82M (Apache 2.0). Not a real person.
+
+MUSIC AND SOUNDS
+Written for this video. No samples.
+
+FONTS
+Bricolage Grotesque for the captions. Cinzel, Berkshire Swash, Creepster, Bebas Neue, Bangers, Righteous, Michroma, Amatic SC, IM Fell English SC and Lilita One (SIL Open Font License) and Luckiest Guy (Apache 2.0) on the posters.

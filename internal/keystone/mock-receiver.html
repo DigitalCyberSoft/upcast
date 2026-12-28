@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Asset versions (hls/patch) + host version for cache-busting and idle auto-refresh; injected by MockReceiver. -->
+<!--UPCAST-VER-->
+<script>
+  // Full-reload the receiver, used by the idle version probe when the HOST page or media
+  // library changed (a patch re-inject cannot pick that up: the media engine + its hls.js
+  // setup live in this page, not the patch). Preserve the current browse screen so the
+  // reload lands back on it and skips the startup intro; plain reload if the URL cannot build.
+  window.__UPCAST_RELOAD=function(){try{var u=new URL(location.href);u.searchParams.set('screen',(window.__upcastScreen||'home'));location.replace(u.toString());}catch(e){try{location.reload();}catch(_){}}};
+</script>
+<script>/* Sideloaded TV app (?app=1): render on the SAME 1280x720 logical canvas the Cast
+receiver is normalised to (CrKey reports vp=1280x720 dpr=2), NOT the device's raw metrics.
+A Google TV WebView reports a smaller CSS width (~960) than Cast's normalised 1280, which
+blows the fixed-px receiver UI (controls, subtitles) up oversized; pinning width=1280 makes
+the app match the correct cast look on ANY-resolution TV, and the WebView re-rasterises it
+sharp to the panel. Runs in <head> before first layout, so no reflow. */
+try{if(new URLSearchParams(location.search).get('app')==='1'){document.querySelector('meta[name=viewport]').setAttribute('content','width=1280,viewport-fit=cover');}}catch(e){}</script>
+<title>Upcast Mock Receiver</title>
+<style>
+  /* ---------------------------------------------------------------------------
+     The mock is a thin HARNESS for the receiver. The UI (browse screens +
+     controls) lives in receiver-patch.js - the ONE codebase the real TV runs -
+     which this page loads. The harness only provides: a <video> + the media
+     engine (HLS/direct playback, real tracks, subtitle render, Web Audio gain),
+     the startup intro, a beacon shim that executes the patch's media beacons in
+     the browser, and dev chrome (remote pad + device console). So the exact
+     patch UI can be developed in Chrome with no cast device.
+  --------------------------------------------------------------------------- */
+  :root{
+    --bg:#07080c; --panel:#12141b; --panel2:#171a22; --line:rgba(255,255,255,.10);
+    --ink:#f2f4fa; --muted:#9aa1b0; --faint:#6b7280;
+    --accent:#ff7a18; --accent2:#ffb347; --accent-soft:rgba(255,122,24,.16);
+    --ok:#54d18c; --warn:#ffcf5c; --bad:#ff6b6b; --key:#7fb2ff;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --ui:-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#000;color:var(--ink);font-family:var(--ui);overflow:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+  #screen{position:fixed;inset:0;background:radial-gradient(130% 120% at 70% 8%,#141826 0%,#07080c 62%);overflow:hidden}
+  .view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+  .view.active{opacity:1;visibility:visible}
+
+  /* ---- Startup intro ---- */
+  #intro-view{background:#000;display:flex;align-items:center;justify-content:center;z-index:40}
+  #intro-video{width:100%;height:100%;object-fit:cover;background:#000}
+  #intro-skip{position:absolute;right:34px;bottom:28px;font:600 13px/1 var(--ui);color:rgba(255,255,255,.72);
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:999px;padding:8px 14px;letter-spacing:.3px}
+
+  /* ---- Player (the media engine's surface; the patch draws controls over it) ---- */
+  #player-view{background:#000;z-index:30}
+  #video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
+  #video.ready{display:block}
+  #buffering{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:5;
+    border:4px solid rgba(255,255,255,.18);border-top-color:var(--accent);border-radius:50%;
+    opacity:0;transition:opacity .2s}
+  /* Spinners turn only while shown: one left turning unseen restyles the page on every frame. */
+  #buffering.on{opacity:1;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #loading{position:absolute;inset:0;z-index:20;opacity:0;visibility:hidden;transition:opacity .4s;background:#05060a}
+  #loading.on{opacity:1;visibility:visible}
+  #loading .ld-bg{position:absolute;inset:0;background:#05060a center/cover no-repeat;filter:blur(20px) brightness(.5);transform:scale(1.12)}
+  #loading .ld-grad{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 42%,rgba(5,6,10,.15),rgba(5,6,10,.9))}
+  #loading .ld-center{position:absolute;left:0;right:0;bottom:15%;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 8%}
+  #loading .ld-spin{width:56px;height:56px;border:4px solid rgba(255,255,255,.16);border-top-color:var(--accent);border-radius:50%}
+  #loading.on .ld-spin{animation:spin 1s linear infinite}
+  #loading .ld-title{font:800 42px/1.1 var(--ui);text-shadow:0 2px 18px rgba(0,0,0,.7);max-width:80%}
+  #loading .ld-sub{font:600 21px/1.2 var(--ui);color:rgba(255,255,255,.74);margin-top:-6px}
+  #loading .ld-hint{margin-top:4px;font:700 13px/1 var(--ui);letter-spacing:2.5px;text-transform:uppercase;color:var(--accent2);opacity:.9}
+  /* Receiver-rendered subtitles (custom overlay so server styling can apply) */
+  #subtitle{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:7;max-width:80%;text-align:center;
+    font:600 30px/1.3 var(--ui);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9);
+    opacity:0;transition:opacity .12s;pointer-events:none}
+  #subtitle.on{opacity:1}
+  #toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);z-index:9;font:700 18px/1 var(--ui);color:#160a00;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));padding:12px 22px;border-radius:999px;
+    opacity:0;transition:opacity .18s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  #toast.on{opacity:1}
+
+  /* Hidden stubs so the optional CDN-patch bootstrap's DOM queries resolve. */
+  #cdn-compat{position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+
+  /* ========================= Dev harness chrome ========================= */
+  #harness{position:fixed;inset:0;z-index:2000000;pointer-events:none;
+    display:grid;grid-template-columns:1fr minmax(300px,340px);grid-template-rows:auto 1fr;
+    grid-template-areas:"bar bar" "spacer console"}
+  #harness.hidden{display:none}
+  #harness > *{pointer-events:auto}
+  #bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+    padding:11px 16px;background:linear-gradient(to bottom,rgba(9,10,14,.96),rgba(9,10,14,.84));
+    border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  #bar .grp{display:flex;align-items:center;gap:7px;padding:0 2px}
+  #bar .grp + .grp{border-left:1px solid var(--line);padding-left:14px}
+  #bar .lbl{font:600 11px/1 var(--ui);letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+  #bar button{font:600 13px/1 var(--ui);color:var(--ink);background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+  #bar button:hover{border-color:rgba(255,255,255,.24)}
+  #bar button:active{transform:translateY(1px)}
+  #bar button.rk{font-family:var(--mono);font-size:14px;min-width:40px;padding:9px 0;text-align:center}
+  #bar input[type=text]{font:500 13px/1 var(--ui);color:var(--ink);background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:210px}
+  #bar .tog{display:flex;align-items:center;gap:7px;font:600 12px/1 var(--ui);color:var(--muted);cursor:pointer;user-select:none}
+  #bar .tog input{accent-color:var(--accent);width:15px;height:15px}
+  #console{grid-area:console;margin:12px 12px 12px 0;display:flex;flex-direction:column;
+    background:rgba(13,15,21,.94);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+  #console .chead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);
+    font:700 12px/1 var(--ui);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  #console .chead .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+  #console .chead .sp{flex:1}
+  #console .chead button{font:600 11px/1 var(--ui);color:var(--muted);background:transparent;border:1px solid var(--line);
+    border-radius:6px;padding:5px 8px;cursor:pointer}
+  #log{flex:1;overflow:auto;padding:6px 0;font-family:var(--mono);font-size:11.5px;line-height:1.5}
+  #log .ln{display:flex;gap:8px;padding:1px 12px;white-space:pre-wrap;word-break:break-word}
+  #log .t{color:var(--faint);flex:none}
+  #log .lv{flex:none;min-width:92px;color:var(--muted)}
+  #log .m{flex:1;color:#cfd3dd}
+  #log .ln.l-err .lv,#log .ln.l-err .m{color:var(--bad)}
+  #log .ln.l-warn .lv,#log .ln.l-warn .m{color:var(--warn)}
+  #log .ln.l-key .lv{color:var(--key)}
+  #log .ln.l-act .lv{color:var(--accent2)}
+  #log .ln.l-nav .lv{color:#9db7ff}
+  #log .empty{padding:16px 14px;color:var(--faint);font-family:var(--ui);font-size:12px}
+  #toggle{position:fixed;top:10px;right:14px;z-index:2000001;font:700 12px/1 var(--ui);
+    color:var(--ink);background:rgba(18,20,27,.92);border:1px solid var(--line);border-radius:9px;
+    padding:9px 12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+  #toggle:hover{border-color:rgba(255,255,255,.26)}
+  #hint{position:fixed;left:16px;bottom:14px;z-index:1999999;font:500 12px/1.4 var(--ui);color:var(--muted);
+    background:rgba(9,10,14,.72);border:1px solid var(--line);border-radius:9px;padding:9px 12px;pointer-events:none;
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;max-width:56vw}
+  #hint.hidden{display:none}
+  .kbd{font:600 11px/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
+    padding:3px 6px;background:#0d0f14;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div id="screen">
+  <div id="intro-view" class="view">
+    <video id="intro-video" playsinline muted></video>
+    <div id="intro-skip">Press Enter or tap to skip</div>
+  </div>
+
+  <div id="player-view" class="view">
+    <video id="video" playsinline preload="auto"></video>
+    <div id="loading">
+      <div class="ld-bg"></div><div class="ld-grad"></div>
+      <div class="ld-center"><div class="ld-spin"></div><div class="ld-title"></div><div class="ld-sub"></div><div class="ld-hint">Loading</div></div>
+    </div>
+    <div id="buffering"></div>
+    <div id="subtitle"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="cdn-compat">
+    <div id="splash-view"></div>
+    <div id="video-view"><span class="title"></span></div>
+  </div>
+</div>
+
+<!-- Dev chrome -->
+<button id="toggle" title="Toggle dev chrome (backtick)">&#9776; <span id="toggle-t">Hide chrome</span></button>
+<div id="harness">
+  <div id="bar">
+    <div class="grp">
+      <span class="lbl">Remote</span>
+      <button class="rk" id="r-up" title="Up (38)">&#9650;</button>
+      <button class="rk" id="r-left" title="Left (37)">&#9664;</button>
+      <button class="rk" id="r-ok" title="OK / Enter (13)">OK</button>
+      <button class="rk" id="r-right" title="Right (39)">&#9654;</button>
+      <button class="rk" id="r-down" title="Down (40)">&#9660;</button>
+      <button class="rk" id="r-back" title="Back (Esc)">&#8617;</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Media</span>
+      <button class="rk" id="r-pp" title="Play/Pause">&#9199;</button>
+      <button class="rk" id="r-ff" title="Next">&#9197;</button>
+      <button class="rk" id="r-voldown" title="Volume down">&#128265;</button>
+      <button class="rk" id="r-volup" title="Volume up">&#128266;</button>
+    </div>
+    <div class="grp">
+      <button id="b-intro" title="Replay startup intro">Replay intro</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Src</span>
+      <input id="f-url" type="text" placeholder="custom media URL (blank = library)" spellcheck="false">
+    </div>
+    <div class="grp">
+      <label class="tog"><input type="checkbox" id="t-loop"> loop</label>
+    </div>
+  </div>
+  <div id="console">
+    <div class="chead"><span class="dot"></span>Device console <span class="sp"></span>
+      <button id="c-copy">copy</button><button id="c-clear">clear</button></div>
+    <div id="log"><div class="empty">The patch UI runs here. Its state changes, key input, media beacons, and buffering land in this console in real time.</div></div>
+  </div>
+</div>
+<div id="hint">
+  <span><b>Nav</b>&nbsp;<span class="kbd">&larr;</span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span><span class="kbd">&rarr;</span></span>
+  <span><b>Select/Play-Pause</b>&nbsp;<span class="kbd">Enter</span></span>
+  <span><b>Back</b>&nbsp;<span class="kbd">Esc</span></span>
+  <span><b>Chrome</b>&nbsp;<span class="kbd">`</span></span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // The mock is the BASE receiver: it loads and runs receiver-patch.js (the ONE
+  // shared UI codebase) and provides the media engine the patch drives through
+  // beacons, which the shim below executes against this page's <video>.
+  window.UPCAST_MOCK=true;
+  window.UPCAST_BASE='';
+  var $=function(s){return document.querySelector(s);};
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+
+  // ---- this TV's settings follow it between servers --------------------------------------------
+  // The app loads this page from whichever server has the newest one, and the browser keeps
+  // localStorage per server address, so each server had its own layout, quality, subtitle and
+  // per-show choices. From 1.9 the app keeps one copy (UpcastApp.prefs / savePrefs): it is laid over
+  // localStorage here, before anything reads it, and written back as things change. The first run
+  // takes this server's as they are. An older app, or a browser, has no such copy: nothing changes.
+  // What belongs to a server stays with it: its rating cache, the pictures already fetched from it.
+  (function(){
+    var app=window.UpcastApp; if(!app||typeof app.prefs!=='function'||typeof app.savePrefs!=='function') return;
+    function ours(k){ return /^upcast\.(viewStyle|subDefault|subLang|audLang|maxDefault2|bw|series\..+|mock\.(resume|launched))$/.test(k); }
+    function all(){ var o={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(ours(k)) o[k]=localStorage.getItem(k); } return o; }
+    var last=app.prefs()||'', t=null;
+    if(last){
+      var saved=JSON.parse(last);
+      Object.keys(all()).forEach(function(k){ if(!(k in saved)) localStorage.removeItem(k); });
+      Object.keys(saved).forEach(function(k){ if(ours(k)) localStorage.setItem(k,saved[k]); });
+    }
+    function save(){ clearTimeout(t); t=null; var now=JSON.stringify(all()); if(now!==last){ last=now; app.savePrefs(now); } }
+    function soon(){ if(!t) t=setTimeout(save,3000); }
+    var set=Storage.prototype.setItem, rem=Storage.prototype.removeItem;
+    Storage.prototype.setItem=function(k,v){ set.call(this,k,v); if(this===localStorage&&ours(''+k)) soon(); };
+    Storage.prototype.removeItem=function(k){ rem.call(this,k); if(this===localStorage&&ours(''+k)) soon(); };
+    // The app moving to another server, or going to the background, ends this page: save now.
+    window.addEventListener('pagehide',save);
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) save(); });
+    if(!last) save();
+  })();
+
+  // ---- persisted dev settings + resume store ----
+  var LS='upcast.mock.v2', RS='upcast.mock.resume', LST='upcast.mock.laststate', LAUNCHED='upcast.mock.launched';
+  var S={loop:false, url:''};
+  try{var raw=localStorage.getItem(LS); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+  function saveS(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+  function loadResume(){try{return JSON.parse(localStorage.getItem(RS)||'{}')||{};}catch(e){return {};}}
+  function saveResume(m){try{localStorage.setItem(RS,JSON.stringify(m));}catch(e){}}
+  var RESUME=loadResume();
+  // Last SESSION state (screen + what was playing + where), so reopening the app
+  // (?app=1) restores exactly where the user left off instead of the intro/browse.
+  function saveLast(o){try{localStorage.setItem(LST,JSON.stringify(o));}catch(e){}}
+  function loadLast(){try{return JSON.parse(localStorage.getItem(LST)||'null');}catch(e){return null;}}
+
+  // ---- device console ----
+  var logEl=$('#log'), started=false, lines=[];
+  var LVLC={error:'l-err','video-error':'l-err',stall:'l-err',promise:'l-err','intro-error':'l-err','boot-error':'l-err',
+    'video-stalled':'l-warn','video-waiting':'l-warn',buffering:'l-warn',
+    key:'l-key','key-intercept':'l-key', seek:'l-act', act:'l-act', play:'l-act', pause:'l-act', load:'l-act', preview:'l-act',
+    nav:'l-nav', state:'l-nav', info:'l-nav'};
+  function two(n){return (n<10?'0':'')+n;}
+  function nowStr(){var d=new Date(); return two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds());}
+  // The console is on screen only with the dev chrome (never on the TV app). Lines are kept either
+  // way and drawn when it opens: writing them into the hidden panel, and scrolling it to the end,
+  // made the page lay itself out on every logged line, the one for each remote press included.
+  function devOpen(){ return !$('#harness').classList.contains('hidden'); }
+  function devLine(l){
+    if(!started){logEl.innerHTML='';started=true;}
+    var ln=document.createElement('div'); ln.className='ln '+(LVLC[l.lvl]||(l.lvl.indexOf('patch-')===0?'l-err':''));
+    ln.innerHTML='<span class="t"></span><span class="lv"></span><span class="m"></span>';
+    ln.children[0].textContent=l.t; ln.children[1].textContent=l.lvl; ln.children[2].textContent=l.msg;
+    logEl.appendChild(ln); if(logEl.children.length>600) logEl.removeChild(logEl.firstChild);
+  }
+  function devDraw(){ started=false; lines.forEach(devLine); logEl.scrollTop=logEl.scrollHeight; }
+  function dev(lvl,msg){
+    var l={t:nowStr(),lvl:lvl,msg:''+msg};
+    lines.push(l); if(lines.length>600) lines.shift();
+    var R=(window.UPCAST_DEVLOG||(window.UPCAST_DEVLOG=[])); R.push({t:l.t,lvl:lvl,msg:l.msg.slice(0,300)}); if(R.length>120) R.shift();
+    if(devOpen()){ devLine(l); logEl.scrollTop=logEl.scrollHeight; }
+  }
+
+  // ---- CDN-patch beacon bridge: the patch fires actions/telemetry as
+  //      new Image().src = BASE+path. Shim window.Image so those drive the media
+  //      engine + print /receiver-log to the console instead of hitting the net.
+  window.Image=function(){var o={};
+    try{Object.defineProperty(o,'src',{set:function(u){onBeacon(u);},get:function(){return '';},configurable:true});}catch(e){}
+    return o;};
+  function onBeacon(url){
+    var path='',q=null;
+    try{var u=new URL(url,location.href); path=u.pathname; q=u.searchParams;}catch(e){}
+    if(/\/receiver-log$/.test(path)) dev(q&&q.get('lvl')||'log', q&&q.get('msg')||'');
+    else if(/\/load-media$/.test(path)){
+      var mid=q&&q.get('mediaId'), st=parseFloat(q&&q.get('startTime'))||0,
+          title=(q&&q.get('title'))||'', sub=(q&&q.get('sub'))||'', mh=q&&q.get('maxh');
+      var mhN=(mh!=null&&mh!=='')?(parseInt(mh,10)||0):null; // Settings > Default quality (null = leave RX.maxh as is)
+      if(mid){ select({id:mid, title:title||parsePath(mid).title, subtitle:sub||parsePath(mid).subtitle}, st, mhN); dev('act','patch play '+fileBase(mid)+(st?(' @'+Math.floor(st)+'s'):'')); }
+    }
+    else if(/\/seek$/.test(path)){var s=parseFloat(q&&q.get('seconds')); if(!isNaN(s)){seekTo(s); dev('seek','patch -> '+s.toFixed(1));}}
+    else if(/\/next-now$/.test(path)){
+      // Manual "Next episode" (remote Next key / the control-panel Next option). The harness is
+      // the local player (APK/mock), so - like auto-advance at end - resolve the next episode
+      // from the patch's ordered catalog and load it locally; the server /next-now only drives a
+      // real cast session, which this is not.
+      var curm = RX && RX.current;
+      if(curm && isRealPath(curm.id) && window.UPCAST_NEXT_EP){
+        window.UPCAST_NEXT_EP(curm.id).then(function(nx){
+          if(nx){ dev('act','patch next -> '+fileBase(nx.id)); select({id:nx.id,title:nx.title,subtitle:nx.subtitle},0); }
+          else { dev('act','patch next: end of series'); }
+        }).catch(function(){});
+      } else { dev('act','patch next (no current media)'); }
+    }
+    else if(/\/stop$/.test(path)){dev('act','patch stop -> browse'); stopPlayback();}
+    else if(/\/select-subtitle$/.test(path)){var idf=q&&q.get('identifier'),ix=q&&q.get('index');
+      if(idf==='off'||idf===''){ setSubtitle(null); } else if(ix!=null){ selectSubtitleByIndex(parseInt(ix,10)); }
+      dev('act','patch subtitle '+(idf||('#'+ix))); }
+    else if(/\/select-audio$/.test(path)){var ai=q&&q.get('index'); if(ai!=null){ selectAudioByIndex(parseInt(ai,10)); } dev('act','patch audio #'+ai); }
+    else if(/\/volume$/.test(path)){var lv=parseFloat(q&&q.get('level')); if(!isNaN(lv)){ _volLevel=lv; applyBeaconVolume(); } }
+    else if(/\/audio-boost$/.test(path)){var g=parseFloat(q&&q.get('gain')); if(!isNaN(g)){ _volGain=g; applyBeaconVolume(); } }
+  }
+  var _volLevel=null,_volGain=null;
+  function selectSubtitleByIndex(idx){ var r=(RX.tracks.subtitle||[])[idx]; setSubtitle(r||null); }
+  function selectAudioByIndex(idx){ var r=(RX.tracks.audio||[])[idx]; if(r) setAudio(r); }
+  function applyBeaconVolume(){ var lv=(_volLevel==null?1:_volLevel), g=(_volGain==null?1:_volGain); setVolume(g>1?g:lv, false); publishMedia(); }
+
+  // ---- media-engine state ----
+  var RX={state:'boot', current:null, tracks:{name:'',subtitle:[],audio:[]}, audioSel:null, isHls:false, maxh:-1, lvlH:0, gain:1, baseNeedsHls:false, recode:false, _loadMax:8000};
+  // Watched: 90% in (the credits) or within the last 30s, the server's rule (watched.Finished) and
+  // the browse UI's. At 99% a title stopped at its credits kept a resume record and a Resume button.
+  var FINISH_FRAC=0.9, FINISH_TAIL=30;
+  var SUBS={on:false,key:''};
+  var video=$('#video'), introVideo=$('#intro-video');
+  var views={intro:$('#intro-view'),player:$('#player-view')};
+  function setState(s){
+    RX.state=s; dev('state','-> '+s); syncAwake();
+    Object.keys(views).forEach(function(k){views[k].classList.toggle('active', k===s&&s!=='idle');});
+    if(s!=='player'){ cancelLoading(); destroyHls(); }
+  }
+
+  function esc(s){return (''+s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function baseName(p){return ((''+p).split(/[\\/]/).pop()||'').replace(/\.[a-z0-9]{2,4}$/i,'');}
+  function cleanName(s){
+    s=(''+s).replace(/\.[a-z0-9]{2,4}$/i,'').replace(/[._]+/g,' ');
+    s=s.replace(/\b(480p|576p|720p|1080p|2160p|4k|web[ -]?rip|web[ -]?dl|bluray|brrip|bdrip|hdtv|dvdrip|x264|x265|h ?264|h ?265|hevc|aac|ac3|amzn|nf|hmax|dsnp|atvp|galaxytv|rarbg|yify|yts|proper|repack|internal|limited|extended|remux)\b.*$/i,'');
+    return s.replace(/\s+/g,' ').replace(/[-\s]+$/,'').trim();
+  }
+  function parsePath(path){
+    var base=(''+path).split(/[\\/]/).pop()||path;
+    var m=base.match(/^(.*?)[.\s_]*[Ss](\d{1,2})[\s._]*[Ee](\d{1,3})/);
+    if(m) return {title:cleanName(m[1])||'Untitled',subtitle:'S'+two(+m[2])+'E'+two(+m[3])};
+    var y=base.match(/^(.*?)[.\s_(]+((?:19|20)\d{2})\b/);
+    if(y) return {title:cleanName(y[1])||'Untitled',subtitle:y[2]};
+    return {title:cleanName(base)||'Untitled',subtitle:''};
+  }
+
+  // ---- real media delivery ----
+  var hls=null;
+  function destroyHls(){ if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
+  // Seconds of media buffered from the playhead on.
+  function bufferedAhead(){ try{ var t=video.currentTime,b=video.buffered; for(var i=0;i<b.length;i++){ if(b.start(i)<=t+0.25&&b.end(i)>t) return b.end(i)-t; } }catch(e){} return 0; }
+  // Fire-and-forget diagnostic into the SERVER log (/client-log), so a delivery
+  // outcome on the TV is visible without a debug report.
+  function serverLog(ev,o){ try{ o=o||{}; o.ev=ev; o.name=(RX.current&&isRealPath(RX.current.id))?fileBase(RX.current.id):''; fetch('/client-log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){}); }catch(e){} }
+  // The same line into another server's log: for what is worth saying when this page's own is gone.
+  function logTo(base,ev,o){ o.ev=ev; o.name=RX.current?fileBase(RX.current.id):''; fetch(base+'/client-log',{method:'POST',mode:'no-cors',body:JSON.stringify(o),keepalive:true}).catch(function(e){ dev('video-error','log to '+base+': '+e); }); }
+  function isRealPath(id){ return typeof id==='string' && /[\\/]/.test(id); }
+  function fileBase(p){ return (''+p).split(/[\\/]/).pop()||''; }
+  // The server holding a title. With several Upcast servers merged into one library (the app
+  // lists them, receiver-patch.js merges), a title plays from, and reads its tracks and art from,
+  // the server that has it; without that every title is on this page's server (base '').
+  function hostFor(id){ var h=window.UPCAST_HOST&&window.UPCAST_HOST(id); return h||{base:'',path:id}; }
+  function mediaURLFor(id){ var h=hostFor(id); return h.base+'/'+encodeURIComponent(fileBase(h.path)); }
+  // The audio language this title should play in, until its tracks are known (receiver-patch.js).
+  function audioLang(id){ return window.UPCAST_AUDIO_LANG?window.UPCAST_AUDIO_LANG(id):''; }
+  // Build the HLS URL for the current selection state: ?hls=1 plus the selected
+  // audio track and the chosen quality cap (maxh; 0 = source/Original = "HD").
+  function hlsURL(id){
+    var u=mediaURLFor(id)+'?hls=1';
+    if(RX.audioSel!=null && RX.audioSel>=0) u+='&audio='+RX.audioSel; else u+='&alang='+encodeURIComponent(audioLang(id));
+    // Auto (maxh -1, the default): the adaptive master playlist, so hls.js moves between the
+    // original and lighter renditions by itself as the connection allows. A fixed pick is a cap.
+    if(RX.maxh<0) u+='&abr=1';
+    else if(RX.maxh) u+='&maxh='+RX.maxh;
+    if(RX.gain && RX.gain>1) u+='&gain='+RX.gain.toFixed(3); // boost applied in the transcode (no Web Audio)
+    // recode=1: this client could not PLAY the stream-copy the server sent (a fatal
+    // MSE codec error - e.g. HEVC-in-TS, which the chip decodes but hls.js/MSE cannot),
+    // so tell the server to re-encode to H.264 instead. Set by playHls's error handler,
+    // reset per title in loadSelected. This is the "client tells the server the output
+    // did not work" fallback; the server also re-encodes HEVC by default, so it rarely
+    // fires, but it self-heals any copy the client turns out not to support.
+    if(RX.recode) u+='&recode=1';
+    return u;
+  }
+  // Auto's opening estimate (bits/s): HALF the bandwidth hls.js last measured on this TV, capped
+  // at 2 Mbps, 1 Mbps when it has never measured. hls.js does not abandon the first fragment
+  // while the video waits for its first frame, so opening on a rung the link cannot carry
+  // stalls the start for as long as that fragment takes (a stale 20 Mbps estimate on a 0.5 Mbps
+  // link opened on a 7 Mbps original: 56s for the first fragment, measured). Opening low and
+  // climbing costs a few seconds of a softer picture on a fast link (it reached the original
+  // after one fragment in the test) and starts at once on a slow one.
+  function lastBandwidth(){ try{ var v=+localStorage.getItem('upcast.bw'); if(v>0) return Math.max(3e5,Math.min(2e6,v*0.5)); }catch(e){} return 1e6; }
+  function saveBandwidth(bps){ try{ localStorage.setItem('upcast.bw',String(Math.round(bps))); }catch(e){} }
+  // Quality switch (the patch's HD option). maxh 0 = source (HD/Original); 720/480/
+  // 360/240 re-request the HLS transcode at that max height, preserving position.
+  // The local HLS honors ?maxh end-to-end (playlist propagates it into segments).
+  function setQuality(maxh){
+    maxh=maxh|0; if(maxh===(RX.maxh||0)){ publishMedia(); return; }
+    RX.maxh=maxh; RX.lvlH=0; dev('act','quality -> '+(maxh<0?'auto':maxh?maxh+'p':'source (HD)'));
+    if(RX.state==='player'&&RX.current&&isRealPath(RX.current.id)&&RX.isHls){
+      var start=(video.currentTime||0); RX._loadMax=45000; showLoading(RX.current); playHls(hlsURL(RX.current.id), start);
+    }
+    publishMedia();
+  }
+  window.UPCAST_SET_QUALITY=function(maxh){ setQuality(maxh); };
+  function probeCan(kind,mime){ try{ var el=document.createElement(kind); var r=el.canPlayType&&el.canPlayType(mime); return r==='maybe'||r==='probably'; }catch(e){ return false; } }
+  // MediaSource support per video codec in fragmented MP4: the question hls.js
+  // actually asks. canPlayType says the chip DECODES a codec (HEVC-in-TS still
+  // stalled the TV at t=0); the server stream-copies HEVC/AV1 into fMP4, instead
+  // of re-encoding, only for codecs listed here, at the source's bit depth.
+  function probeMSE(){
+    var MS=window.ManagedMediaSource||window.MediaSource||window.WebKitMediaSource, out=[], k;
+    if(!MS||!MS.isTypeSupported) return out;
+    var M={h264:'avc1.640028',hevc:'hvc1.1.6.L120.90',hevc10:'hvc1.2.4.L120.90',av1:'av01.0.08M.08',av1_10:'av01.0.08M.10'};
+    for(k in M){ try{ if(MS.isTypeSupported('video/mp4; codecs="'+M[k]+'"')) out.push(k); }catch(e){} }
+    return out;
+  }
+  function buildCaps(){
+    var VM={h264:'video/mp4; codecs="avc1.640028"',hevc:'video/mp4; codecs="hvc1.1.6.L93.B0"',vp9:'video/mp4; codecs="vp09.00.10.08"',av1:'video/mp4; codecs="av01.0.08M.08"'};
+    var AM={aac:'audio/mp4; codecs="mp4a.40.2"',ac3:'audio/mp4; codecs="ac-3"',eac3:'audio/mp4; codecs="ec-3"',opus:'audio/webm; codecs="opus"',flac:'audio/mp4; codecs="flac"',mp3:'audio/mpeg',vorbis:'audio/webm; codecs="vorbis"'};
+    var vid=[],aud=[],k;
+    for(k in VM){ if(probeCan('video',VM[k])) vid.push(k); }
+    for(k in AM){ if(probeCan('audio',AM[k])) aud.push(k); }
+    return {codecs:{video:vid,audio:aud},formats:['mp4'],mse:{video:probeMSE()},screen:{width:screen.width,height:screen.height,dpr:window.devicePixelRatio||1},net:{type:'',effectiveType:'',saveData:false},maxBitrate:0,qualityPref:''};
+  }
+  // From the server the title plays from: this page's own may be the one that stopped answering.
+  var hlsLibP=null, hlsLibFrom=null;
+  function loadHlsLib(){
+    if(window.Hls) return Promise.resolve(window.Hls);
+    var base=RX.current?hostFor(RX.current.id).base:'';
+    if(hlsLibP&&hlsLibFrom===base) return hlsLibP;
+    hlsLibFrom=base;
+    hlsLibP=new Promise(function(res){
+      var sc=document.createElement('script'), v=(window.__UPCAST_VER&&window.__UPCAST_VER.hls)||'';
+      sc.src=base+'/app/hls.min.js'+(v?('?v='+encodeURIComponent(v)):'');
+      sc.onload=function(){ res(window.Hls||null); };
+      sc.onerror=function(){ if(hlsLibFrom===base) hlsLibP=null; res(null); };
+      document.head.appendChild(sc);
+    });
+    return hlsLibP;
+  }
+  function armSeek(startSec){
+    jtLoad();
+    var onmeta=function(){ video.removeEventListener('loadedmetadata',onmeta);
+      if(startSec>0&&video.duration){ try{ var to=Math.min(startSec, video.duration-1); jtNote('load',to); video.currentTime=to; }catch(e){} } };
+    video.addEventListener('loadedmetadata',onmeta);
+  }
+  function primerPlay(){ try{ video.muted=true; var pp=video.play(); if(pp&&pp.then) pp.catch(function(){}); }catch(e){} }
+  var usingSample=true;
+  function playDirect(url, startSec, isSample){
+    destroyHls(); usingSample=!!isSample; RX.isHls=false;
+    video.src=url; video.load(); armSeek(startSec); primerPlay();
+    dev('load','play '+(isSample?'sample':'direct')+' '+url);
+  }
+  function playHls(url, startSec){
+    destroyHls(); usingSample=false; RX.isHls=true; armSeek(startSec);
+    dev('load','play hls '+url);
+    loadHlsLib().then(function(Hls){
+      if(RX.state!=='player') return;
+      if(Hls&&Hls.isSupported()){
+        video.removeAttribute('src');
+        // Buffer config. backBufferLength: hls.js defaults it to Infinity, so on a VOD it never
+        // evicts played media; a debug report (Nimrods, Google TV Streamer) showed 276s of
+        // back-buffer with only ~0.3s FORWARD, the retained media having filled the WebView's MSE
+        // SourceBuffer quota so forward appends stalled. Evicting behind keeps the quota free.
+        // maxBufferLength 120: read ~2 min ahead so a brief network drop rides through without a
+        // stall (the localhls server serves segments far faster than realtime, so it fills fast).
+        // hls.js's default maxBufferSize (60MB) still caps the forward buffer by BYTES, so a
+        // high-bitrate 2-min read-ahead cannot refill the quota and re-trigger the stall. A deep
+        // read-ahead does NOT thrash the session: the encoder frontier is kept ahead of the
+        // furthest-requested segment, so sequential buffering is always served from disk (verified:
+        // 45 segments straight, one session, no restart). Only a SEEK past sessionLead (32s of the
+        // frontier) restarts ffmpeg at the target, which is the fast path (~0.33s for a 2-min skip).
+        // startPosition: begin loading AT the resume/seek point, not 0. Without it hls.js starts at
+        // segment 0 and buffers FORWARD to reach a resume at t=288 (or a mid-play quality switch) - a
+        // ~20-25s "catch-up" freeze seen in a debug report (buf 0.0-4.0 -> 0.0-300.0 while the playhead
+        // sat frozen at 299). Starting at the point makes the server open the session there instead.
+        // Auto starts from the bandwidth this TV measured last time (hls.js would otherwise assume
+        // 500 kbps and open every title on a low rung), then adapts on every fragment.
+        var abr=/[?&]abr=1/.test(url), cfg={enableWorker:true, backBufferLength:30, maxBufferLength:120, maxMaxBufferLength:120, startPosition:(startSec>0?startSec:-1), debug:JT_LOGGER};
+        // hls.js's own bandwidth averaging (3s/9s) is kept: shortened (2s/5s) it made the TV
+        // flip between two rungs every few seconds on a fluctuating link, and the faster climb it
+        // was meant to buy is hidden anyway, since a better level shows only once the buffered
+        // minutes ahead play out.
+        if(abr) cfg.abrEwmaDefaultEstimate=lastBandwidth();
+        hls=new Hls(cfg);
+        RX.lvlH=0;
+        var bwSaved=0, lvlLogs=0;
+        // Is the server still there? hls.js cannot be asked: after a dropped connection it can stop
+        // requesting without ever raising a fatal error. So once a request has failed and nothing has
+        // arrived for HOST_QUIET_MS, ask the server itself. If it answers (it restarted), start loading
+        // again; if not, moveHost.
+        var quietAt=0, asking=false, stream=hls;
+        hls.on(Hls.Events.FRAG_LOADED,function(){ quietAt=0; });
+        var quietT=setInterval(function(){
+          if(hls!==stream){ clearInterval(quietT); return; }
+          if(!quietAt||asking||moving||Date.now()-quietAt<HOST_QUIET_MS) return;
+          asking=true; var base=hostFor(RX.current.id).base, secs=Math.round((Date.now()-quietAt)/1000);
+          fetch(base+'/app-version',{cache:'no-store',signal:AbortSignal.timeout(4000)}).then(function(){ return true; },function(){ return false; }).then(function(up){
+            asking=false; if(hls!==stream||!quietAt) return;
+            if(up){ quietAt=Date.now(); dev('load',base+' is there: loading again'); serverLog('host-back',{after:secs,ahead:+bufferedAhead().toFixed(1)}); stream.startLoad(); }
+            else moveHost('no data for '+secs+'s');
+          });
+        },1000);
+        hls.on(Hls.Events.FRAG_BUFFERED,function(){ var now=Date.now(); if(now-bwSaved>15000&&hls&&hls.bandwidthEstimate>0){ bwSaved=now; saveBandwidth(hls.bandwidthEstimate); } });
+        hls.on(Hls.Events.LEVEL_SWITCHED,function(e,d){
+          if(!abr||!hls) return;
+          var L=hls.levels&&hls.levels[d.level]; RX.lvlH=(L&&L.height)||0; publishMedia();
+          var bw=Math.round((hls.bandwidthEstimate||0)/1000), kb=Math.round(((L&&L.bitrate)||0)/1000);
+          dev('load','auto quality -> '+RX.lvlH+'p ('+kb+' kbps; measured '+bw+' kbps)');
+          if(lvlLogs++<40) serverLog('abr',{h:RX.lvlH, kbps:kb, bw:bw, t:+(video.currentTime||0).toFixed(1)});
+        });
+        hls.on(Hls.Events.MANIFEST_PARSED,function(){ primerPlay(); });
+        // Auto switches INTO the original only where its segment opens on a clean keyframe. The
+        // server titles a copy segment "open" when it opens on an open-GOP keyframe (a sixth to a
+        // half of an x265 release's): its leading pictures are predicted from the copy's previous
+        // segment, so after a lighter level they decode against whatever the decoder last held,
+        // a flash of another scene at the switch. Leaving the original is seamless (a
+        // lighter level starts where the original's segment starts showing pictures) and moving
+        // up is never urgent, so while a lighter level is loading and the original's next segment
+        // is open, the original is capped out of Auto's choice for that one fragment.
+        if(abr){
+          // hls.js picks a fragment's level as soon as the fragment before it is parsed (before it
+          // is appended), and the fragment it then loads is the next one, or the same one again when
+          // it dropped it. So once a fragment arrives from a lighter level, the original is capped
+          // out while either of those opens on an open-GOP keyframe; continuing the original never
+          // is. Unknown (nothing loaded yet, or the original's playlist not read) waits too: Auto
+          // opens on a lighter level anyway.
+          var copyIdx=-1, copyOpen=null, lastLevel=-1, lastSn=-1;
+          var updateCap=function(){
+            if(copyIdx<0||!hls) return;
+            var cap=(lastLevel!==copyIdx&&(!copyOpen||lastSn<0||copyOpen[lastSn]||copyOpen[lastSn+1]))?copyIdx-1:-1;
+            if(hls.autoLevelCapping!==cap) hls.autoLevelCapping=cap;
+          };
+          hls.on(Hls.Events.MANIFEST_PARSED,function(){
+            copyIdx=-1; copyOpen=null; lastLevel=-1; lastSn=-1;
+            (hls.levels||[]).forEach(function(L,i){ if(/[?&]v=fmp4(&|$)/.test(L.uri||'')) copyIdx=i; });
+            if(copyIdx<0) return;
+            updateCap();
+            fetch(hls.levels[copyIdx].uri,{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(txt){
+              var open={}, sn=0, n=0, lines=txt.split('\n');
+              for(var i=0;i<lines.length;i++){ var m=/^#EXTINF:[0-9.]+,(.*)$/.exec(lines[i]); if(!m) continue; if(/^open\s*$/.test(m[1])){ open[sn]=1; n++; } sn++; }
+              if(!sn) return;
+              copyOpen=open; updateCap();
+              dev('load','original: '+n+' of '+sn+' segments open on an open-GOP keyframe');
+              serverLog('abr-open',{open:n, of:sn});
+            }).catch(function(){});
+          });
+          hls.on(Hls.Events.FRAG_LOADED,function(e,d){ var f=d&&d.frag; if(!f||f.type!=='main'||typeof f.sn!=='number') return; lastLevel=f.level; lastSn=f.sn; updateCap(); });
+        }
+        // Timeline check (telemetry): the playlist slot each fragment should fill vs the media time
+        // it actually buffered at. A mismatch means another segment's content arrived or hls.js
+        // re-based its timeline - the only ways a far-off island of buffer can appear for its
+        // gap-skipper to leap to. plStart keeps the ORIGINAL
+        // playlist starts, since hls.js rewrites frag.start from the media as fragments load.
+        var plStart={};
+        hls.on(Hls.Events.LEVEL_LOADED,function(e,d){ try{ d.details.fragments.forEach(function(f){ if(plStart[f.sn]==null) plStart[f.sn]=f.start; }); }catch(x){} });
+        hls.on(Hls.Events.FRAG_BUFFERED,function(e,d){ try{ var f=d.frag; if(f&&typeof f.sn==='number') jtFrag(f.sn, plStart[f.sn], (f.startPTS!=null?f.startPTS:f.start), (f.endPTS!=null?f.endPTS:f.start+f.duration)); }catch(x){} });
+        // fMP4 copy watchdog. The server stream-copies HEVC/AV1 into fMP4 (&vcopy=fmp4)
+        // only when this device's MediaSource said it plays the codec (buildCaps mse),
+        // but a decoder can accept a codec and still never advance. If playback has
+        // data buffered ahead yet has not moved 12s after the first fragment landed,
+        // fall back to the re-encode exactly as a fatal media error does (once per title).
+        var myHls=hls, fmp4Copy=false, fmp4T=null;
+        hls.on(Hls.Events.LEVEL_LOADED,function(e,d){
+          try{ var f=d.details.fragments[0]; fmp4Copy=/[?&]vcopy=e?fmp4/.test((f&&(f.relurl||f.url))||''); }catch(x){ fmp4Copy=false; }   // the copy, or an adaptive rung (same fMP4 path)
+          if(fmp4Copy){ dev('load','delivery: original video stream-copied into fMP4'); serverLog('fmp4-copy',{stage:'playlist'}); }
+        });
+        hls.on(Hls.Events.FRAG_BUFFERED,function(){
+          if(!fmp4Copy||fmp4T||RX.recode) return;
+          var t0=video.currentTime;
+          fmp4T=setTimeout(function(){
+            if(hls!==myHls||RX.state!=='player'||RX.recode) return;
+            var moved=video.currentTime-t0, ahead=bufferedAhead(), q=video.getVideoPlaybackQuality?video.getVideoPlaybackQuality():null;
+            var stuck=!video.paused&&moved<0.5&&ahead>=1;
+            dev('load','fmp4 copy check: moved '+moved.toFixed(1)+'s ahead '+ahead.toFixed(1)+'s frames '+(q?q.totalVideoFrames:'?')+' paused '+video.paused);
+            serverLog('fmp4-copy',{stage:'12s-check',moved:+moved.toFixed(2),ahead:+ahead.toFixed(2),frames:q?q.totalVideoFrames:-1,dropped:q?q.droppedVideoFrames:-1,paused:video.paused,stuck:stuck});
+            if(stuck&&RX.current&&isRealPath(RX.current.id)){
+              RX.recode=true;
+              dev('video-error','fmp4 copy did not advance in 12s -> recode fallback (server re-encode to H.264)');
+              var start=(video.currentTime||startSec||0); RX._loadMax=45000;
+              playHls(hlsURL(RX.current.id), start);
+            }
+          },12000);
+        });
+        hls.on(Hls.Events.ERROR,function(e,d){
+          if(d&&!d.fatal){
+            jtHlsWarn(d);
+            if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&!quietAt) quietAt=Date.now();
+            return;
+          }
+          if(!d) return;
+          var det=(d&&d.details)||'', typ=(d&&d.type)||'';
+          // The client tells the server the output did not work: a fatal MEDIA error
+          // means MSE could not decode/append the delivered codec (e.g. an HEVC-in-TS
+          // stream-copy the chip decodes but hls.js/MSE does not). Re-request the SAME
+          // title with ?recode=1 (via hlsURL) so the server re-encodes to H.264 instead.
+          // Once per title (RX.recode guards a loop); a NETWORK error is moveHost's.
+          var mediaErr=(Hls.ErrorTypes&&typ===Hls.ErrorTypes.MEDIA_ERROR)||typ==='mediaError';
+          if(mediaErr && !RX.recode && RX.current && isRealPath(RX.current.id)){
+            RX.recode=true;
+            dev('video-error','hls '+det+' -> recode fallback (server re-encode to H.264)');
+            serverLog('recode-fallback',{details:det,fmp4:fmp4Copy});
+            var start=(video.currentTime||startSec||0); RX._loadMax=45000;
+            playHls(hlsURL(RX.current.id), start);
+            return;
+          }
+          dev('video-error','hls '+det+' '+typ);
+          if(typ===Hls.ErrorTypes.NETWORK_ERROR&&!quietAt) quietAt=Date.now();
+        });
+        hls.loadSource(url); hls.attachMedia(video);
+      } else { video.src=url; video.load(); primerPlay(); }
+    });
+  }
+  // The server this title plays from has stopped answering. What is buffered plays out; then it carries on, from the same second, on another server holding
+  // the file. With no other, it waits for this one to come back.
+  var moveT=null, moving=false, HOST_QUIET_MS=8000;
+  function moveHost(why){
+    var it=RX.current, was=hostFor(it.id).base;
+    if(moving||RX.state!=='player'||!isRealPath(it.id)) return;
+    clearTimeout(moveT);
+    if(!(window.UPCAST_HOST_FAILED&&window.UPCAST_HOST_FAILED(it.id))){
+      if(!RX.lost&&(video.error||bufferedAhead()<2)){
+        RX.lost=true; dev('video-error',was+' lost: '+why);
+        if(window.UPCAST_NOTICE) window.UPCAST_NOTICE('Lost the connection to the server playing this. Trying again\u2026');
+      }
+      if(!RX.isHls) moveT=setTimeout(function(){ if(RX.current===it&&RX.state==='player') playDirect(mediaURLFor(it.id), video.currentTime, false); },5000);
+      return;
+    }
+    var h=hostFor(it.id);
+    logTo(h.base,'host-move',{why:why,from:was,to:h.base,ahead:+bufferedAhead().toFixed(1),t:+(video.currentTime||0).toFixed(1)});
+    // The new server decides how to deliver from this device's codecs, as it does for any title.
+    var ready=postCaps(h); moving=true;
+    (function go(){
+      if(RX.current!==it||RX.state!=='player') return;
+      if(!video.error&&bufferedAhead()>6){ moveT=setTimeout(go,500); return; }
+      var t=video.currentTime;
+      ready.then(function(){ if(RX.current!==it||RX.state!=='player') return; moving=false; dev('load','carrying on from '+h.base+' @'+Math.floor(t)+'s'); if(RX.isHls) playHls(hlsURL(it.id), t); else playDirect(mediaURLFor(it.id), t, false); });
+    })();
+  }
+  video.addEventListener('error',function(){ if(!RX.isHls&&!usingSample&&video.error&&video.error.code===2) moveHost('direct network error'); });
+  // Tell the server holding a title what this device can decode; resolves its delivery plan, or null
+  // when it gave none. rejects when the server could not be reached.
+  function postCaps(h){
+    return fetch(h.base+'/client-caps?name='+encodeURIComponent(fileBase(h.path)),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign(buildCaps(),{audioLang:audioLang(RX.current.id)}))})
+      .then(function(r){ return r.ok?r.json().catch(function(){ return null; }):null; });
+  }
+  function loadSelected(item, startSec){
+    RX.lost=false; moving=false; clearTimeout(moveT);
+    RX.recode=false; // a new title: try the efficient delivery first, recode only if it fails to play
+    if(S.url){ RX._loadMax=8000; setSampleTracks(); playDirect(S.url, startSec, false); return; }
+    if(isRealPath(item.id)){
+      RX._loadMax=45000;
+      var host=hostFor(item.id), name=fileBase(host.path), url=mediaURLFor(item.id);
+      fetchLocalTracks(name, host.base);
+      // With another server holding the title, one that has not answered in 8s is not waited for.
+      var asked=postCaps(host), others=((window.UPCAST_HOSTS&&window.UPCAST_HOSTS(item.id))||[]).length>1;
+      if(others) asked=Promise.race([asked,new Promise(function(_,no){ setTimeout(no,8000,new Error('no answer in 8s')); })]);
+      asked.catch(function(e){ return {unreachable:''+e}; })
+        .then(function(plan){
+          if(RX.state!=='player'||RX.current!==item) return;
+          if(plan&&plan.unreachable){
+            dev('load',host.base+' did not answer: '+plan.unreachable);
+            if(window.UPCAST_HOST_FAILED&&window.UPCAST_HOST_FAILED(item.id)){ var nh=hostFor(item.id).base; logTo(nh,'host-move',{why:plan.unreachable,from:host.base,to:nh,t:startSec||0}); loadSelected(item, startSec); return; }
+            plan=null;
+          }
+          // The server could not read the file at all (no container it recognises: a damaged file,
+          // or one the downloader reserved but never filled). Nothing will play, so say so and go
+          // back, instead of a 45s loading screen that ends in silence.
+          if(plan&&plan.success===false&&plan.reason==='cannot-analyze'){
+            dev('load','unplayable '+name+': '+(plan.message||plan.reason));
+            serverLog('unplayable',{reason:plan.reason});
+            stopPlayback();
+            var label=(item.title||name)+(item.subtitle?(' \u00b7 '+item.subtitle):'');
+            try{ if(window.UPCAST_NOTICE) window.UPCAST_NOTICE('Can\u2019t play '+label+': the file can\u2019t be read. It may be damaged or incomplete; try downloading it again.'); }catch(e){}
+            return;
+          }
+          // Browsers/WebView can only DEMUX a few containers (mp4/webm/ogg). An
+          // mkv/avi/ts/mov plays natively ONLY on a platform-backed player (the
+          // Cast receiver, real Google TV) - a plain WebView (this mock, the
+          // sideloaded APK, the emulator) leaves readyState stuck at HAVE_METADATA
+          // forever, however "directly playable" the server judges the codecs. So
+          // force the HLS (remux) endpoint for any non-native container, matching
+          // the preview path which already always routes real titles through HLS.
+          var ext=(name.split('.').pop()||'').toLowerCase();
+          var nativeContainer=(ext==='mp4'||ext==='m4v'||ext==='webm'||ext==='ogv'||ext==='ogg');
+          // The server serves the BARE media URL as an HLS playlist whenever its
+          // /client-caps verdict is not direct - a codec transcode (transcodeNeeded)
+          // OR a container-only remux (hls && !direct) - and a plain <video src>
+          // then stalls at HAVE_NOTHING on the manifest it cannot demux (the "plays
+          // a preview but won't play" report). Mirror the PWA (startDirectPlay): go
+          // HLS for a non-native container AND whenever the stored-caps verdict says
+          // the source is not direct-playable. Only play the bare URL direct when the
+          // server agrees it is direct (or gave no verdict at all).
+          var serverHLS=!!(plan&&plan.success&&(plan.transcodeNeeded||(plan.hls&&!plan.direct))&&plan.transcodeAvailable!==false);
+          var needHLS=!nativeContainer||serverHLS;
+          RX.baseNeedsHls=needHLS;   // the pre-boost delivery, so applyServerGain can return to direct when boost drops to <=100%
+          if(RX.gain>1) needHLS=true;   // an active volume boost raced in ahead of this verdict: a boost >100% must ride the gain transcode
+          dev('load','verdict '+name+' ext='+ext+' transcode='+(plan?plan.transcodeNeeded:'?')+' direct='+(plan?plan.direct:'?')+' -> '+(needHLS?'hls':'direct'));
+          // ?hls=1 SELF-DESCRIBES the transcode so the segment/playlist GETs do
+          // not depend on the IP-keyed caps store (raced/cross-origin/Tailscale).
+          if(needHLS) playHls(hlsURL(item.id), startSec); else playDirect(url, startSec, false);
+        });
+      return;
+    }
+    RX._loadMax=8000; setSampleTracks(); playDirect('/mock-receiver/sample.mp4', startSec, true);
+  }
+  // Publish the current media context for the patch (track lists + defaults).
+  function audDefaultIdx(){ var a=RX.tracks.audio||[]; for(var i=0;i<a.length;i++) if(a[i].default) return i; return a.length?0:-1; }
+  function publishMedia(){
+    var it=RX.current||{};
+    window.UPCAST_MEDIA={
+      name:(isRealPath(it.id)?fileBase(it.id):('mock:'+(it.id||'sample'))),
+      title:it.title||'', subtitle:RX.tracks.subtitle||[], audio:RX.tracks.audio||[],
+      subIdx:-1, audIdx:audDefaultIdx(), vol:Math.round(VOL*100), maxh:(RX.maxh||0), lvlH:(RX.maxh<0?RX.lvlH:0)
+    };
+  }
+  // The base's play executor: the patch's /load-media beacon lands here.
+  function select(item, startSec, maxh){
+    RX.current=item||{id:'sample',title:'Sample clip',subtitle:'test'}; startSec=startSec||0;
+    if(typeof maxh==='number' && maxh>=-1) RX.maxh=maxh; // apply Settings > Default quality (-1 Auto, 0 source, or a cap) as this title's start
+    RX.isHls=false;
+    // Volume BOOST (>100%) resets per title: a fresh stream carries no server gain until the patch
+    // re-applies this series' boost (per-series memory). Normal volume (<=100%) is left untouched.
+    RX.gain=1; if(VOL>1) VOL=1;
+    try{video.classList.remove('ready');}catch(e){}   // re-gate: keep the <video> (and its native WebView placeholder) hidden until the new frame paints
+    setState('player');
+    clearSubtitle(); RX.audioSel=null;
+    video.loop=!!S.loop;
+    loadSelected(RX.current, startSec);
+    publishMedia();
+    showLoading(RX.current);
+  }
+  // Deep link (upcast://play?path=<media>&seconds=<n>): the TV app's MainActivity hands the path
+  // here when it receives an ACTION_VIEW for the upcast scheme. Play it exactly as the patch's own
+  // load-media beacon does, so resume, quality and per-series settings all follow the same path.
+  // Returns false when it could not start, which the app takes as "the page is not ready yet".
+  window.UPCAST_DEEP_LINK=function(path, seconds){
+    if(!path) return false;
+    try{ if(RX.state==='intro') endIntro(); }catch(e){}
+    var it=parsePath(path);
+    select({id:path, title:it.title, subtitle:it.subtitle}, +seconds||0);
+    dev('act','deep link '+fileBase(path)+(seconds?(' @'+Math.floor(seconds)+'s'):''));
+    return true;
+  };
+  function seekTo(t){ try{ if(video.duration){ var to=Math.max(0,Math.min(video.duration-0.3,t)); jtNote('remote',to); video.currentTime=to; } }catch(e){} }
+  function stopPlayback(){ try{video.pause();}catch(e){} persistResume(); reportServerProgress(true); setState('idle'); saveLast({screen:'browse',at:Date.now()}); }
+
+  // ---- tracks (real subtitles + audio of the selected file) ----
+  var subTrackEl=null, _sampleVTTUrl=null;
+  function subKey(row){ return row.sample?'sample':((row.source||'')+':'+row.track); }
+  function trackLabelSub(row){ if(row.off) return 'Off'; if(row.sample) return 'English (sample)';
+    return row.title || row.language || (row.source==='sidecar'?'External subtitles':'Subtitles'); }
+  function trackLabelAudio(row){ if(row.sample) return row.title||'Stereo'; return row.title || row.language || 'Audio track'; }
+  function vtime(s){var h=(s/3600)|0,m=((s/60)|0)%60,x=s%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x.toFixed(3);}
+  function subsVTT(){
+    var cues=[[1,4,'Upcast mock receiver'],[5,9,'Subtitles are rendered by the receiver'],[10,15,'Pick a track from Subtitles on the remote'],
+      [16,24,'Everything is controllable from the remote'],[25,40,'Real files expose their own audio + subtitle tracks'],[41,59,'A 60 second test clip']];
+    var v='WEBVTT\n\n'; cues.forEach(function(c){ v+=vtime(c[0])+' --> '+vtime(c[1])+'\n'+c[2]+'\n\n'; }); return v;
+  }
+  function sampleVTTUrl(){ if(_sampleVTTUrl) return _sampleVTTUrl; try{ _sampleVTTUrl=URL.createObjectURL(new Blob([subsVTT()],{type:'text/vtt'})); }catch(e){ _sampleVTTUrl=''; } return _sampleVTTUrl; }
+  function setSampleTracks(){
+    RX.tracks={name:'',subtitle:[{sample:true,language:'en',title:'English (sample)',source:'embedded',track:0,index:0}],
+      audio:[{sample:true,title:'Stereo',language:'',channels:2,codec:'aac',track:0,index:0,default:true}]};
+    RX.audioSel=0;
+  }
+  function fetchLocalTracks(name, base){
+    RX.tracks={name:name,base:base||'',subtitle:[],audio:[]}; RX.audioSel=null;
+    fetch((base||'')+'/local-tracks?name='+encodeURIComponent(name)+'&alang='+encodeURIComponent(audioLang(RX.current.id))).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+      .then(function(j){
+        if(RX.tracks.name!==name) return;
+        if(!j||j.success===false){ dev('load','tracks none for '+name); publishMedia(); return; }
+        RX.tracks.subtitle=(j.subtitle||[]); RX.tracks.audio=(j.audio||[]);
+        RX.audioSel=defaultAudioTrack();
+        dev('load','tracks subs='+RX.tracks.subtitle.length+' audio='+RX.tracks.audio.length);
+        publishMedia();
+      });
+  }
+  function defaultAudioTrack(){ var a=RX.tracks.audio||[]; for(var i=0;i<a.length;i++) if(a[i].default) return a[i].track; return a.length?a[0].track:-1; }
+  function clearSubtitle(){
+    SUBS.on=false; SUBS.key='';
+    var el=$('#subtitle'); if(el){ el.classList.remove('on'); el.textContent=''; }
+    if(subTrackEl){ try{ if(subTrackEl.track) subTrackEl.track.mode='disabled'; }catch(e){} try{ subTrackEl.remove(); }catch(e){} subTrackEl=null; }
+  }
+  function renderCue(tt){ var el=$('#subtitle'); if(!el) return;
+    if(!SUBS.on||!tt.activeCues||!tt.activeCues.length){ el.classList.remove('on'); el.textContent=''; return; }
+    el.innerHTML='';
+    for(var i=0;i<tt.activeCues.length;i++){
+      if(i) el.appendChild(document.createElement('br'));
+      var cue=tt.activeCues[i];
+      try{ el.appendChild(cue.getCueAsHTML()); }catch(e){ el.appendChild(document.createTextNode(cue.text||'')); }
+    }
+    el.classList.add('on'); }
+  function toast(m){ dev('act','toast: '+m); }
+  function setSubtitle(row){
+    clearSubtitle();
+    if(!row){ toast('Subtitles Off'); return; }
+    var url;
+    if(row.sample){ url=sampleVTTUrl(); }
+    else if(RX.tracks.name){
+      url=RX.tracks.base+'/local-subtitle?name='+encodeURIComponent(RX.tracks.name)+(row.track>=0?('&track='+row.track):'');
+      // Another server's subtitles come in as text first: a <track> loads only from this page's own.
+      if(RX.tracks.base&&RX.tracks.base!==location.origin){
+        var of=RX.tracks, key=SUBS.key=subKey(row); SUBS.on=true;
+        fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.blob(); }).then(function(b){
+          if(RX.tracks===of&&SUBS.on&&SUBS.key===key) addSubtitle(row, URL.createObjectURL(b));
+        }).catch(function(e){ dev('video-error','subtitles from '+of.base+': '+e); if(window.UPCAST_NOTICE) window.UPCAST_NOTICE('Those subtitles could not be loaded.'); });
+        return;
+      }
+    }
+    else { toast('Subtitles unavailable'); return; }
+    if(!url){ toast('Subtitles unavailable'); return; }
+    addSubtitle(row, url);
+  }
+  function addSubtitle(row, url){
+    var t=document.createElement('track'); t.kind='subtitles'; t.label=trackLabelSub(row)||'Subtitles'; t.srclang=row.language||'en'; t.src=url; t.default=true;
+    video.appendChild(t); subTrackEl=t; SUBS.on=true; SUBS.key=subKey(row);
+    var wire=function(){ try{ var tt=t.track; if(!tt) return; tt.mode='hidden'; tt.oncuechange=function(){ renderCue(tt); }; renderCue(tt); }catch(e){} };
+    t.addEventListener('load',wire); setTimeout(wire,300); setTimeout(wire,900);
+    toast('Subtitles: '+(trackLabelSub(row)||'On'));
+  }
+  function setAudio(row){
+    if(!row){ return; }
+    var was=RX.audioSel; RX.audioSel=row.track;
+    if(row.sample || !RX.isHls || !RX.current || !isRealPath(RX.current.id)){ toast('Audio: '+trackLabelAudio(row)); return; }
+    if(was===row.track){ toast('Audio: '+trackLabelAudio(row)); return; }
+    var start=(video.currentTime||0);
+    var url=hlsURL(RX.current.id);
+    RX._loadMax=45000; showLoading(RX.current);
+    playHls(url, start);
+    toast('Audio: '+trackLabelAudio(row));
+  }
+
+  // ---- volume + boost (Web Audio gain so boost above 100% is real) ----
+  var audioCtx=null, srcNode=null, gainNode=null, compNode=null, VOL=1;
+  function gainForVol(v){ return v<=1 ? v : 1+(v-1)*7; } // 200% -> 8x (+18 dB): quiet old-movie masters need the headroom; a limiter in the server encode keeps it clip-safe
+  function ensureAudioGraph(){
+    if(gainNode) return true;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+      audioCtx=new AC();
+      srcNode=audioCtx.createMediaElementSource(video);
+      gainNode=audioCtx.createGain(); gainNode.gain.value=gainForVol(VOL);
+      compNode=audioCtx.createDynamicsCompressor();
+      try{ compNode.threshold.value=-8; compNode.knee.value=6; compNode.ratio.value=12; compNode.attack.value=0.003; compNode.release.value=0.25; }catch(e){}
+      srcNode.connect(gainNode); gainNode.connect(compNode); compNode.connect(audioCtx.destination);
+      dev('info','audio graph ready (gain + limiter, 200% = +12 dB)');
+      return true;
+    }catch(e){ dev('error','audio graph: '+((e&&e.message)||e)); return false; }
+  }
+  var _gainT=null, _gainPending=1;
+  function setVolume(v, show){
+    VOL=Math.max(0,Math.min(2, Math.round(v*100)/100));
+    // <=100% is the native element volume (perfect A/V sync). Boost >100% is applied
+    // in the SERVER transcode (?gain=) so the loudness is IN the stream and there is NO
+    // client Web Audio to drift the sound behind the picture. The reload is debounced
+    // so dragging the bar does not thrash the transcode.
+    try{ video.volume=(VOL>=1?1:VOL); video.muted=(VOL<=0); }catch(e){}
+    var g=(VOL>1?gainForVol(VOL):1);
+    if(Math.abs(g-(RX.gain||1))>0.01){ _gainPending=g; clearTimeout(_gainT); _gainT=setTimeout(applyServerGain, 550); }
+    dev('act','volume '+Math.round(VOL*100)+'%'+(VOL>1?' (boost x'+g.toFixed(1)+', server gain)':''));
+  }
+  // Boost >100% is applied in the SERVER transcode, so a direct-play title must SWITCH to the HLS
+  // gain endpoint when boost engages, and switch BACK to direct when it drops to <=100%. A title
+  // that inherently needs HLS (mkv / codec transcode: RX.baseNeedsHls) always stays on HLS.
+  function applyServerGain(){
+    var g=_gainPending||1; if(Math.abs(g-(RX.gain||1))<0.01) return;
+    RX.gain=g;
+    if(RX.state!=='player'||!RX.current||!isRealPath(RX.current.id)) return;
+    var start=(video.currentTime||0); RX._loadMax=45000;
+    if(RX.baseNeedsHls||g>1){   // boost (g>1) needs the gain transcode; an inherent-HLS title stays HLS
+      showLoading(RX.current); playHls(hlsURL(RX.current.id), start);
+      dev('act','apply boost x'+g.toFixed(2)+' via server transcode (reload @'+Math.floor(start)+'s)');
+    } else if(RX.isHls){   // boost off on a direct-capable title: return to the efficient direct stream
+      showLoading(RX.current); playDirect(mediaURLFor(RX.current.id), start, false);
+      dev('act','boost off -> direct playback (reload @'+Math.floor(start)+'s)');
+    }
+  }
+
+  // Reveal the <video> only once a REAL frame is presented, so the native WebView media
+  // placeholder (the grey poster/play graphic drawn before the first composited frame) never
+  // flashes between the loading splash and playback. opacity:0 (.ready toggles it) hides that
+  // native placeholder too; the transparent poster covers the hardware-video-overlay case.
+  function markVideoReady(){ try{ video.classList.add('ready'); }catch(e){} }
+  function revealVideoOnFrame(){
+    try{
+      if('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(markVideoReady); // exact first composited frame
+      // Safety net that will NOT reveal an empty <video> (the native placeholder): only show once the
+      // element actually HAS a frame (readyState>=2). A resume seeks to a mid-point and can take >1s to
+      // buffer there, so poll for a real frame rather than reveal on a fixed timeout. rVFC and the 'playing' event still reveal sooner when they fire.
+      var tries=0;
+      (function waitFrame(){
+        if(video.classList.contains('ready')) return;
+        if(video.readyState>=2 || tries>40){ markVideoReady(); return; } // HAVE_CURRENT_DATA, or ~6s hard cap
+        tries++; setTimeout(waitFrame, 150);
+      })();
+    }catch(e){ markVideoReady(); }
+  }
+  // ---- per-selection loading screen ----
+  var LOAD_MIN=1600, LOAD_MAX=8000, ldShown=false, ldReady=false, ldStart=0, ldMaxT=null, ART={};
+  function showLoading(item){
+    ldShown=true; ldReady=false; ldStart=Date.now();
+    clearTimeout(ldMaxT); ldMaxT=setTimeout(function(){ ldReady=true; finishLoading(); }, RX._loadMax||LOAD_MAX);
+    // Show the RECEIVER PATCH's loading splash (the single, Videostream-style one)
+    // instead of this harness splash, so the app has ONE loading screen on a browse
+    // pick AND between episodes. Keep the lifecycle above: hideLoading() still gates
+    // playback start. Fall back to the local #loading only if the patch is absent.
+    if(window.UPCAST_LOADING){ window.UPCAST_LOADING(item); dev('state','loading "'+((item&&item.title)||'')+'" (patch splash)'); return; }
+    var el=$('#loading'); if(!el) return;
+    el.querySelector('.ld-title').textContent=item.title||'';
+    el.querySelector('.ld-sub').textContent=item.subtitle||'';
+    var bg=el.querySelector('.ld-bg'); bg.style.backgroundImage=''; setLoadingBg(item.id,bg);
+    el.classList.add('on');
+    dev('state','loading "'+(item.title||'')+'"');
+  }
+  function setLoadingBg(id,bg){
+    if(!id||(''+id).indexOf('demo-')===0||!isRealPath(id)) return;
+    if(ART[id]){ bg.style.backgroundImage='url('+ART[id]+')'; return; }
+    var host=hostFor(id);
+    fetch(host.base+'/art?role=&keystoneId=receiver&keystoneVersion=2&path='+encodeURIComponent(host.path))
+      .then(function(r){return r.json();}).then(function(j){ if(j&&j.art){ ART[id]='data:image/jpeg;base64,'+j.art; if(ldShown&&bg) bg.style.backgroundImage='url('+ART[id]+')'; } }).catch(function(){});
+  }
+  function markReady(){ if(ldShown&&!ldReady){ ldReady=true; finishLoading(); } }
+  function finishLoading(){ if(!ldShown||!ldReady) return; if(params&&params.get('hold')) return; clearTimeout(ldMaxT); setTimeout(hideLoading, Math.max(0, LOAD_MIN-(Date.now()-ldStart))); }
+  function hideLoading(){
+    if(!ldShown||RX.state!=='player') return; ldShown=false;
+    $('#loading').classList.remove('on');
+    try{ video.muted=(VOL<=0); if(!gainNode) video.volume=Math.min(1,VOL); }catch(e){}
+    function done(){ if(window.UPCAST_HIDE_LOADING) window.UPCAST_HIDE_LOADING(); revealVideoOnFrame(); } // hide the patch splash when playback starts; reveal the video only on a real presented frame
+    var p=video.play(); if(p&&p.then) p.then(done).catch(done); else done();
+  }
+  function cancelLoading(){ ldShown=false; clearTimeout(ldMaxT); var el=$('#loading'); if(el) el.classList.remove('on'); if(window.UPCAST_HIDE_LOADING) window.UPCAST_HIDE_LOADING(); }
+
+  // ---- video events (progress persistence + buffering + end) ----
+  video.addEventListener('timeupdate',function(){ saveProgressThrottled(); });
+  video.addEventListener('pause',function(){ reportServerProgress(true); });
+  // If the system takes over (backgrounds or kills the app) or the page is torn down,
+  // save progress to the server IMMEDIATELY with a keepalive fetch (a plain fetch is
+  // dropped on unload). Pause already force-saves; these cover the paths where no
+  // clean pause event fires.
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ persistResume(); reportServerProgress(true,true); } });
+  window.addEventListener('pagehide',function(){ persistResume(); reportServerProgress(true,true); });
+  // A/V resync: lag/buffering can drift the HLS audio + video apart (hls.js appends
+  // them to SEPARATE MSE buffers, so a stall can leave them misaligned). After a REAL
+  // stall, nudge currentTime a hair to flush + realign the decode pipeline (what a
+  // manual re-seek does), gated by stall length + an 8s cooldown so it never loops.
+  var _stallAt=0, _lastResync=0;
+  function avResyncOnRecovery(){
+    if(!_stallAt) return; var stalled=Date.now()-_stallAt; _stallAt=0;
+    if(stalled<1200||RX.state!=='player'||!video.duration||Date.now()-_lastResync<8000) return;
+    _lastResync=Date.now();
+    try{ var t=video.currentTime; if(t>0.1&&t<video.duration-0.3){ jtNote('resync',t+0.03); video.currentTime=t+0.03; dev('av-sync','resync after '+(stalled/1000).toFixed(1)+'s stall @'+t.toFixed(1)); } }catch(e){}
+  }
+  // Screen: the TV app (window.UpcastApp.keepAwake, app 1.5+) holds the screen on while this player
+  // plays or buffers, and for AWAKE_PAUSED_MS after it pauses; released at the end, on an error, or on leaving the player. The app's
+  // hold is a lease this page renews every 30s, from a timer while held (no timeupdate fires while
+  // paused). Everything else lets the TV run its screensaver and sleep timer. An older app (no keepAwake) keeps its own permanent hold.
+  var AWAKE_PAUSED_MS=15*60*1000, awakeOn=false, awakeAt=0, pausedAt=0, awakeT=null;
+  function syncAwake(){
+    var now=Date.now(), inPlayer=RX.state==='player'&&!video.ended&&!video.error;
+    if(!inPlayer||!video.paused) pausedAt=0; else if(!pausedAt) pausedAt=now;
+    var left=pausedAt?AWAKE_PAUSED_MS-(now-pausedAt):Infinity, want=inPlayer&&left>0;
+    if(want!==awakeOn||(want&&now-awakeAt>=30000)){
+      awakeOn=want; awakeAt=now;
+      try{ if(window.UpcastApp&&typeof window.UpcastApp.keepAwake==='function') window.UpcastApp.keepAwake(want); }catch(e){}
+    }
+    clearTimeout(awakeT); awakeT=want?setTimeout(syncAwake,Math.min(30000,left+50)):null; // renew; end a paused hold on time
+  }
+  ['play','playing','pause','ended','emptied','error','timeupdate'].forEach(function(ev){ video.addEventListener(ev,syncAwake); });
+  video.addEventListener('waiting',function(){ if(!_stallAt) _stallAt=Date.now(); $('#buffering').classList.add('on'); dev('buffering','waiting'); });
+  video.addEventListener('playing',function(){ $('#buffering').classList.remove('on'); avResyncOnRecovery(); markVideoReady(); });
+  video.addEventListener('canplay',function(){ $('#buffering').classList.remove('on'); markReady(); });
+  video.addEventListener('loadeddata',function(){ markReady(); });
+  video.addEventListener('error',function(){ $('#buffering').classList.remove('on'); dev('video-error','media error'); });
+  video.addEventListener('ended',function(){
+    var cur=RX.current;
+    reportServerProgress(true);        // mark the finished episode complete on the server
+    markFinished(cur);
+    if(video.loop) return;
+    // Auto-advance to the next episode like the real receiver does. The patch resolves
+    // the next episode from the ordered catalog (the server can't drive it for a WebView).
+    if(isRealPath(cur&&cur.id) && window.UPCAST_NEXT_EP){
+      window.UPCAST_NEXT_EP(cur.id).then(function(nx){
+        if(RX.state!=='player'||RX.current!==cur) return;   // user navigated away meanwhile
+        if(nx){ dev('act','auto-advance -> '+fileBase(nx.id)); select({id:nx.id,title:nx.title,subtitle:nx.subtitle},0); }
+        else stopPlayback();
+      });
+    } else stopPlayback();
+  });
+
+  // ---- jump / stall / dropped-frame telemetry (lands in server.log via /client-log) ----
+  // A "the video randomly jumps" report was undiagnosable: the server only sees segment
+  // requests and ~6s progress pings, so it cannot tell a remote scrub from the player moving
+  // on its own, and a purely visual skip (dropped frames) moves no playhead at all. So the
+  // TV reports every playhead discontinuity WITH its cause - a remote scrub (seekTo), a
+  // load/resume seek (armSeek), an hls.js buffer-hole skip or stall nudge (its non-fatal
+  // ERROR events), or 'unexplained' - plus every stall of 1s+ and every dropped-frame burst.
+  // Rate-limited per kind and capped per title, so a bad stream cannot flood the log.
+  var JT={t:0, at:0, cause:null, causeAt:0, causeTo:0, hls:null, hlsAt:0, loadAt:0, stallAt:0, stallT:0, q:null, sent:{}, n:0, warns:[], frags:[]};
+  function jtLoad(){ JT.loadAt=Date.now(); JT.t=0; JT.at=0; JT.q=null; JT.n=0; JT.stallAt=0; JT.warns=[]; JT.frags=[]; }
+  // hls.js's own warnings, via its logger (config.debug). Every level must be supplied: hls.js
+  // falls back to the console for any level missing from the object. A playhead move it makes
+  // itself ("skipping hole, adjusting currentTime from X to Y", a nudge, the start seek) marks
+  // the cause; the last few warnings ride along on any jump.
+  function jtHlsLog(){ try{
+    var m=[].slice.call(arguments).join(' ').slice(0,220), now=Date.now(), key=m.replace(/[-\d.]+/g,'#'), last=JT.warns[JT.warns.length-1];
+    if(last&&last.k===key){ last.at=now; last.m=m; last.n=(last.n||1)+1; }   // a repeating warning (e.g. a 1ms overlap per fragment) keeps one slot
+    else { JT.warns.push({at:now, m:m, k:key}); if(JT.warns.length>6) JT.warns.shift(); }
+    if(/skipping hole|Nudging|seek to target start|adjusting start position/.test(m)){ JT.hls={details:'moved-playhead', reason:m.slice(0,200)}; JT.hlsAt=now; }
+  }catch(e){} }
+  var JT_NOOP=function(){}, JT_LOGGER={trace:JT_NOOP, debug:JT_NOOP, log:JT_NOOP, info:JT_NOOP, warn:jtHlsLog, error:jtHlsLog};
+  function jtFrag(sn, expect, got, end){
+    JT.frags.push({sn:sn, exp:(expect==null?null:+expect.toFixed(2)), got:+(+got).toFixed(2), end:+(+end).toFixed(2)}); if(JT.frags.length>4) JT.frags.shift();
+    if(expect!=null && Math.abs(got-expect)>1) jtSend('frag-mismatch', {sn:sn, expect:+expect.toFixed(2), got:+(+got).toFixed(2), end:+(+end).toFixed(2)}, 2000);
+  }
+  function jtContext(){ var now=Date.now(); return { warns:JT.warns.filter(function(w){ return now-w.at<15000; }).map(function(w){ return (w.n>1?('x'+w.n+' '):'')+w.m; }).slice(-3), frags:JT.frags.slice(-3) }; }
+  function jtNote(cause, to){ JT.cause=cause; JT.causeAt=Date.now(); JT.causeTo=to; }
+  function jtRanges(){ var o=[]; try{ var b=video.buffered; for(var i=0;i<b.length&&i<6;i++) o.push([+b.start(i).toFixed(2),+b.end(i).toFixed(2)]); }catch(e){} return o; }
+  function jtSend(kind, o, minGapMs){
+    var now=Date.now(); if(JT.n>=40 || now-(JT.sent[kind]||0)<minGapMs) return;
+    JT.sent[kind]=now; JT.n++;
+    o.t=+(video.currentTime||0).toFixed(2); o.buf=jtRanges(); o.rs=video.readyState; o.paused=video.paused;
+    dev(kind==='jump'?'seek':'buffering', kind+' '+JSON.stringify(o).slice(0,240)); serverLog(kind, o);
+  }
+  function jtHlsWarn(d){
+    var det=d.details||'', why=(d.reason||(d.error&&d.error.message)||'')+'';
+    JT.hls={details:det, reason:why.slice(0,160)}; JT.hlsAt=Date.now();
+    // Stalls get their own event (with the measured duration); report the other warnings.
+    if(!/bufferStalledError/.test(det)) jtSend('hls-warn', {details:det, reason:why.slice(0,200), frag:(d.frag&&d.frag.sn!=null)?d.frag.sn:null}, 3000);
+  }
+  video.addEventListener('timeupdate',function(){ if(!video.seeking){ JT.t=video.currentTime; JT.at=Date.now(); } });
+  video.addEventListener('seeking',function(){
+    var now=Date.now(), to=video.currentTime, cause=JT.cause, causeAt=JT.causeAt, causeTo=JT.causeTo; JT.cause=null;
+    if(!JT.at || RX.state!=='player' || now-JT.loadAt<4000) return;              // no baseline yet, or the load-time start seek
+    var expect=JT.t+((video.paused||JT.stallAt)?0:(now-JT.at)/1000), jump=to-expect;   // a stalled playhead does not advance
+    if(Math.abs(jump)<1.5) return;                                              // a nudge or a same-spot re-seek, not a jump
+    var why=(cause&&now-causeAt<2500&&Math.abs(causeTo-to)<1.5)?cause:((JT.hls&&now-JT.hlsAt<2500)?'hls:'+JT.hls.details:'unexplained');
+    var o={from:+JT.t.toFixed(2), to:+to.toFixed(2), jump:+jump.toFixed(2), cause:why, hls:(why.indexOf('hls:')===0?JT.hls.reason:undefined)};
+    if(why!=='remote'){ var c=jtContext(); o.warns=c.warns; o.frags=c.frags; }   // the player moved itself: ship its reasoning
+    jtSend('jump', o, why==='remote'?1500:0);
+  });
+  // Both edges of a stall re-anchor the baseline: the playhead did not advance meanwhile, and the
+  // resync listener (registered earlier) may already have nudged it on this same 'playing'.
+  video.addEventListener('waiting',function(){ JT.t=video.currentTime; JT.at=Date.now(); if(!JT.stallAt&&RX.state==='player'){ JT.stallAt=Date.now(); JT.stallT=video.currentTime; } });
+  video.addEventListener('playing',function(){
+    JT.t=video.currentTime; JT.at=Date.now();
+    if(!JT.stallAt) return; var dur=(Date.now()-JT.stallAt)/1000; JT.stallAt=0;
+    if(dur>=1 && Date.now()-JT.loadAt>4000) jtSend('stall', {at:+JT.stallT.toFixed(2), secs:+dur.toFixed(2), ahead:+bufferedAhead().toFixed(2)}, 5000);
+  });
+  setInterval(function(){
+    if(RX.state!=='player'||video.paused||!video.getVideoPlaybackQuality) return;
+    var q=video.getVideoPlaybackQuality(), p=JT.q; JT.q={d:q.droppedVideoFrames, f:q.totalVideoFrames};
+    if(!p || Date.now()-JT.loadAt<4000) return;
+    var dd=q.droppedVideoFrames-p.d, df=q.totalVideoFrames-p.f;
+    if(dd>=4) jtSend('frame-drop', {dropped:dd, frames:df}, 10000);
+  }, 5000);
+
+  var lastSave=0, lastSrvSave=0;
+  function saveProgressThrottled(){ var t=Date.now(); if(t-lastSave<2000) return; lastSave=t; persistResume(); reportServerProgress(false); }
+  // Report progress to the SERVER's cross-device store (like the real cast receiver
+  // and the PWA), not just localStorage - so the position follows the user to other
+  // devices and appears in Continue Watching. GET /set-progress (control tier; the
+  // receiver keystone auth). Only real library paths, throttled to ~5s + on pause/stop.
+  function reportServerProgress(force, keepalive){
+    var it=RX.current;
+    if(RX.state!=='player'||!it||!isRealPath(it.id)||!video.duration||!isFinite(video.duration)) return;
+    // A title only just started leaves no record, as the cast writer does: under a second reads as the
+    // original app's "finished" marker, and it would replace a real resume point anyway.
+    if(video.currentTime<10) return;
+    var t=Date.now(); if(!force && t-lastSrvSave<5000) return; lastSrvSave=t;
+    var opt={cache:'no-store'}; if(keepalive) opt.keepalive=true; // keepalive: survive page teardown (system takeover)
+    // Every server holding this title gets the position, each under its own path, so its watch
+    // state is right whichever server plays it next.
+    var hosts=(window.UPCAST_HOSTS&&window.UPCAST_HOSTS(it.id))||[{base:'',path:it.id}];
+    var q='&seconds='+video.currentTime.toFixed(1)+'&duration='+video.duration.toFixed(1)+'&keystoneId=receiver&keystoneVersion=2';
+    hosts.forEach(function(h){ try{ fetch(h.base+'/set-progress?mediaId='+encodeURIComponent(h.path)+q,opt).catch(function(){}); }catch(e){} });
+  }
+  function persistResume(){
+    if(RX.state!=='player'||!RX.current||!video.duration) return;
+    var it=RX.current;
+    RESUME[it.id]={id:it.id,title:it.title,subtitle:it.subtitle,art:it.art||null,hue:it.hue||200,
+      progress:video.currentTime,duration:video.duration,at:Date.now()};
+    var finished=video.currentTime>=video.duration*FINISH_FRAC||video.currentTime>=video.duration-FINISH_TAIL;
+    if(finished) delete RESUME[it.id];
+    saveResume(RESUME);
+    saveLast(finished?{screen:'browse',at:Date.now()}:{screen:'player',position:video.currentTime,
+      item:{id:it.id,title:it.title,subtitle:it.subtitle,art:it.art||null,hue:it.hue||200},at:Date.now()});
+  }
+  function markFinished(it){ if(it&&RESUME[it.id]){ delete RESUME[it.id]; saveResume(RESUME); } }
+
+  // ---- keys: the harness handles ONLY backtick (chrome) + intro-skip; the
+  //      patch owns all browse + player keys (it reads e.key). ----
+  document.addEventListener('keydown',function(e){
+    if(e.key==='`'){ toggleChrome(); e.preventDefault(); return; }
+    if(document.activeElement && /input|textarea|select/i.test(document.activeElement.tagName)) return;
+    if(RX.state==='intro'){ e.preventDefault(); endIntro(); return; }
+  },true);
+
+  // ---- startup intro ----
+  var introDone=false, introSafety=null;
+  function playIntro(){
+    introDone=false; document.body.classList.add('upcast-intro'); setState('intro');
+    introVideo.muted=true; introVideo.preload='auto';
+    var tries=0;
+    function retryOrEnd(why){ if(introDone) return; if(tries<2){ tries++; dev('intro-retry',why+' -> retry '+tries); setTimeout(go, 450); } else { dev('intro-error',why+' (gave up)'); endIntro(); } }
+    function go(){
+      if(introDone) return;
+      // A fresh query each attempt dodges a half-cached/aborted fetch on a cold WebView (first run).
+      introVideo.src='/receiver-intro.mp4?_='+Date.now();
+      try{introVideo.currentTime=0;}catch(e){}
+      try{introVideo.load();}catch(e){}
+      var p=introVideo.play();
+      if(p&&p.then) p.then(function(){ try{introVideo.muted=false;}catch(e){} }).catch(function(){ retryOrEnd('play-reject'); });
+    }
+    introVideo.onended=endIntro;
+    introVideo.onerror=function(){ retryOrEnd('load-fail'); };
+    go();
+    clearTimeout(introSafety); introSafety=setTimeout(endIntro, 12000);
+    dev('state','intro playing');
+  }
+  introVideo.addEventListener('pause',function(){ if(RX.state==='intro'&&!introDone&&!introVideo.ended){ try{introVideo.muted=true; introVideo.play();}catch(e){} }});
+  $('#intro-view').addEventListener('click',function(){ if(RX.state==='intro') endIntro(); });
+  function endIntro(){ if(introDone) return; introDone=true; clearTimeout(introSafety);
+    document.body.classList.remove('upcast-intro'); try{introVideo.pause();}catch(e){}
+    // Only the intro's own state gives way to idle: a play that started meanwhile (a
+    // load-media during the intro) must survive the intro ending or its 12s safety timer.
+    if(RX.state==='intro') setState('idle'); }
+
+  // ---- harness wiring: the dev remote dispatches real key events so it drives
+  //      the patch exactly as the TV remote would. ----
+  var SEM2KEY={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',ok:'Enter',back:'Escape',playpause:'MediaPlayPause',next:'MediaTrackNext',volup:'AudioVolumeUp',voldown:'AudioVolumeDown'};
+  function press(sem){ if(RX.state==='intro'){ endIntro(); return; } try{ document.dispatchEvent(new KeyboardEvent('keydown',{key:SEM2KEY[sem]||sem,bubbles:true,cancelable:true})); }catch(e){} }
+  $('#r-up').onclick=function(){press('up');}; $('#r-down').onclick=function(){press('down');};
+  $('#r-left').onclick=function(){press('left');}; $('#r-right').onclick=function(){press('right');};
+  $('#r-ok').onclick=function(){press('ok');}; $('#r-back').onclick=function(){press('back');};
+  $('#r-pp').onclick=function(){press('playpause');}; $('#r-ff').onclick=function(){press('next');};
+  $('#r-voldown').onclick=function(){press('voldown');}; $('#r-volup').onclick=function(){press('volup');};
+  $('#b-intro').onclick=function(){ playIntro(); };
+  var fUrl=$('#f-url'); fUrl.value=S.url;
+  fUrl.addEventListener('input',function(){S.url=this.value.trim();saveS();});
+  $('#t-loop').checked=S.loop; $('#t-loop').addEventListener('change',function(){S.loop=this.checked;video.loop=this.checked;saveS();});
+  $('#c-clear').onclick=function(){logEl.innerHTML='<div class="empty">Cleared.</div>';started=false;lines=[];};
+  $('#c-copy').onclick=function(){try{navigator.clipboard.writeText(lines.map(function(l){ return l.t+'  '+l.lvl+'  '+l.msg; }).join('\n'));dev('state','console copied');}catch(e){}};
+  function toggleChrome(){var h=$('#harness').classList.toggle('hidden'); $('#hint').classList.toggle('hidden',!h); document.body.classList.toggle('chrome-on',!h); $('#toggle-t').textContent=h?'Show chrome':'Hide chrome'; if(!h) devDraw();}
+  $('#toggle').onclick=toggleChrome; document.body.classList.add('chrome-on');
+  // ?app=1 (the sideloaded Android TV app / any clean embed): no dev harness, no
+  // hint overlay - just the receiver. The backtick still toggles the chrome back.
+  if(new URLSearchParams(location.search).get('app')==='1'){ toggleChrome(); var _h=$('#hint'); if(_h) _h.classList.add('hidden'); var _t=$('#toggle'); if(_t) _t.style.display='none'; }
+
+  // ---- load the shared patch (the UI) ----
+  function loadPatch(){
+    try{
+      var s=document.createElement('script'); s.id='upcast-patch-script';
+      // ?v=<patch content hash> so the mount/hot-swap and this boot load agree on the version; falls back to a cache-buster if the stamp is absent.
+      var V=window.__UPCAST_VER||{}; s.src='/receiver-patch.js?keystoneId=receiver&keystoneVersion=2&v='+(V.patch||Date.now())+'&b='+(V.build||'');
+      s.onload=function(){ dev('state','receiver-patch.js loaded (shared UI)'); };
+      s.onerror=function(){ dev('boot-error','receiver-patch.js failed to load'); };
+      document.head.appendChild(s);
+    }catch(e){ dev('boot-error',''+e); }
+  }
+
+  // ---- boot ----
+  var params=new URLSearchParams(location.search), startScreen=params.get('screen');
+  function boot(){
+    dev('state','mock harness boot | '+navigator.userAgent);
+    loadPatch();
+    if(startScreen==='player'){ setState('idle'); select({id:'sample',title:'Sample clip',subtitle:'test'}, 0); var pv=parseInt(params.get('vol'),10); if(pv) setTimeout(function(){ setVolume(pv/100); },900); }
+    else if(startScreen){ setState('idle'); }   // ?screen=home|library|kids: the patch shows browse
+    else {
+      // Startup: the intro plays ONCE, on the first-ever launch. Every later launch (restart)
+      // lands on BROWSE and never auto-loads the last video - restoring a half-watched title on
+      // relaunch was wrong; it stays resumable from Continue watching instead.
+      var launched=false; try{ launched=!!localStorage.getItem(LAUNCHED); }catch(e){}
+      if(!launched){ try{localStorage.setItem(LAUNCHED,'1');}catch(e){} dev('state','first launch -> intro'); playIntro(); }
+      else { dev('state','relaunch -> browse'); setState('idle'); }
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

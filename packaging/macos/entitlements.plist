@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-Runtime entitlements for the Developer-ID build (issue #7).
+
+  The set is deliberately MINIMAL: this app is non-sandboxed (the Mac App
+  Store is excluded per #42), ships no plugins, and loads no third-party
+  libraries, so no entitlement is required today. Add keys here ONLY if a
+  concrete runtime failure proves them necessary, and re-sign + re-notarize
+  when you do:
+
+    * com.apple.security.cs.disable-library-validation
+        Only if the Gio GUI fails to load a system/third-party library at
+        runtime under hardened runtime.
+    * com.apple.security.cs.allow-unsigned-executable-memory
+        Only if Gio/Metal shader compilation or cgo fails under hardened
+        runtime. (Go's own runtime needs no JIT entitlement.)
+
+  Phase-2 follow-up: com.apple.developer.networking.multicast — the managed
+  multicast entitlement. It requires Apple approval and an embedded
+  provisioning profile in the signature, so it is deliberately LEFT OUT of
+  phase 1: plain NSLocalNetworkUsageDescription (Info.plist) covers standard
+  mDNS/Bonjour discovery. Add it only if field testing shows discovery
+  silently returning no devices on some macOS versions.
+-->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

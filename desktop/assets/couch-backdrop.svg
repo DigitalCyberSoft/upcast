@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600" viewBox="0 0 2560 1600">
+  <!-- Neutral Upcast placeholder for the desktop window backdrop (the
+       original orange-couch photo was copyrighted — deleted, refs #40).
+       A quiet navy gradient with a faint chevron watermark; NOT final
+       brand art — owner-approved art replaces this. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B4468"/>
+      <stop offset="1" stop-color="#0B1D2C"/>
+    </linearGradient>
+  </defs>
+  <rect width="2560" height="1600" fill="url(#bg)"/>
+  <g transform="translate(1280 800)" opacity="0.08">
+    <path d="M0 -560 L280 -280 L210 -210 L0 -420 L-210 -210 L-280 -280 Z" fill="#FFFFFF"/>
+    <path d="M0 40 L280 320 L210 390 L0 180 L-210 390 L-280 320 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

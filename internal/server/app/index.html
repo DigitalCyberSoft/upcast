@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ef6c00">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Apply the persisted theme (and matching browser chrome color) BEFORE first
+     paint so there is no flash of the wrong theme. The persisted F5 view
+     (issue #46) is stamped the same way: html[data-view] carries the
+     player/series screen into the first paint - the <body> does not exist yet,
+     so the app.css rules for it stand in for body.state-* until app.js boots
+     (stampSavedView + restoreViewState remove the attribute when done). -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('upcast.pwa.theme') || 'auto';
+    var root = document.documentElement;
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+    else root.removeAttribute('data-theme');
+    var dark = t === 'dark' || (t === 'auto' && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#191919' : '#ef6c00');
+  } catch (e) { /* localStorage may be unavailable */ }
+  try {
+    var v = JSON.parse(sessionStorage.getItem('upcast.pwa.view') || 'null');
+    if (v && v.v === 1 && (v.view === 'series' || v.view === 'player')) {
+      document.documentElement.setAttribute('data-view', v.view);
+    }
+  } catch (e) { /* sessionStorage may be unavailable */ }
+})();
+</script>
+<!-- Initial/boot title (also the connecting-splash title). Once app.js boots,
+     setDocTitle() drives document.title per screen - the series name, the
+     now-playing item, "Search", "Recent Downloads", etc. - and resets to this
+     plain app name on the library/home. -->
+<title>Upcast</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="state-library">
+
+<!-- ================= ORANGE APP BAR ================= -->
+<div id="appbar">
+  <header id="topbar">
+    <button id="nav-back" class="icon-btn topbar-back" aria-label="Back" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+    </button>
+    <div id="topbar-title" class="topbar-title">My Library</div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn" title="Search" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+      </button>
+      <button id="cast-btn" class="icon-btn cast" title="Cast to TV" aria-label="Cast to TV">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.92-11-11-11zm20-7H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+      </button>
+      <button id="playlists-btn" class="icon-btn" title="Playlists" aria-label="Playlists" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z"/></svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" title="Theme: Auto" aria-label="Toggle theme">
+        <svg id="theme-ico-auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18V6a6 6 0 0 1 0 12z"/></svg>
+        <svg id="theme-ico-light" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+        <svg id="theme-ico-dark" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.39 5.39 0 0 1 16.5 12.9 5.4 5.4 0 0 1 11.1 7.5c0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+      <button id="settings-btn" class="icon-btn" title="More" aria-label="More options">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="searchbar" class="searchbar" hidden>
+    <svg viewBox="0 0 24 24" class="searchbar-ico" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+    <input id="search-input" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search your library" aria-label="Search your library">
+    <button id="search-clear" class="icon-btn" aria-label="Clear search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+
+  <div id="lib-tabs" class="tabstrip" role="tablist">
+    <button id="tab-recent" class="tab" role="tab">Recent Downloads</button>
+    <button id="tab-downloading" class="tab" role="tab" hidden>Downloading</button>
+    <button id="tab-library" class="tab active" role="tab">Alphabetical</button>
+  </div>
+</div>
+
+<main id="content">
+
+  <!-- ================= HOME / LIBRARY ================= -->
+  <section id="view-library" class="view">
+    <div id="lib-main">
+      <div id="continue-wrap" hidden>
+        <h2 class="section-title">Continue watching</h2>
+        <div id="continue-row" class="carousel"></div>
+      </div>
+
+      <div id="alpha-list" class="lib-list"></div>
+      <div id="lib-empty" class="empty" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 6l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <p class="empty-title">Your library is empty</p>
+        <p class="empty-hint">Open the server settings to add folders, then rescan the library.</p>
+        <button id="empty-settings" class="ghost-btn">Server settings</button>
+      </div>
+      <div id="search-empty" class="empty" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z" fill="currentColor"/></svg>
+        </div>
+        <p class="empty-title">No matching results</p>
+        <p class="empty-hint">Try a different title, series, or file name.</p>
+      </div>
+      <p id="lib-status" class="muted center"></p>
+      <!-- macOS first-run ~/Downloads TCC denial (issue #7): shown by
+           app.js when /status reports downloadsTccDenied - a grant nudge
+           instead of a silently skipped Downloads watch. -->
+      <p id="lib-downloads-nudge" class="lib-nudge" hidden>Upcast can't read <b>~/Downloads</b> - grant Files and Folders access in System Settings → Privacy &amp; Security, then restart.</p>
+    </div>
+
+    <div id="lib-recent" hidden>
+      <div id="recent-list" class="lib-list"></div>
+      <div id="recent-empty" class="empty" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        </div>
+        <p class="empty-title">No Recent Downloads Found</p>
+        <p class="empty-hint">Newly added media shows up here.</p>
+      </div>
+    </div>
+
+    <div id="lib-downloading" hidden>
+      <div id="downloading-list" class="lib-list"></div>
+      <div id="downloading-empty" class="empty" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        </div>
+        <p class="empty-title">No downloads in progress</p>
+        <p class="empty-hint">Unfinished downloads appear here while they buffer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERIES VIEW ================= -->
+  <section id="view-series" class="view" hidden>
+    <div id="series-art-wrap" class="series-art">
+      <!-- Two crossfading slide layers: the hero cycles the series poster then
+           each per-episode still (startSeriesSlideshow). Each layer holds a
+           blurred cover fill behind the contained image. -->
+      <div id="ssl-a" class="series-slide"><img class="ssl-bg" alt="" aria-hidden="true"><img class="ssl-fg" alt=""></div>
+      <div id="ssl-b" class="series-slide"><img class="ssl-bg" alt="" aria-hidden="true"><img class="ssl-fg" alt=""></div>
+      <div id="series-art-ph" class="series-art-ph" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+      </div>
+      <div class="series-art-shade"></div>
+      <div id="series-name" class="series-name"></div>
+      <div id="series-meta" class="series-meta"></div>
+    </div>
+    <div class="series-actions">
+      <button id="watch-all" class="watchall-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span class="wa-text"><span class="wa-main">Watch All</span><span class="wa-sub"></span></span>
+      </button>
+      <button id="shuffle-all" class="watchall-btn shuffle-btn" aria-label="Shuffle play every episode" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1L14.5 20H20v-5.5l-2 2-3.2-3.1z"/></svg>
+        <span class="wa-text"><span class="wa-main">Shuffle</span></span>
+      </button>
+    </div>
+    <div id="episode-list" class="list"></div>
+    <p id="series-status" class="muted center"></p>
+  </section>
+
+  <!-- ================= PLAYER ================= -->
+  <section id="view-player" class="view player" hidden>
+    <img id="player-backdrop" alt="" hidden>
+    <div id="player-backdrop-color" class="player-backdrop-color" hidden></div>
+    <!-- Local (This device) playback surface. Full-bleed, letterboxed (never
+         cropped). Hidden until a "This device" session starts; the custom
+         transport below drives it. playsinline keeps iOS inline until the user
+         picks fullscreen. -->
+    <video id="local-video" class="local-video" playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" hidden></video>
+    <div class="player-scrim"></div>
+    <!-- Tapping the video surface toggles play/pause (local mode, #2): it also
+         reveals the transport briefly and flashes the center glyph below. -->
+    <div id="local-tap" class="local-tap" hidden></div>
+    <!-- YouTube-style center play/pause flash on tap-to-toggle (local mode, #2).
+         Purely a visual affordance - pointer-events:none, never intercepts taps. -->
+    <div id="local-flash" class="local-flash" aria-hidden="true" hidden>
+      <svg class="local-flash-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="local-flash-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </div>
+    <div id="local-unplayable" class="local-unplayable" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      <p id="local-unplayable-msg" class="local-unplayable-msg">This video can’t be played in this browser.</p>
+      <p id="local-unplayable-sub" class="local-unplayable-sub">Its format isn’t supported for local playback. Cast it to a TV instead.</p>
+      <button id="unplayable-cast" class="primary-btn">Cast to a TV</button>
+    </div>
+    <div class="player-body">
+      <div class="player-top">
+        <button id="player-back" class="icon-btn" aria-label="Minimize player" title="Back to library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <!-- Currently-playing title across the top overlay (issue #119): shown in
+             local playback when a tap reveals the chrome, so you always see what
+             you're watching. Populated by setNowText; hidden in cast mode where
+             the now-block already shows the title. -->
+        <div id="player-top-title" class="player-top-title" aria-live="polite"></div>
+        <button id="fs-btn" class="icon-btn fs-btn" aria-label="Fullscreen" title="Fullscreen" hidden>
+          <svg id="fs-ico-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <svg id="fs-ico-exit" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+        </button>
+      </div>
+
+      <div class="now-block">
+        <div id="now-art-wrap" class="now-art"><img id="now-art" alt=""><span id="now-art-letter" class="now-art-letter" hidden></span></div>
+        <h2 id="now-title" class="now-title"></h2>
+        <p id="now-ep" class="now-ep" hidden></p>
+        <p id="now-sub" class="now-sub"></p>
+        <!-- Provider plot overview under the title (issue #99): populated by
+             setNowText from the library doc's description; hidden when the item
+             has no synopsis (offline parse), so nothing renders in its place. -->
+        <p id="now-desc" class="now-desc" hidden></p>
+        <!-- Transcode state badge (refs #47): "Transcoding - H.265→H.264",
+             driven by /status.transcode (cast) or the /client-caps plan (local). -->
+        <p id="transcode-badge" class="transcode-badge" hidden></p>
+      </div>
+
+      <div class="player-controls">
+        <div class="player-topcontrols">
+          <!-- Volume (#112): the speaker is a mute toggle; the slider is a
+               VERTICAL bar that pops up above it on hover / keyboard focus (the
+               standard desktop pattern), so it no longer spans the bar. On touch
+               (no hover) tapping the speaker also opens it (see toggleLocalMute). -->
+          <div class="vol-wrap">
+            <button id="vol-btn" class="vol-btn" type="button" aria-label="Mute" aria-pressed="false" title="Mute">
+              <svg id="vol-ico-on" viewBox="0 0 24 24" class="vol-icon" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+              <svg id="vol-ico-off" viewBox="0 0 24 24" class="vol-icon" aria-hidden="true" hidden><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+            </button>
+            <div class="vol-popup">
+              <!-- Boost gate: at full volume this "100%+" chip appears; tapping it
+                   is the deliberate extra step (with a warning) that raises the
+                   slider ceiling from 100 to 200 so volume can exceed 100%. -->
+              <button id="vol-boost" class="vol-boost" type="button" hidden
+                      aria-label="Allow volume above 100 percent" title="Allow volume above 100% (may distort)">100%+</button>
+              <input id="volume" type="range" min="0" max="100" value="40" step="1" orient="vertical" aria-label="Volume" aria-orientation="vertical">
+              <span id="vol-label" class="vol-label">40</span>
+            </div>
+          </div>
+          <div class="quality-wrap">
+            <button id="quality" class="tbtn quality-btn" title="Playback quality" aria-label="Playback quality">
+              <span id="quality-label" class="quality-label">HD</span>
+            </button>
+            <div id="quality-menu" class="quality-menu" hidden></div>
+          </div>
+          <!-- Single subtitle control (issue #116): the CC button opens the
+               Audio &amp; subtitles sheet, which holds BOTH the track picker AND
+               the "Aa" subtitle-size stepper - no separate Aa button on the bar. -->
+          <button id="cc" class="tbtn cc-btn" title="Subtitles &amp; size">
+            <span class="cc-text">CC</span>
+          </button>
+          <!-- In-player cast / device control (issue #109): open the TV picker
+               from the transport bar so playback can hand off to a TV (or back
+               to "This device") at the current position, in BOTH local and cast
+               modes. .casting tints it when a TV is the active target. -->
+          <button id="player-cast-btn" class="tbtn player-cast" title="Cast to a TV" aria-label="Cast to a TV">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.92-11-11-11zm20-7H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <!-- Aspect ratio / zoom (cast only, custom receiver): cycles the TV
+               picture between Fit, Zoom and Stretch. app.js reveals it only while
+               a TV is the active output; the receiver applies the scale, so it is
+               inert for local playback. -->
+          <button id="aspect-btn" class="tbtn aspect-btn" title="Aspect ratio (TV screen)" aria-label="Aspect ratio" hidden>
+            <span id="aspect-label" class="aspect-label">Fit</span>
+          </button>
+          <!-- AirPlay (Safari only): app.js reveals this when an AirPlay target is
+               on the network AND the local player is on a native path (AirPlay
+               cannot carry hls.js/MSE). Lets Safari on iPhone/iPad/Mac send the
+               local playback to an Apple TV via Apple's own stack. -->
+          <button id="airplay-btn" class="tbtn airplay-btn" title="AirPlay" aria-label="AirPlay to Apple TV" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22h12l-6-6z"/><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h3v-2H3V5h18v12h-3v2h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <button id="stop" class="tbtn stop-btn" title="Stop" aria-label="Stop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+          </button>
+        </div>
+
+        <div class="seek-wrap" id="seek-wrap">
+          <div class="seek-track" id="seek-track">
+            <div class="seek-fill" id="seek-fill"></div>
+            <div class="seek-thumb" id="seek-thumb"></div>
+          </div>
+          <div class="seek-labels">
+            <span id="pos-label">0:00</span>
+            <span id="dur-label">0:00</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="rewind" class="tbtn skip-btn" title="Back 30 seconds" aria-label="Back 30 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24,0) scale(-1,1)"><path d="M12.5 3A9 9 0 1 0 21 15h-2.1a7 7 0 1 1-6.4-9.9V9l4-4-4-4v2z"/></g><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">30</text></svg>
+          </button>
+          <button id="playpause" class="play-btn" aria-label="Play / Pause">
+            <svg id="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <svg id="ico-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button id="forward" class="tbtn skip-btn" title="Forward 30 seconds" aria-label="Forward 30 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 3A9 9 0 1 0 21 15h-2.1a7 7 0 1 1-6.4-9.9V9l4-4-4-4v2z"/><text x="12" y="16" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">30</text></svg>
+          </button>
+        </div>
+
+        <div id="upnext" class="upnext" hidden>
+          <div id="upnext-art-wrap" class="upnext-art" hidden><img id="upnext-art" alt=""></div>
+          <div class="upnext-left">
+            <span class="upnext-kicker">Up next</span>
+            <span id="upnext-title" class="upnext-title"></span>
+            <span id="upnext-count" class="upnext-count"></span>
+          </div>
+          <div class="upnext-actions">
+            <button id="upnext-play" class="upnext-btn">Play now</button>
+            <button id="upnext-cancel" class="upnext-cancel" hidden>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Custom subtitle overlay (local "This device" playback). Native TextTrack
+         cues paint inside the <video> box (z-index 0), behind the transport
+         chrome's bottom gradient and over the letterbox - so active cues are
+         rendered into this overlay instead, above the controls (see .local-subs
+         in app.css). Hidden until CC is toggled on. -->
+    <div id="local-subs" class="local-subs" hidden></div>
+  </section>
+
+</main>
+
+<!-- ================= MINI PLAYER (now-playing bar) ================= -->
+<div id="miniplayer" class="miniplayer" hidden>
+  <div id="mini-tap" class="mini-tap">
+    <div id="mini-art-wrap" class="mini-art"><img id="mini-art" alt=""><span id="mini-art-letter" class="mini-art-letter" hidden></span></div>
+    <div class="mini-main">
+      <div id="mini-title" class="mini-title"></div>
+      <div id="mini-sub" class="mini-sub"></div>
+    </div>
+  </div>
+  <button id="mini-pp" class="mini-pp" aria-label="Play / Pause">
+    <svg id="mini-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    <svg id="mini-ico-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <!-- Stop from the now-playing bar (issue #117): local = stop playback and
+       dismiss the bar; cast = end the cast session. -->
+  <button id="mini-stop" class="mini-stop" aria-label="Stop" title="Stop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+  </button>
+  <div id="mini-progress" class="mini-progress"><div id="mini-fill" class="fill"></div></div>
+</div>
+
+<!-- ================= FIREWALL / REACHABILITY DIAGNOSTIC BANNER =================
+     Driven by /status.castDiagnostic + castDiagnosticUrl: shown when the TV
+     accepted a cast LOAD but never fetched the media (inbound firewall /
+     Local Network block - see internal/session/reachability.go). Dismissible
+     per diagnostic instance; auto-clears when the server clears the field. -->
+<div id="diag-banner" class="diag-banner" hidden>
+  <div class="diag-banner-body">
+    <span id="diag-banner-msg" class="diag-banner-msg"></span>
+    <a id="diag-banner-link" class="diag-banner-link" target="_blank" rel="noopener">Firewall help</a>
+  </div>
+  <button id="diag-banner-dismiss" class="diag-banner-dismiss" aria-label="Dismiss">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+</div>
+
+<!-- ================= TV PICKER SHEET ================= -->
+<div id="view-devices" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title">Choose a TV</h2>
+    <div id="dev-connected" class="dev-connected" hidden>
+      <div class="dev-ico connected">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7z"/></svg>
+      </div>
+      <div class="dev-main">
+        <div class="dev-name">Connected</div>
+        <div id="dev-connected-name" class="dev-sub"></div>
+      </div>
+      <button id="dev-disconnect" class="dev-disconnect">Disconnect</button>
+    </div>
+    <div id="devices" class="sheet-list"></div>
+    <div id="devices-loading" class="sheet-loading" hidden>
+      <div class="spinner"></div><span>Looking for TVs…</span>
+    </div>
+    <button id="devices-cancel" class="ghost-btn wide">Cancel</button>
+  </div>
+</div>
+
+<!-- ================= PLAYLISTS SHEET ================= -->
+<!-- Server-owned playlists: list, open, create, rename, add /
+     remove / reorder items, delete, repeat mode, and "play from here" via
+     /playlists/select-item + /load-media. The server is the SOLE owner of the
+     model; this panel is one client over the /playlists* HTTP surface. -->
+<div id="view-playlists" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="pl-sheet-title">Playlists</h2>
+      <button id="pl-close" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <!-- Playlist list view -->
+    <div id="pl-list-view">
+      <div id="pl-list" class="pl-list"></div>
+      <div id="pl-new-row" class="pl-new-row">
+        <input id="pl-new-name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="New playlist name" aria-label="New playlist name">
+        <button id="pl-new-btn" class="add-btn">Create</button>
+      </div>
+    </div>
+
+    <!-- Open playlist view -->
+    <div id="pl-open-view" hidden>
+      <button id="pl-back" class="ghost-btn">All playlists</button>
+      <div class="pl-open-head">
+        <input id="pl-open-name" class="pl-name-input" type="text" autocomplete="off" spellcheck="false" aria-label="Playlist name">
+        <button id="pl-rename" class="ghost-btn">Rename</button>
+        <button id="pl-delete" class="danger-btn">Delete</button>
+      </div>
+      <div class="seg pl-mode" role="radiogroup" aria-label="Repeat mode">
+        <button class="seg-btn" data-pl-mode="off" role="radio">Off</button>
+        <button class="seg-btn" data-pl-mode="on" role="radio">All</button>
+        <button class="seg-btn" data-pl-mode="one" role="radio">One</button>
+      </div>
+      <button id="pl-add-now" class="ghost-btn wide" hidden>Add now playing</button>
+      <div id="pl-items" class="pl-items"></div>
+      <p id="pl-empty" class="muted center" hidden>No items yet - tap + on any library row, or play something and use "Add now playing".</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRACKS SHEET (audio + subtitles) ================= -->
+<div id="view-tracks" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title">Audio &amp; subtitles</h2>
+      <button id="tracks-close" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div id="tracks-body" class="tracks-body"></div>
+  </div>
+</div>
+
+<!-- ================= RECENT ITEM INFO SHEET ================= -->
+<div id="view-info" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <h2 id="info-title" class="sheet-title">Details</h2>
+    <div id="info-body" class="info-body"></div>
+    <button id="info-hide" class="ghost-btn wide hide-btn" hidden>Hide from library</button>
+    <button id="info-close" class="ghost-btn wide">Close</button>
+  </div>
+</div>
+
+<!-- ================= ROW ACTIONS SHEET (long-press) ================= -->
+<!-- A phone long-press (or desktop right-click) on a library/episode row opens
+     this, instead of always-visible per-row +/hide buttons (hidden on touch to
+     save width). openRowMenu fills #rowmenu-actions. -->
+<div id="view-rowmenu" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <h2 id="rowmenu-title" class="sheet-title">Options</h2>
+    <div id="rowmenu-actions" class="rowmenu-actions"></div>
+    <button id="rowmenu-cancel" class="ghost-btn wide">Cancel</button>
+  </div>
+</div>
+
+<!-- ================= SETTINGS SHEET ================= -->
+<div id="view-settings" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel right">
+    <div class="sheet-head">
+      <h2 class="sheet-title">Settings</h2>
+      <button id="settings-close" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="settings-body">
+      <section class="set-sec">
+        <h3>Appearance</h3>
+        <div id="theme-seg" class="seg" role="radiogroup" aria-label="Theme">
+          <button class="seg-btn" data-theme-choice="auto" role="radio">Auto</button>
+          <button class="seg-btn" data-theme-choice="light" role="radio">Light</button>
+          <button class="seg-btn" data-theme-choice="dark" role="radio">Dark</button>
+        </div>
+        <p class="set-note">Auto follows your device's light/dark setting.</p>
+      </section>
+      <section class="set-sec">
+        <h3>Subtitles</h3>
+        <p class="set-note">The style applies to the cast device and to playback on this phone, and is shared by every client. Subtitle timing (sync offset) sits in the CC menu during local playback.</p>
+        <div class="set-subhead">Size</div>
+        <div id="sub-size-seg" class="seg sub-seg" role="radiogroup" aria-label="Subtitle size"></div>
+        <div class="set-subhead">Color</div>
+        <div id="sub-color-seg" class="seg sub-seg" role="radiogroup" aria-label="Subtitle color"></div>
+        <div class="set-subhead">Position</div>
+        <div id="sub-pos-seg" class="seg sub-seg" role="radiogroup" aria-label="Subtitle position"></div>
+        <!-- Issue #113: opt-in online subtitle fetching. Writes
+             OPEN_SUBTITLES_ONLINE_ENABLED via /set-settings (TierManage: works
+             from the host/loopback; a remote device needs a manage access key).
+             Off by default keeps the no-phone-home stance. -->
+        <div class="set-subhead">Online subtitles</div>
+        <div class="set-row">
+          <span class="set-label">Fetch subtitles online (OpenSubtitles)</span>
+          <button id="opensubs-toggle" class="toggle" role="switch" aria-checked="false" aria-label="Fetch subtitles online from OpenSubtitles">Off</button>
+        </div>
+        <p id="opensubs-note" class="set-note">Off - only subtitles embedded in the file or sitting beside it are offered.</p>
+        <p class="set-note warn">When on, files that have no subtitles of their own are looked up on OpenSubtitles.org, which contacts the internet. Changing this from another device needs a host access key.</p>
+      </section>
+      <section class="set-sec">
+        <h3>Server</h3>
+        <p id="server-addr" class="set-value"></p>
+      </section>
+      <section class="set-sec">
+        <h3>Pair this phone</h3>
+        <p class="set-note">Scan a QR shown by the server (Settings → Pair phone) to connect this phone without typing an address.</p>
+        <div class="set-row">
+          <button id="scan-btn" class="primary-btn">Scan a pairing code</button>
+        </div>
+      </section>
+      <section class="set-sec">
+        <h3>Paired devices</h3>
+        <p class="set-note">Devices that paired through the server's QR codes. Revoking stops a device from pairing again.</p>
+        <div id="paired-list" class="dirs-list"><p id="paired-note" class="muted">Loading…</p></div>
+      </section>
+      <section class="set-sec">
+        <h3>Remote access</h3>
+        <div class="set-row">
+          <span class="set-label">UPnP port forwarding</span>
+          <button id="upnp-toggle" class="toggle" role="switch" aria-checked="false" aria-label="Enable UPnP port forwarding">Off</button>
+        </div>
+        <p id="upnp-state" class="set-note">Off.</p>
+        <p class="set-note warn">Exposes this server to the public internet - anyone with the link can reach your library. Prefer Tailscale (the safer default). Applies when the server restarts.</p>
+      </section>
+      <section class="set-sec">
+        <h3>Library</h3>
+        <div class="set-row">
+          <button id="rescan-btn" class="primary-btn">Rescan library</button>
+          <span id="scan-indicator" class="scan-indicator" hidden>
+            <div class="spinner small"></div><span id="scan-label">Scanning…</span>
+          </span>
+        </div>
+        <p class="set-note">New files appear after a scan. Scans also run automatically when the server notices changes.</p>
+        <!-- Issue #43: opt-in to playing in-progress downloads. Writes
+             STREAM_IN_PROGRESS_ENABLED via /set-settings (TierManage: works from
+             the host/loopback; a remote device needs a manage access key). Off by
+             default: a partial download stays out of the library until it
+             finishes. The scanner reads the key per scan, so a rescan applies the
+             change. -->
+        <div class="set-subhead">In-progress downloads</div>
+        <div class="set-row">
+          <span class="set-label">Play in-progress downloads (stream before the download finishes)</span>
+          <button id="inprogress-toggle" class="toggle" role="switch" aria-checked="false" aria-label="Play in-progress downloads before they finish">Off</button>
+        </div>
+        <p id="inprogress-note" class="set-note">Off - a download appears in your library only once it finishes.</p>
+        <p class="set-note warn">When on, a sequential download with enough of a head start is offered as playable before it finishes; playback stays gated until enough has arrived to play without stalling. A rescan (or the next automatic scan) applies the change. Changing this from another device needs a host access key.</p>
+        <div class="set-subhead">Watched folders</div>
+        <div id="dirs-list" class="dirs-list">
+          <p id="dirs-note" class="muted">Loading…</p>
+        </div>
+        <div id="dir-add-row" class="dir-add-row" hidden>
+          <button id="dir-browse-btn" class="add-btn browse-btn" aria-label="Browse for a folder">Browse…</button>
+          <input id="dir-add-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="/path/to/folder" aria-label="Folder path to add">
+          <input id="dir-add-min" class="min-input" type="number" min="0" step="1" value="15" inputmode="numeric" aria-label="Minimum length in minutes" title="Minimum video length in minutes (0 = no minimum)">
+          <button id="dir-add-btn" class="add-btn" aria-label="Add folder">Add</button>
+        </div>
+        <p id="dir-add-hint" class="set-note" hidden>Minimum length (minutes) skips shorter videos - e.g. 15 skips clips under 15 min. Use 0 for no minimum.</p>
+        <button id="edit-folders-btn" class="ghost-btn wide" hidden>Edit folders on the server</button>
+        <div class="set-subhead">Hidden items</div>
+        <p class="set-note">Clips you hide leave the library and stay out of every future scan, until you un-hide them here.</p>
+        <div id="hidden-list" class="dirs-list">
+          <p id="hidden-note" class="muted">Loading…</p>
+        </div>
+      </section>
+      <!-- ================= DOWNLOADS / TORRENTS (issue #42) =================
+           Shown only when /status.torrentsEnabled - the build-tagged,
+           off-by-default engine is compiled in (-tags torrent) AND enabled
+           (UPCAST_TORRENT_ENABLED=1). Paste a magnet or pick a .torrent to
+           POST /torrents/add; the list mirrors /status.torrents[] with live
+           readiness. Adding is a loopback-gated manage op (the interim #41
+           tier): it works on the server machine; a remote device is told to
+           add on the host. Hidden entirely by app.js when the feature is off,
+           so nothing about torrents renders on a stock/core build. -->
+      <section id="torrents-sec" class="set-sec" hidden>
+        <h3>Downloads (torrents)</h3>
+        <p class="set-note">Add a magnet link or a <code>.torrent</code> file. A download starts streaming once the readiness gate says it can play without stalling, and it resumes after the server restarts.</p>
+        <div class="dir-add-row">
+          <input id="torrent-magnet" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="magnet:?xt=urn:btih:…" aria-label="Magnet link to add">
+          <button id="torrent-add-btn" class="add-btn" aria-label="Add magnet">Add</button>
+        </div>
+        <div class="torrent-file-row">
+          <label id="torrent-file-label" class="add-btn file-btn" for="torrent-file">Choose .torrent…</label>
+          <input id="torrent-file" type="file" accept=".torrent,application/x-bittorrent" hidden aria-label="Torrent file to add">
+          <span id="torrent-file-name" class="torrent-file-name">No file chosen</span>
+        </div>
+        <p id="torrents-gate-note" class="set-note" hidden>Adding torrents works on the server machine. This device isn't local - open Upcast on the host to add one.</p>
+        <div id="torrents-list" class="dirs-list torrents-list"></div>
+      </section>
+      <section class="set-sec">
+        <h3>Remote access</h3>
+        <p id="remote-access-status" class="set-value"></p>
+        <div id="pair-code-row" class="dir-add-row" hidden>
+          <input id="pair-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Pairing code from the host">
+          <button id="pair-code-btn" class="add-btn" aria-label="Redeem pairing code">Redeem</button>
+        </div>
+        <p id="pair-code-note" class="set-note">Ask the host to open Settings → Authorized devices and generate a code. A key lets this device change watched folders; the host can revoke it anytime.</p>
+        <button id="clear-key-btn" class="ghost-btn wide" hidden>Forget access key</button>
+      </section>
+      <section class="set-sec danger">
+        <h3>Device</h3>
+        <p class="set-note">Forget this browser's pairing with the server and start over.</p>
+        <button id="unpair-btn" class="danger-btn">Unpair &amp; reset</button>
+      </section>
+      <!-- Help & feedback (issue #108): the rebuilt "Report a problem" flow. It
+           fetches the server's /diagnostics bundle (redacted - no keys/tokens),
+           offers it as a download or clipboard copy, and opens a pre-filled
+           upcast GitHub issue with the environment section populated. -->
+      <section class="set-sec">
+        <h3>Help &amp; feedback</h3>
+        <p class="set-note">Something not working? Grab a diagnostics report and open a pre-filled issue on GitHub. The report redacts API keys, auth keys and tokens.</p>
+        <div class="set-row report-actions">
+          <button id="diag-download" class="primary-btn">Download diagnostics</button>
+          <button id="diag-copy" class="ghost-btn">Copy report</button>
+        </div>
+        <button id="report-issue" class="ghost-btn wide">Report a problem on GitHub</button>
+        <p id="diag-note" class="set-note" hidden></p>
+      </section>
+      <p class="set-version">Upcast PWA</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESUME DIALOG ================= -->
+<div id="resume-dialog" class="modal" hidden>
+  <div class="modal-scrim"></div>
+  <div class="modal-card">
+    <h3 id="resume-title" class="modal-title">Resume?</h3>
+    <p id="resume-sub" class="muted">You left off at 12:34.</p>
+    <div class="modal-actions">
+      <button id="resume-btn" class="primary-btn">Resume</button>
+      <button id="resume-startover" class="ghost-btn">Start over</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAIR CONFIRM (confirm-the-matching-code) ================= -->
+<div id="pair-confirm" class="modal" hidden>
+  <div class="modal-scrim"></div>
+  <div class="modal-card">
+    <h3 class="modal-title">Confirm on the server</h3>
+    <p class="muted">Tap the code that is showing on the server's Pair phone screen. A wrong pick cancels the pairing.</p>
+    <div id="pair-candidates" class="cand-grid"></div>
+    <div class="modal-actions">
+      <button id="pair-confirm-cancel" class="ghost-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GENERIC CONFIRM DIALOG (destructive actions, issue #34) =========
+     Guards a destructive action (e.g. Hide, which sits next to Play and is easy to
+     mis-tap) behind an explicit confirm so an accidental click does nothing. -->
+<div id="confirm-modal" class="modal" hidden>
+  <div class="modal-scrim"></div>
+  <div class="modal-card">
+    <h3 id="confirm-title" class="modal-title">Are you sure?</h3>
+    <p id="confirm-msg" class="muted"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="ghost-btn">Cancel</button>
+      <button id="confirm-ok" class="primary-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOLDER BROWSE DIALOG ================= -->
+<!-- refs #36: the server-side folder picker for adding a watched folder
+     (GET /browse, loopback-only T2). Folders drill in on tap; Up/Home/
+     Downloads/drive chips navigate; the minimum-length input rides along
+     from the add row so the #18 minDuration contract is unchanged. -->
+<div id="browse-modal" class="modal" hidden>
+  <div class="modal-scrim"></div>
+  <div class="modal-card browse-card">
+    <h3 id="browse-title" class="modal-title">Browse for a folder</h3>
+    <p id="browse-path" class="browse-path" title=""></p>
+    <div class="browse-nav">
+      <button id="browse-up" class="btn-small" aria-label="Go up one folder">Up</button>
+      <button id="browse-home" class="btn-small" aria-label="Go to the home folder">Home</button>
+      <button id="browse-downloads" class="btn-small" aria-label="Go to the Downloads folder">Downloads</button>
+      <label class="browse-hidden"><input id="browse-hidden-chk" type="checkbox"> Show hidden</label>
+    </div>
+    <div id="browse-drives" class="browse-drives" hidden></div>
+    <div id="browse-list" class="browse-list" role="listbox" aria-label="Folders"></div>
+    <div class="browse-min-row">
+      <label for="browse-min">Minimum length (minutes)</label>
+      <input id="browse-min" class="min-input" type="number" min="0" step="1" value="15" inputmode="numeric" title="Minimum video length in minutes (0 = no minimum)">
+    </div>
+    <div class="modal-actions">
+      <button id="browse-cancel" class="ghost-btn">Cancel</button>
+      <button id="browse-use" class="primary-btn">Use this folder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCAN SHEET (scan to connect) ================= -->
+<div id="scan-sheet" class="sheet" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet-panel bottom">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title">Scan a pairing code</h2>
+    <div class="scan-body">
+      <video id="scan-video" class="scan-video" playsinline muted></video>
+      <canvas id="scan-canvas" class="scan-canvas" hidden></canvas>
+      <p id="scan-note" class="set-note" hidden></p>
+      <div class="set-subhead">Or paste the code / URL</div>
+      <div class="dir-add-row">
+        <input id="scan-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste the pairing URL or code" aria-label="Pairing code">
+        <button id="scan-go" class="add-btn">Pair</button>
+      </div>
+    </div>
+    <button id="scan-close" class="ghost-btn wide">Close</button>
+  </div>
+</div>
+
+<!-- ================= CONNECTING / SPLASH OVERLAY ================= -->
+<!-- The boot/connecting screen doubles as the startup splash (issue #28): the
+     neutral Upcast brand mark (navy tile + orange chevron, mirrors favicon.svg -
+     original, non-derivative placeholder art, refs #40) sits above the spinner
+     so startup shows branding instead of a bare loader. Fills are inline so the
+     mark renders even before app.css settles; no external art is loaded. -->
+<!-- Mid-session connection feedback: shown by pollStatus when /status times out
+     or fails repeatedly, so a lost or slow server is visible instead of the UI
+     freezing silently. Cleared on the next good poll. -->
+<div id="conn-lost" class="conn-lost" hidden>Reconnecting to Upcast…</div>
+
+<div id="connecting" class="connecting" hidden>
+  <!-- Cast mode only: a blurred backdrop of the media being cast, painted by
+       showCastConnecting(); hidden (display:none) in the plain boot/splash mode. -->
+  <div id="connecting-cast-bg" class="connecting-cast-bg" aria-hidden="true"></div>
+  <div class="connecting-brand" aria-hidden="true">
+    <svg class="connecting-logo" viewBox="0 0 64 64" width="76" height="76">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="#14324A"/>
+      <path d="M32 18 L50 36 L45 41 L32 28 L19 41 L14 36 Z" fill="#EF6C00"/>
+    </svg>
+    <div class="connecting-wordmark">Upcast</div>
+  </div>
+  <!-- Cast mode only: the Chromecast "casting" glyph with pulsing waves. -->
+  <div id="connecting-cast-glyph" class="connecting-cast-glyph" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="76" height="76">
+      <path class="cc-screen" d="M21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+      <path class="cc-wave cc-w3" d="M1 10v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11z"/>
+      <path class="cc-wave cc-w2" d="M1 14v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7z"/>
+      <path class="cc-wave cc-w1" d="M1 18v3h3c0-1.66-1.34-3-3-3z"/>
+    </svg>
+  </div>
+  <div id="connecting-spinner" class="spinner big"></div>
+  <p id="connecting-label">Connecting…</p>
+  <div id="connecting-cast-title" class="connecting-cast-title"></div>
+  <button id="connecting-retry" class="primary-btn" hidden>Reload</button>
+  <!-- Cast mode only: bail out of a slow/sticky connect (shown by
+       showCastConnecting, hidden in the plain boot/splash mode). -->
+  <button id="connecting-cancel" class="ghost-btn" hidden>Cancel</button>
+</div>
+
+<!-- Remote WebRTC stream overlay (issue #49): the phone plays the server's
+     H.264/Opus tracks in this <video> over a peer connection. Shown only when
+     the server reports WebRTC enabled (/rtc/config); invisible on the stock
+     build. Kept self-contained so it never touches the cast/local transport. -->
+<div id="rtc-overlay" class="rtc-overlay" hidden>
+  <div class="rtc-bar">
+    <button id="rtc-close" class="rtc-close" aria-label="Close remote stream">&#10005;</button>
+    <div id="rtc-title" class="rtc-title">Remote stream</div>
+  </div>
+  <video id="rtc-video" class="rtc-video" playsinline autoplay controls></video>
+  <div id="rtc-status" class="rtc-status" hidden></div>
+  <div class="rtc-controls">
+    <button id="rtc-back30" class="rtc-seek" type="button">&#8722;30s</button>
+    <button id="rtc-fwd30" class="rtc-seek" type="button">+30s</button>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<!-- Silent-audio anchor for the lock-screen Media Session surface (issue #14).
+     Upcast is a REMOTE controller - the phone plays nothing locally - and
+     Android Chrome generally only keeps the media notification / lock-screen
+     controls alive while an <audio>/<video> element is actually playing in
+     the page. This looping, inaudible element is that hook; app.js (msAnchor)
+     plays it only while a cast session is live and pauses it on stop, so the
+     notification appears and clears with the cast. Source is a silent data-URI
+     WAV: no network, CSP-safe. -->
+<audio id="ms-anchor" class="ms-anchor" loop playsinline preload="none"
+       volume="0.01" hidden aria-hidden="true" tabindex="-1"
+       src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
+<script src="app.js"></script>
+</body>
+</html>

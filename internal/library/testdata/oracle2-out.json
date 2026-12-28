@@ -1,0 +1,1434 @@
+{
+ "parse": {
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.S01E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Breaking Bad/Season 01/S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Breaking Bad 101",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/breaking.bad.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV/Breaking Bad/Season 1/Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Game of Thrones/S03/S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Game of Thrones/Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/inception.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/The Godfather (1972)/The.Godfather.1972.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Godfather",
+   "year": "1972",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception/inception.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/movie.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_2.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.2",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_02_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 02.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception/VIDEO_TS/VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Office 101",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Downloads/The Office/Season 1/01x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/The Office/Season 1/s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.Name.S01E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show Name",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.2020.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "2020.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/show.20150913.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "20150913",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/show.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 2/S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 2/2x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 2/Show.205.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 205",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/S02/Show.S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/S02/S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/S02/s02e05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.English.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.english.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "extension": "srt",
+   "mediaType": "MOVIE"
+  },
+  "/media/Movies/Inception (2010)/subs/inception.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "extension": "srt",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "5.1",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.AC3.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "audioCodec": "AC3",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.x264.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "videoCodec": "x264",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.DTS.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "audioCodec": "DTS",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/the.walking.dead/season.5/The.Walking.Dead.S05E02.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "The Walking Dead",
+   "season": "05",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/TV/the.walking.dead/season.5/s05e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "season": "05",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/tv/the.walking.dead/season.5/1x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/Downloads/movies/movie.2020/1080p/Movie.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/Downloads/movies/movie.2020/Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/music/album/song.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Song",
+   "extension": "mp3",
+   "mediaType": "MOVIE"
+  },
+  "/media/music/Album/01 Track.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "01 Track",
+   "extension": "mp3",
+   "mediaType": "MOVIE"
+  },
+  "/media/DCIM/100MEDIA/IMG_20150101_123456.jpg": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Img",
+   "airDate": "123456",
+   "extension": "jpg",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/DCIM/100MEDIA/VID_20150101_123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vid",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/DCIM/100MEDIA/DSC_0001.JPG": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dsc 0001",
+   "extension": "JPG",
+   "mediaType": "MOVIE"
+  },
+  "/media/DCIM/100MEDIA/2015-01-01-12-34-56.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "airDate": "12-34-56",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "/media/porn/site/xyz.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Xyz",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/movies for adults/xyz.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Xyz",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/show.101.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 101",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/show.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  }
+ },
+ "parseFolders": {
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.S01E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Breaking Bad/Season 01/S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Breaking Bad",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Breaking Bad 101"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Breaking Bad",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/breaking.bad.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV/Breaking Bad/Season 1/Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Game of Thrones/S03/S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Game of Thrones",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Game of Thrones",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Game of Thrones/Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/inception.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/The Godfather (1972)/The.Godfather.1972.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Godfather",
+   "year": "1972",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception/inception.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/movie.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_2.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.2",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_02_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 02.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception/VIDEO_TS/VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "The Office 101"
+  },
+  "/media/Downloads/The Office/Season 1/01x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "The Office",
+   "title": "__UNDEF__"
+  },
+  "/media/Downloads/The Office/Season 1/s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "The Office",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Show/Season 1/Show.Name.S01E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show Name",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.2020.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "2020.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/show.20150913.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "20150913",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Show"
+  },
+  "/media/TV Shows/Show/Season 1/show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Show"
+  },
+  "/media/TV Shows/Show/Season 1/show.s01e01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 2/S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Show",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Show/Season 2/2x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Show",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Show/Season 2/Show.205.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "02",
+   "title": "Show 205"
+  },
+  "/media/TV Shows/Show/S02/Show.S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/S02/S02E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Show",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Show/S02/s02e05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Show",
+   "title": "__UNDEF__"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.English.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.english.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "extension": "srt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movies/Inception (2010)/subs/inception.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "extension": "srt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "5.1",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.AC3.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "audioCodec": "AC3",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.x264.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "videoCodec": "x264",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.DTS.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "audioCodec": "DTS",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Downloads/the.walking.dead/season.5/The.Walking.Dead.S05E02.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "The Walking Dead",
+   "season": "05",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Downloads/TV/the.walking.dead/season.5/s05e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "season": "05",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Season 5",
+   "title": "__UNDEF__"
+  },
+  "/media/Downloads/tv/the.walking.dead/season.5/1x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "Season 5",
+   "title": "__UNDEF__"
+  },
+  "/media/Downloads/movies/movie.2020/1080p/Movie.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Downloads/movies/movie.2020/Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/music/album/song.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Song",
+   "extension": "mp3",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/music/Album/01 Track.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "01 Track",
+   "extension": "mp3",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/DCIM/100MEDIA/IMG_20150101_123456.jpg": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Img",
+   "airDate": "123456",
+   "extension": "jpg",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/DCIM/100MEDIA/VID_20150101_123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vid",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/DCIM/100MEDIA/DSC_0001.JPG": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dsc 0001",
+   "extension": "JPG",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/DCIM/100MEDIA/2015-01-01-12-34-56.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "airDate": "12-34-56",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH",
+   "series": "100media",
+   "title": "__UNDEF__"
+  },
+  "/media/porn/site/xyz.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Xyz",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movies for adults/xyz.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Xyz",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/TV Shows/Show/Season 1/show.101.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Show 101"
+  },
+  "/media/TV Shows/Show/Season 1/show.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Show"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": null,
+   "year": "2020",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW",
+   "season": "01",
+   "title": "Show"
+  }
+ },
+ "vts": {
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_1.VOB": {
+   "series": "Inception (2010)",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": null
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_2.VOB": {
+   "series": "Inception (2010)",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "2",
+   "title": null
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_02_1.VOB": {
+   "series": "Inception (2010)",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": "Extras"
+  },
+  "/media/Movies/Inception/VIDEO_TS/VTS_01_1.VOB": {
+   "series": "Inception",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": null
+  }
+ },
+ "types": {
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.S01E01.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Breaking Bad/Season 01/S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/Breaking.Bad.101.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/1x01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Breaking Bad/Season 1/breaking.bad.s01e01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV/Breaking Bad/Season 1/Show.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/Game.of.Thrones.S03E04E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Game of Thrones/S03/S03E04E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Game of Thrones/Season 3/S03E04E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Game of Thrones/Game.of.Thrones.S03E04E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/inception.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/The Godfather (1972)/The.Godfather.1972.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception/inception.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/movie.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_1.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_01_2.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "/media/Movies/Inception (2010)/VIDEO_TS/VTS_02_1.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "/media/Movies/Inception/VIDEO_TS/VTS_01_1.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.s01e01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/The Office/Season 1/the.office.101.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/The Office/Season 1/01x01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/The Office/Season 1/s01e01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.Name.S01E01.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.2020.09.13.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.20150913.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.s01e01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 2/S02E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 2/2x05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 2/Show.205.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/S02/Show.S02E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/S02/S02E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/S02/s02e05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.English.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/Inception.2010.english.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "/media/Movies/Inception (2010)/subs/inception.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.AC3.5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.x264.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.DTS.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/Show.S01E01.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/the.walking.dead/season.5/The.Walking.Dead.S05E02.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/TV/the.walking.dead/season.5/s05e02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/tv/the.walking.dead/season.5/1x05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/movies/movie.2020/1080p/Movie.2020.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/Downloads/movies/movie.2020/Movie.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/music/album/song.mp3": {
+   "type": "AUDIO",
+   "sub": "NORMAL"
+  },
+  "/media/music/Album/01 Track.mp3": {
+   "type": "AUDIO",
+   "sub": "NORMAL"
+  },
+  "/media/DCIM/100MEDIA/IMG_20150101_123456.jpg": {
+   "type": null,
+   "sub": "DCIM"
+  },
+  "/media/DCIM/100MEDIA/VID_20150101_123456.mp4": {
+   "type": "VIDEO",
+   "sub": "DCIM"
+  },
+  "/media/DCIM/100MEDIA/DSC_0001.JPG": {
+   "type": null,
+   "sub": "DCIM"
+  },
+  "/media/DCIM/100MEDIA/2015-01-01-12-34-56.mp4": {
+   "type": "VIDEO",
+   "sub": "DCIM"
+  },
+  "/media/porn/site/xyz.mkv": {
+   "type": "VIDEO",
+   "sub": "ADULT"
+  },
+  "/media/movies for adults/xyz.mkv": {
+   "type": "VIDEO",
+   "sub": "ADULT"
+  },
+  "/media/TV Shows/Show/Season 1/show.101.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "/media/TV Shows/Show/Season 1/show.2020.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  }
+ }
+}

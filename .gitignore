@@ -1,0 +1,15 @@
+# Built server binary (cmd/upcast builds to ./upcast at the repo root).
+# Anchored so the cmd/upcast source directory is tracked, not ignored.
+/upcast
+/upcast-server
+/appsim
+*.db
+*.test
+*.keystore
+*.p12
+*.p12.pass
+/fakecast
+/desktop/desktop
+/desktop/upcast-desktop
+*.exe
+/.made-by-make-public

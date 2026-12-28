@@ -1,0 +1,5508 @@
+{
+ "parse": {
+  "Breaking.Bad.S01E01.720p.BluRay.x264.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "videoResolution": "720p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Walking.Dead.S05E02.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "The Walking Dead",
+   "season": "05",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Fargo.S01E01e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Fargo",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Grimm.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Grimm",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Suits.S02E01.avi": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Suits",
+   "season": "02",
+   "extension": "avi",
+   "mediaType": "TV_SERIES"
+  },
+  "The.100.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The 100",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "arrow.s02e01.hdtv.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Arrow",
+   "season": "02",
+   "sourceMedia": "hdtv",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Modern.Family.S04E01.HDTV.x264.mp4": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Modern Family",
+   "season": "04",
+   "sourceMedia": "HDTV",
+   "videoCodec": "x264",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "Family.Guy.S08E09E10.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "09",
+    "10"
+   ],
+   "series": "Family Guy",
+   "season": "08",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Dexter.S05E01.WEB-DL.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Dexter",
+   "season": "05",
+   "sourceMedia": "WEB-DL",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "House.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "House",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Big.Bang.Theory.S08E24.720p.HDTV.X264-DIMENSION.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "24"
+   ],
+   "series": "Big Bang Theory",
+   "season": "08",
+   "videoResolution": "720p",
+   "sourceMedia": "HDTV",
+   "videoCodec": "X264",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Peaky.Blinders.S02E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Peaky Blinders",
+   "season": "02",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Sherlock.S03E01.The.Empty.Hearse.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Sherlock",
+   "season": "03",
+   "title": "The Empty Hearse",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Mr.Robot.S01E01.1080p.WEB-DL.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Mr Robot",
+   "season": "01",
+   "videoResolution": "1080p",
+   "sourceMedia": "WEB-DL",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Ted.Lasso.S01E01.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Ted Lasso",
+   "season": "01",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Sopranos.S01E01.avi": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Sopranos",
+   "season": "01",
+   "extension": "avi",
+   "mediaType": "TV_SERIES"
+  },
+  "24.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "24",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Simpsons.S30E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Simpsons",
+   "season": "30",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "South.Park.S22E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "South Park",
+   "season": "22",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Rick.and.Morty.S04E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Rick and Morty",
+   "season": "04",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Stranger.Things.S02E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Stranger Things",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Black.Mirror.S04E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Black Mirror",
+   "season": "04",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "House.of.Cards.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "House of Cards",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Ozark.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Ozark",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Witcher.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Witcher",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Chernobyl.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Chernobyl",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Umbrella.Academy.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Umbrella Academy",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Succession.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Succession",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Boys.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Boys",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Euphoria.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Euphoria",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Expanse.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Expanse",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Brooklyn.Nine-Nine.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Brooklyn Nine-Nine",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Parks.and.Recreation.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Parks and Recreation",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Community.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Community",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Arrested.Development.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Arrested Development",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Curb.Your.Enthusiasm.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Curb Your Enthusiasm",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Luther.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Luther",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.IT.Crowd.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The It Crowd",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Red.Dwarf.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Red Dwarf",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Peep.Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Peep Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Inbetweeners.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Inbetweeners",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Top.Gear.S20E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Top Gear",
+   "season": "20",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Doctor.Who.S08E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Doctor Who",
+   "season": "08",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Downton.Abbey.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Downton Abbey",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Killing.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Killing",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Boardwalk.Empire.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Boardwalk Empire",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Deadwood.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Deadwood",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Pacific.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Pacific",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Band.of.Brothers.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Band of Brothers",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Firefly.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Firefly",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Battlestar.Galactica.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Battlestar Galactica",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Stargate.SG-1.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Stargate Sg-1",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.X-Files.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The X-Files",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Twin.Peaks.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Twin Peaks",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Six.Feet.Under.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Six Feet Under",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Sheldon.Cooper.Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Sheldon Cooper Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Battlestar.Galactica.1x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Battlestar Galactica",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Dollhouse.1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Dollhouse",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Office.1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "show.2x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 101",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Show.101.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 101",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "show.112.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 112",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Show.1x2.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.s2e5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S2E5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.02x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.2011.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2011",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Show.Season.1.Episode.2.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.Season.01.Episode.02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "show.season.1.episode.5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01.Ep05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.Episode.5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.Season.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.Season.01.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.Season.1.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01-E02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01-02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01x02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show S01e",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01&E02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show S01e01&",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01E02E03.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02",
+    "03"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.op.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Opening",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.creditless.op.1080p.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Opening",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.ncop.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Opening",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.nced.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Ending",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.ed.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Ending",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.13.09.2015.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "13.09.2015",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.13.09.15.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "13.09.15",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.20150913.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "20150913",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Late.Show.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Late Show",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The.Godfather.1972.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Godfather",
+   "year": "1972",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Inception.2010.1080p.BluRay.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "videoResolution": "1080p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Pulp.Fiction.1994.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Pulp Fiction",
+   "year": "1994",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Matrix.1999.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Matrix",
+   "year": "1999",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Interstellar.2014.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Interstellar",
+   "year": "2014",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Dark.Knight.2008.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Dark Knight",
+   "year": "2008",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Shawshank.Redemption.1994.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Shawshank Redemption",
+   "year": "1994",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Forrest.Gump.1994.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Forrest Gump",
+   "year": "1994",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Fight.Club.1999.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Fight Club",
+   "year": "1999",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Lord.of.the.Rings.The.Fellowship.of.the.Ring.2001.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Lord of the Rings the Fellowship of the Ring",
+   "year": "2001",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Star.Wars.Episode.IV.A.New.Hope.1977.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Star Wars Episode Iv a New Hope",
+   "year": "1977",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Avengers.Endgame.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Avengers Endgame",
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Joker.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Joker",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Parasite.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Parasite",
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Mad.Max.Fury.Road.2015.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Mad Max Fury Road",
+   "year": "2015",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Whiplash.2014.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Whiplash",
+   "year": "2014",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "La.La.Land.2016.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "La La Land",
+   "year": "2016",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Grand.Budapest.Hotel.2014.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Grand Budapest Hotel",
+   "year": "2014",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Django.Unchained.2012.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Django Unchained",
+   "year": "2012",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Revenant.2015.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Revenant",
+   "year": "2015",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Moonlight.2016.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Moonlight",
+   "year": "2016",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Get.Out.2017.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Get Out",
+   "year": "2017",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Dunkirk.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dunkirk",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Blade.Runner.2049.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Blade Runner",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Shape.of.Water.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Shape of Water",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Three.Billboards.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Three Billboards",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Coco.2017.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Coco",
+   "year": "2017",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Call.Me.by.Your.Name.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Call Me by Your Name",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Phantom.Thread.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Phantom Thread",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Post.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Post",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Favourite.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Favourite",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Green.Book.2018.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Green Book",
+   "year": "2018",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Roma.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Roma",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "A.Star.Is.Born.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "A Star Is Born",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Bohemian.Rhapsody.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Bohemian Rhapsody",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Spider-Man.Into.the.Spider-Verse.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Spider-Man into the Spider-Verse",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Once.Upon.a.Time.in.Hollywood.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Once Upon a Time in Hollywood",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "1917.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Irishman.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Irishman",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Little.Women.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Little Women",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Jojo.Rabbit.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Jojo Rabbit",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Marriage.Story.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Marriage Story",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Knives.Out.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Knives Out",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Uncut.Gems.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Gems",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Soul.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Soul",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Promising.Young.Woman.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Promising Young Woman",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Nomadland.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Nomadland",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Sound.of.Metal.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Sound of Metal",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Trial.of.the.Chicago.7.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Trial of the Chicago 7",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Dune.2021.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dune",
+   "year": "2021",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Power.of.the.Dog.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Power of the Dog",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "CODA.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Coda",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Belfast.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Belfast",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Licorice.Pizza.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Licorice Pizza",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Everything.Everywhere.All.at.Once.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Everything Everywhere All at Once",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Top.Gun.Maverick.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Top Gun Maverick",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Banshees.of.Inisherin.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Banshees of Inisherin",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Elvis.2022.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Elvis",
+   "year": "2022",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Oppenheimer.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Oppenheimer",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Barbie.2023.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Barbie",
+   "year": "2023",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Zone.of.Interest.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Zone of Interest",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Killers.of.the.Flower.Moon.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Killers of the Flower Moon",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Poor.Things.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Poor Things",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Anatomy.of.a.Fall.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Anatomy of a Fall",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Holdovers.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Holdovers",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Past.Lives.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Past Lives",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "May.December.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "May December",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.1080p.x265.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.720p.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.480p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "480p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.2160p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "title": "2160p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.BRRip.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "BRRip",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.DVDrip.avi": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "DVDrip",
+   "extension": "avi",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.BluRay.REMUX.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "BluRay",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.1080p.WEB-DL.DD5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "sourceMedia": "WEB-DL",
+   "audioCodec": "DD",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.720p.BluRay.x264.DTS.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "audioCodec": "DTS",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.1080p.HDTV.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "sourceMedia": "HDTV",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.iNTERNAL.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.PROPER.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.REPACK.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.UNRATED.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.EXTENDED.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.DIRECTORS.CUT.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.sample.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.sample1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "title": "Sample1",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "sample.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.AC3.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "AC3",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.DTS.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "DTS",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.DTS-HD.MA.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "DTS",
+   "videoResolution": "HD",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.AAC.2.0.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "AAC",
+   "audioChannels": "2.0",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.FLAC.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "FLAC",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.x264.DTS.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoCodec": "x264",
+   "audioCodec": "DTS",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2008.720p.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2008",
+   "videoResolution": "720p",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2005.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2005",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "movie.2010.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2010",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.20.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie 20",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.2020.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "Movie.VIDEO_TS.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie Video",
+   "sourceMedia": "TS",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "VTS_01_2.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.2",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "VTS_02_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 02.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE"
+  },
+  "Show.S01E01.english.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.eng.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Eng",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.fr.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Fr",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.french.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES"
+  },
+  "Movie.2020.english.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "srt",
+   "mediaType": "MOVIE"
+  },
+  "movie.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "srt",
+   "mediaType": "MOVIE"
+  },
+  "movie.ass": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "ass",
+   "mediaType": "MOVIE"
+  },
+  "movie.sub": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "sub",
+   "mediaType": "MOVIE"
+  },
+  "movie.vtt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "vtt",
+   "mediaType": "MOVIE"
+  },
+  "Album.01.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Album 01",
+   "extension": "mp3",
+   "mediaType": "MOVIE"
+  },
+  "Song.Name.flac": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Song Name",
+   "extension": "flac",
+   "mediaType": "MOVIE"
+  },
+  "audiobook.m4a": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Audiobook",
+   "extension": "m4a",
+   "mediaType": "MOVIE"
+  },
+  "ETRG.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Etrg Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "rarbg.com.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "IMG_20150101_123456.jpg": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Img",
+   "airDate": "123456",
+   "extension": "jpg",
+   "mediaType": "TV_SERIES"
+  },
+  "DSC_0001.JPG": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dsc 0001",
+   "extension": "JPG",
+   "mediaType": "MOVIE"
+  },
+  "VID_20150101_123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vid",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "P1000123.MOV": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "P1",
+   "airDate": "000123",
+   "extension": "MOV",
+   "mediaType": "TV_SERIES"
+  },
+  "2015-01-01-12-34-56.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "airDate": "12-34-56",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "20150101123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "20150101",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES"
+  },
+  "Breaking Bad S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "The Office - S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Game Of Thrones S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Game of Thrones",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "show [720p] S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "videoResolution": "720p",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show.(2010).S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "year": "2010",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "Show (2010) S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "year": "2010",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES"
+  },
+  "show.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "show.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "show.2020.HDTV.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "sourceMedia": "HDTV",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "show.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "The.Show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "a.show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "A Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE"
+  },
+  "RandomName.xyz": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Randomname",
+   "extension": "xyz",
+   "mediaType": "MOVIE"
+  },
+  "Readme.txt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Readme",
+   "extension": "txt",
+   "mediaType": "MOVIE"
+  }
+ },
+ "parseFolders": {
+  "/media/Breaking.Bad.S01E01.720p.BluRay.x264.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "videoResolution": "720p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Game.of.Thrones.S03E04E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "04",
+    "05"
+   ],
+   "series": "Game of Thrones",
+   "season": "03",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Walking.Dead.S05E02.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "The Walking Dead",
+   "season": "05",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Fargo.S01E01e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Fargo",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Grimm.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Grimm",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Suits.S02E01.avi": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Suits",
+   "season": "02",
+   "extension": "avi",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.100.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The 100",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/arrow.s02e01.hdtv.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Arrow",
+   "season": "02",
+   "sourceMedia": "hdtv",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Modern.Family.S04E01.HDTV.x264.mp4": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Modern Family",
+   "season": "04",
+   "sourceMedia": "HDTV",
+   "videoCodec": "x264",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Family.Guy.S08E09E10.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "09",
+    "10"
+   ],
+   "series": "Family Guy",
+   "season": "08",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Dexter.S05E01.WEB-DL.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Dexter",
+   "season": "05",
+   "sourceMedia": "WEB-DL",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/House.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "House",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Big.Bang.Theory.S08E24.720p.HDTV.X264-DIMENSION.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "24"
+   ],
+   "series": "Big Bang Theory",
+   "season": "08",
+   "videoResolution": "720p",
+   "sourceMedia": "HDTV",
+   "videoCodec": "X264",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Peaky.Blinders.S02E01.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Peaky Blinders",
+   "season": "02",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Sherlock.S03E01.The.Empty.Hearse.720p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Sherlock",
+   "season": "03",
+   "title": "The Empty Hearse",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Mr.Robot.S01E01.1080p.WEB-DL.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Mr Robot",
+   "season": "01",
+   "videoResolution": "1080p",
+   "sourceMedia": "WEB-DL",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Ted.Lasso.S01E01.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Ted Lasso",
+   "season": "01",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Sopranos.S01E01.avi": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Sopranos",
+   "season": "01",
+   "extension": "avi",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/24.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "24",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Simpsons.S30E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Simpsons",
+   "season": "30",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/South.Park.S22E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "South Park",
+   "season": "22",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Rick.and.Morty.S04E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Rick and Morty",
+   "season": "04",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Stranger.Things.S02E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Stranger Things",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Black.Mirror.S04E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Black Mirror",
+   "season": "04",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/House.of.Cards.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "House of Cards",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Ozark.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Ozark",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Witcher.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Witcher",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Chernobyl.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Chernobyl",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Umbrella.Academy.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Umbrella Academy",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Succession.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Succession",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Boys.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Boys",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Euphoria.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Euphoria",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Expanse.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Expanse",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Brooklyn.Nine-Nine.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Brooklyn Nine-Nine",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Parks.and.Recreation.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Parks and Recreation",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Community.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Community",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Arrested.Development.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Arrested Development",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Curb.Your.Enthusiasm.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Curb Your Enthusiasm",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Luther.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Luther",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.IT.Crowd.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The It Crowd",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Red.Dwarf.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Red Dwarf",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Peep.Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Peep Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Inbetweeners.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Inbetweeners",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Top.Gear.S20E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Top Gear",
+   "season": "20",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Doctor.Who.S08E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Doctor Who",
+   "season": "08",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Downton.Abbey.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Downton Abbey",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Killing.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Killing",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Boardwalk.Empire.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Boardwalk Empire",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Deadwood.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Deadwood",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Pacific.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Pacific",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Band.of.Brothers.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Band of Brothers",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Firefly.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Firefly",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Battlestar.Galactica.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Battlestar Galactica",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Stargate.SG-1.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Stargate Sg-1",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.X-Files.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The X-Files",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Twin.Peaks.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Twin Peaks",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Six.Feet.Under.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Six Feet Under",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Sheldon.Cooper.Show.S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Sheldon Cooper Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Battlestar.Galactica.1x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Battlestar Galactica",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Dollhouse.1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Dollhouse",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Office.1x01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/show.2x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.101.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 101",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Show.101.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 101",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/show.112.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show 112",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Show.1x2.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.s2e5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S2E5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.02x05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.2011.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2011",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Show.Season.1.Episode.2.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.Season.01.Episode.02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/show.season.1.episode.5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01.Ep05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E05.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.Episode.5.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "05"
+   ],
+   "series": "Show",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "MEDIUM",
+   "season": null
+  },
+  "/media/Show.Season.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/Show.Season.01.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/Show.Season.1.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "season": "01",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/Show.S01E01-E02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01-02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "02",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01x02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show S01e",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01&E02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "02"
+   ],
+   "series": "Show S01e01&",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "MEDIUM",
+   "season": null
+  },
+  "/media/Show.S01E01E02E03.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02",
+    "03"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01e02.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01",
+    "02"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.op.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Opening",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.creditless.op.1080p.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Opening",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.ncop.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Opening",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.nced.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": " Creditless Ending",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.ed.mkv": {
+   "isExtra": true,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Ending",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.13.09.2015.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "13.09.2015",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.13.09.15.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "13.09.15",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.20150913.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "airDate": "20150913",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Late.Show.2015.09.13.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Late Show",
+   "airDate": "2015.09.13",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The.Godfather.1972.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Godfather",
+   "year": "1972",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Inception.2010.1080p.BluRay.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Inception",
+   "year": "2010",
+   "videoResolution": "1080p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Pulp.Fiction.1994.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Pulp Fiction",
+   "year": "1994",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Matrix.1999.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Matrix",
+   "year": "1999",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Interstellar.2014.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Interstellar",
+   "year": "2014",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Dark.Knight.2008.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Dark Knight",
+   "year": "2008",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Shawshank.Redemption.1994.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Shawshank Redemption",
+   "year": "1994",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Forrest.Gump.1994.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Forrest Gump",
+   "year": "1994",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Fight.Club.1999.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Fight Club",
+   "year": "1999",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Lord.of.the.Rings.The.Fellowship.of.the.Ring.2001.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Lord of the Rings the Fellowship of the Ring",
+   "year": "2001",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Star.Wars.Episode.IV.A.New.Hope.1977.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Star Wars Episode Iv a New Hope",
+   "year": "1977",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Avengers.Endgame.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Avengers Endgame",
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Joker.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Joker",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Parasite.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Parasite",
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Mad.Max.Fury.Road.2015.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Mad Max Fury Road",
+   "year": "2015",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Whiplash.2014.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Whiplash",
+   "year": "2014",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/La.La.Land.2016.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "La La Land",
+   "year": "2016",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Grand.Budapest.Hotel.2014.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Grand Budapest Hotel",
+   "year": "2014",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Django.Unchained.2012.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Django Unchained",
+   "year": "2012",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Revenant.2015.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Revenant",
+   "year": "2015",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Moonlight.2016.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Moonlight",
+   "year": "2016",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Get.Out.2017.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Get Out",
+   "year": "2017",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Dunkirk.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dunkirk",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Blade.Runner.2049.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Blade Runner",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Shape.of.Water.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Shape of Water",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Three.Billboards.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Three Billboards",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Coco.2017.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Coco",
+   "year": "2017",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Call.Me.by.Your.Name.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Call Me by Your Name",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Phantom.Thread.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Phantom Thread",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Post.2017.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Post",
+   "year": "2017",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Favourite.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Favourite",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Green.Book.2018.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Green Book",
+   "year": "2018",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Roma.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Roma",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/A.Star.Is.Born.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "A Star Is Born",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Bohemian.Rhapsody.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Bohemian Rhapsody",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Spider-Man.Into.the.Spider-Verse.2018.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Spider-Man into the Spider-Verse",
+   "year": "2018",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Once.Upon.a.Time.in.Hollywood.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Once Upon a Time in Hollywood",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/1917.2019.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "year": "2019",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/The.Irishman.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Irishman",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Little.Women.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Little Women",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Jojo.Rabbit.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Jojo Rabbit",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Marriage.Story.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Marriage Story",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Knives.Out.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Knives Out",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Uncut.Gems.2019.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Gems",
+   "year": "2019",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Soul.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Soul",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Promising.Young.Woman.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Promising Young Woman",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Nomadland.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Nomadland",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Sound.of.Metal.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Sound of Metal",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Trial.of.the.Chicago.7.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Trial of the Chicago 7",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Dune.2021.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dune",
+   "year": "2021",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Power.of.the.Dog.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Power of the Dog",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/CODA.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Coda",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Belfast.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Belfast",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Licorice.Pizza.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Licorice Pizza",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Everything.Everywhere.All.at.Once.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Everything Everywhere All at Once",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Top.Gun.Maverick.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Top Gun Maverick",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Banshees.of.Inisherin.2022.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Banshees of Inisherin",
+   "year": "2022",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Elvis.2022.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Elvis",
+   "year": "2022",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Oppenheimer.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Oppenheimer",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Barbie.2023.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Barbie",
+   "year": "2023",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Zone.of.Interest.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Zone of Interest",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Killers.of.the.Flower.Moon.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Killers of the Flower Moon",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Poor.Things.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Poor Things",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Anatomy.of.a.Fall.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Anatomy of a Fall",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Holdovers.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Holdovers",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Past.Lives.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Past Lives",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/May.December.2023.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "May December",
+   "year": "2023",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.1080p.x265.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.720p.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.480p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "480p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.2160p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "title": "2160p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.BRRip.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "BRRip",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.DVDrip.avi": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "DVDrip",
+   "extension": "avi",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.BluRay.REMUX.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "sourceMedia": "BluRay",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.1080p.WEB-DL.DD5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "sourceMedia": "WEB-DL",
+   "audioCodec": "DD",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.720p.BluRay.x264.DTS.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "sourceMedia": "BluRay",
+   "videoCodec": "x264",
+   "audioCodec": "DTS",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.1080p.HDTV.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "sourceMedia": "HDTV",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.iNTERNAL.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.PROPER.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.REPACK.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.UNRATED.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.EXTENDED.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.DIRECTORS.CUT.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.sample.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.sample1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "title": "Sample1",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/sample.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.AC3.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "AC3",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.DTS.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "DTS",
+   "audioChannels": "5.1",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.DTS-HD.MA.5.1.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "DTS",
+   "videoResolution": "HD",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.AAC.2.0.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "AAC",
+   "audioChannels": "2.0",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.FLAC.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "audioCodec": "FLAC",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.x264.DTS.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoCodec": "x264",
+   "audioCodec": "DTS",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2008.720p.x264.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2008",
+   "videoResolution": "720p",
+   "videoCodec": "x264",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2005.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2005",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movie.2010.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2010",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.720p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "videoResolution": "720p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.20.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie 20",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.2020.2021.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2021",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Movie.VIDEO_TS.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie Video",
+   "sourceMedia": "TS",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/VTS_01_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/VTS_01_2.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 01.2",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/VTS_02_1.VOB": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vts 02.1",
+   "extension": "VOB",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Show.S01E01.english.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.eng.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Eng",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.fr.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "title": "Fr",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.french.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.S01E01.srt": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "season": "01",
+   "extension": "srt",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Movie.2020.english.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "srt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movie.srt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "srt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movie.ass": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "ass",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movie.sub": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "sub",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/movie.vtt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "extension": "vtt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Album.01.mp3": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Album 01",
+   "extension": "mp3",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Song.Name.flac": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Song Name",
+   "extension": "flac",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/audiobook.m4a": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Audiobook",
+   "extension": "m4a",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/ETRG.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Etrg Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/rarbg.com.Movie.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Movie",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH"
+  },
+  "/media/IMG_20150101_123456.jpg": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Img",
+   "airDate": "123456",
+   "extension": "jpg",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/DSC_0001.JPG": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Dsc 0001",
+   "extension": "JPG",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/VID_20150101_123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Vid",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/P1000123.MOV": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "P1",
+   "airDate": "000123",
+   "extension": "MOV",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/2015-01-01-12-34-56.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "airDate": "12-34-56",
+   "extension": "mp4",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/20150101123456.mp4": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "20150101",
+   "airDate": "123456",
+   "extension": "mp4",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Breaking Bad S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Breaking Bad",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/The Office - S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "The Office",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Game Of Thrones S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Game of Thrones",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/show [720p] S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "videoResolution": "720p",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show.(2010).S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "year": "2010",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/Show (2010) S01E01.mkv": {
+   "isExtra": false,
+   "episodes": [
+    "01"
+   ],
+   "series": "Show",
+   "year": "2010",
+   "season": "01",
+   "extension": "mkv",
+   "mediaType": "TV_SERIES",
+   "confidence": "HIGH"
+  },
+  "/media/show.2020.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/show.2020.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/show.2020.HDTV.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "year": "2020",
+   "sourceMedia": "HDTV",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/show.1080p.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "videoResolution": "1080p",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/The.Show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "The Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/a.show.mkv": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "A Show",
+   "extension": "mkv",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/RandomName.xyz": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Randomname",
+   "extension": "xyz",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  },
+  "/media/Readme.txt": {
+   "isExtra": false,
+   "episodes": [],
+   "series": "Readme",
+   "extension": "txt",
+   "mediaType": "MOVIE",
+   "confidence": "MEDIUM"
+  }
+ },
+ "vts": {
+  "/media/Some Movie/VIDEO_TS/VTS_01_1.VOB": {
+   "series": "Some Movie",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": null
+  },
+  "/media/Some Movie/VIDEO_TS/VTS_01_2.VOB": {
+   "series": "Some Movie",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "2",
+   "title": null
+  },
+  "/media/random/VIDEO_TS/VTS_02_1.VOB": {
+   "series": "random",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": "Extras"
+  },
+  "/media/weird/xyz.mkv": {
+   "series": "xyz.mkv",
+   "mediaType": "VIDEO",
+   "confidence": "LOW"
+  },
+  "/media/My Movie/VIDEO_TS/VTS_01_1.VOB": {
+   "series": "My Movie",
+   "mediaType": "MOVIE",
+   "confidence": "HIGH",
+   "part": "1",
+   "title": null
+  }
+ },
+ "types": {
+  "Breaking.Bad.S01E01.720p.BluRay.x264.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Game.of.Thrones.S03E04E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Walking.Dead.S05E02.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Fargo.S01E01e02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Grimm.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Suits.S02E01.avi": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.100.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "arrow.s02e01.hdtv.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Modern.Family.S04E01.HDTV.x264.mp4": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Family.Guy.S08E09E10.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Dexter.S05E01.WEB-DL.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "House.S01E01.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Big.Bang.Theory.S08E24.720p.HDTV.X264-DIMENSION.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Peaky.Blinders.S02E01.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Sherlock.S03E01.The.Empty.Hearse.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Mr.Robot.S01E01.1080p.WEB-DL.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Ted.Lasso.S01E01.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Sopranos.S01E01.avi": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "24.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Simpsons.S30E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "South.Park.S22E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Rick.and.Morty.S04E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Stranger.Things.S02E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Black.Mirror.S04E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "House.of.Cards.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Ozark.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Witcher.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Chernobyl.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Umbrella.Academy.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Succession.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Boys.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Euphoria.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Expanse.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Brooklyn.Nine-Nine.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Parks.and.Recreation.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Community.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Arrested.Development.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Curb.Your.Enthusiasm.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Luther.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.IT.Crowd.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Red.Dwarf.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Peep.Show.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Inbetweeners.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Top.Gear.S20E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Doctor.Who.S08E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Downton.Abbey.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Killing.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Boardwalk.Empire.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Deadwood.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Pacific.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Band.of.Brothers.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Firefly.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Battlestar.Galactica.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Stargate.SG-1.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.X-Files.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Twin.Peaks.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Six.Feet.Under.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Sheldon.Cooper.Show.S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Battlestar.Galactica.1x05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Dollhouse.1x01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Office.1x01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.2x05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.101.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.101.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.112.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.1x2.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.s2e5.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S2E5.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.02x05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.2011.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Season.1.Episode.2.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Season.01.Episode.02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.season.1.episode.5.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01.Ep05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E05.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Episode.5.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Season.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Season.01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.Season.1.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01-E02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01-02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01x02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01&E02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01E02E03.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01e02.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.op.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.creditless.op.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.ncop.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.nced.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.ed.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.2015.09.13.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.13.09.2015.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.13.09.15.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.20150913.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.2015.09.13.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Late.Show.2015.09.13.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Godfather.1972.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Inception.2010.1080p.BluRay.x264.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Pulp.Fiction.1994.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Matrix.1999.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Interstellar.2014.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Dark.Knight.2008.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Shawshank.Redemption.1994.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Forrest.Gump.1994.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Fight.Club.1999.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Lord.of.the.Rings.The.Fellowship.of.the.Ring.2001.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Star.Wars.Episode.IV.A.New.Hope.1977.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Avengers.Endgame.2019.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Joker.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Parasite.2019.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Mad.Max.Fury.Road.2015.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Whiplash.2014.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "La.La.Land.2016.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Grand.Budapest.Hotel.2014.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Django.Unchained.2012.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Revenant.2015.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Moonlight.2016.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Get.Out.2017.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Dunkirk.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Blade.Runner.2049.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Shape.of.Water.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Three.Billboards.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Coco.2017.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Call.Me.by.Your.Name.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Phantom.Thread.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Post.2017.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Favourite.2018.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Green.Book.2018.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Roma.2018.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "A.Star.Is.Born.2018.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Bohemian.Rhapsody.2018.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Spider-Man.Into.the.Spider-Verse.2018.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Once.Upon.a.Time.in.Hollywood.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "1917.2019.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Irishman.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Little.Women.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Jojo.Rabbit.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Marriage.Story.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Knives.Out.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Uncut.Gems.2019.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Soul.2020.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Promising.Young.Woman.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Nomadland.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Sound.of.Metal.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Trial.of.the.Chicago.7.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Dune.2021.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Power.of.the.Dog.2021.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "CODA.2021.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Belfast.2021.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Licorice.Pizza.2021.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Everything.Everywhere.All.at.Once.2022.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Top.Gun.Maverick.2022.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Banshees.of.Inisherin.2022.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Elvis.2022.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Oppenheimer.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Barbie.2023.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Zone.of.Interest.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Killers.of.the.Flower.Moon.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Poor.Things.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Anatomy.of.a.Fall.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Holdovers.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Past.Lives.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "May.December.2023.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.1080p.x265.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.720p.x264.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.480p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.2160p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.BRRip.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.DVDrip.avi": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.BluRay.REMUX.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.1080p.WEB-DL.DD5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.720p.BluRay.x264.DTS.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.1080p.HDTV.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.iNTERNAL.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.PROPER.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.REPACK.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.UNRATED.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.EXTENDED.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.DIRECTORS.CUT.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.sample.mkv": {
+   "type": "VIDEO",
+   "sub": "SAMPLE"
+  },
+  "Movie.2020.sample1.mkv": {
+   "type": "VIDEO",
+   "sub": "SAMPLE"
+  },
+  "sample.Movie.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "SAMPLE"
+  },
+  "Movie.2020.AC3.5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.DTS.5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.DTS-HD.MA.5.1.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.AAC.2.0.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.FLAC.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.x264.DTS.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2008.720p.x264.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2005.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "movie.2010.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.720p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.20.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.2021.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Movie.VIDEO_TS.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "VTS_01_1.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "VTS_01_2.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "VTS_02_1.VOB": {
+   "type": null,
+   "sub": "VOB"
+  },
+  "Show.S01E01.english.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.eng.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.fr.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.french.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Show.S01E01.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Movie.2020.english.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "movie.srt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "movie.ass": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "movie.sub": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "movie.vtt": {
+   "type": "SUBTITLE",
+   "sub": "NORMAL"
+  },
+  "Album.01.mp3": {
+   "type": "AUDIO",
+   "sub": "NORMAL"
+  },
+  "Song.Name.flac": {
+   "type": "AUDIO",
+   "sub": "NORMAL"
+  },
+  "audiobook.m4a": {
+   "type": "AUDIO",
+   "sub": "NORMAL"
+  },
+  "ETRG.Movie.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "rarbg.com.Movie.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "IMG_20150101_123456.jpg": {
+   "type": null,
+   "sub": "DCIM"
+  },
+  "DSC_0001.JPG": {
+   "type": null,
+   "sub": "DCIM"
+  },
+  "VID_20150101_123456.mp4": {
+   "type": "VIDEO",
+   "sub": "DCIM"
+  },
+  "P1000123.MOV": {
+   "type": null,
+   "sub": "NORMAL"
+  },
+  "2015-01-01-12-34-56.mp4": {
+   "type": "VIDEO",
+   "sub": "DCIM"
+  },
+  "20150101123456.mp4": {
+   "type": "VIDEO",
+   "sub": "DCIM"
+  },
+  "Breaking Bad S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The Office - S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Game Of Thrones S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show [720p] S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show.(2010).S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "Show (2010) S01E01.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.2020.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.2020.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.2020.HDTV.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.1080p.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "show.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "The.Show.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "a.show.mkv": {
+   "type": "VIDEO",
+   "sub": "NORMAL"
+  },
+  "RandomName.xyz": {
+   "type": null,
+   "sub": "NORMAL"
+  },
+  "Readme.txt": {
+   "type": null,
+   "sub": "NORMAL"
+  }
+ }
+}

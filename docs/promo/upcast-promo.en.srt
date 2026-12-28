@@ -1,0 +1,79 @@
+1
+00:00:00,550 --> 00:00:02,276
+Your films are on your computer.
+
+2
+00:00:02,276 --> 00:00:04,972
+Your best screen is on the other side of the room.
+
+3
+00:00:06,150 --> 00:00:08,881
+Upcast joins them up. Point it at a folder,
+
+4
+00:00:08,881 --> 00:00:12,754
+and file names turn into a library: titles, posters, seasons.
+
+5
+00:00:14,200 --> 00:00:15,875
+It runs on your own computer,
+
+6
+00:00:15,875 --> 00:00:17,838
+and streams over your own network.
+
+7
+00:00:18,600 --> 00:00:22,262
+There are two ways to control the TV. The first is your phone.
+
+8
+00:00:23,000 --> 00:00:24,719
+Open Upcast in the browser.
+
+9
+00:00:24,719 --> 00:00:27,202
+Pick a film. Pick the TV. And it plays.
+
+10
+00:00:29,550 --> 00:00:32,250
+Skip ahead. Pause it. Drag to the scene you want.
+
+11
+00:00:36,880 --> 00:00:40,054
+Change the subtitles, or turn it down, without getting up.
+
+12
+00:00:44,630 --> 00:00:47,388
+The second way is the remote that came with the TV.
+
+13
+00:00:47,763 --> 00:00:50,096
+Put the Upcast app on your Android TV,
+
+14
+00:00:50,096 --> 00:00:52,244
+and arrows and OK are all you need.
+
+15
+00:00:55,113 --> 00:00:57,357
+Rest on a title, and a preview starts.
+
+16
+00:01:00,413 --> 00:01:03,347
+Search for a film, or for a single episode by name.
+
+17
+00:01:09,480 --> 00:01:11,338
+And both know where you left off.
+
+18
+00:01:11,338 --> 00:01:13,814
+Stop on the TV, and carry on, on your phone.
+
+19
+00:01:21,110 --> 00:01:22,994
+Upcast. Your films, on your TV,
+
+20
+00:01:22,994 --> 00:01:24,939
+with whichever remote is closer.

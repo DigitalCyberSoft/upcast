@@ -1,0 +1,346 @@
+name: build
+
+# Cross-platform build/verify for Upcast.
+#
+# Two modules live in this repo:
+#   * the main module (root, github.com/DigitalCyberSoft/upcast) — pure Go,
+#     cross-compiles everywhere; this is the authoritative gate.
+#   * desktop/ (github.com/DigitalCyberSoft/upcast/desktop) — a Gio GUI. Its
+#     backends: Linux = cgo + X11/Wayland/EGL dev libs; macOS = cgo +
+#     Cocoa/Metal (Xcode, preinstalled on the runner); Windows = pure Go
+#     (Direct3D 11 via x/sys/windows, no cgo, no extra deps). The desktop job
+#     is kept separate and non-blocking so its (fiddlier) system deps never
+#     mask the main-module signal.
+#
+# Merge gate: the `main / *` checks are advisory today. Making them required
+# needs branch protection, which the repo can't enable yet (private + free
+# tier returns 403); re-enable as merge gates when the repo goes public or
+# moves to a paid plan.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A superseded push to the same branch cancels the in-flight run instead of
+# letting it burn three OS runners on a build that's already obsolete.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Authoritative gate: main module build + vet + test on all three OSes.
+  # ---------------------------------------------------------------------------
+  main:
+    name: main / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          # Reads the `go` directive from the root go.mod (currently 1.25.10).
+          go-version-file: go.mod
+          cache: true
+
+      # ffprobe/ffmpeg are runtime deps of the media/probe/transcode packages;
+      # their tests exec them, so CI must provide them on every OS.
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      # Pinned so an upstream choco package change can't red this leg
+      # transiently; bump deliberately with the feed (community.chocolatey.org
+      # package ffmpeg) when the codec/tool behavior needs to move.
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --version=9.0.1
+
+      # Oracle guard (issue #37): what the file name reader makes of about 600
+      # recorded names is pinned by scraper_oracle_test.go. A change to the
+      # reader must carry an explicit "oracle" note in the commit message;
+      # otherwise the build fails. OS-independent, so checked once on Linux.
+      - name: Oracle guard (file name reader)
+        if: runner.os == 'Linux'
+        run: |
+          files="internal/library/nameread.go internal/library/namefolders.go internal/library/mediakind.go internal/library/mediadoc.go internal/library/scraper_oracle_test.go internal/library/testdata"
+          base="$(git merge-base origin/main HEAD 2>/dev/null || true)"
+          if [ -n "$base" ] && git diff --name-only "$base"...HEAD -- $files | grep -q .; then
+            if ! git log "$base"..HEAD --format='%s%n%b' | grep -qi 'oracle'; then
+              echo "::error::the file name reader or its recorded results changed without an 'oracle' note in the commit message (issue #37 oracle guard)"
+              exit 1
+            fi
+          fi
+
+      - name: go build
+        run: go build ./...
+
+      - name: go vet
+        run: go vet ./...
+
+      # Race detector: catches data races in the transcode/inhibit goroutines
+      # that plain tests miss. Windows needs a C toolchain for -race, so it
+      # stays a plain test there; the race leg runs on Linux + macOS.
+      - name: go test (race)
+        if: runner.os != 'Windows'
+        run: go test -race ./...
+      - name: go test (Windows)
+        if: runner.os == 'Windows'
+        run: go test ./...
+
+  # ---------------------------------------------------------------------------
+  # Race detector: the appsim App (mutex + bounded poller) and the session
+  # auto-play arm/deadline/countdown are timer/goroutine-heavy — exactly what
+  # -race earns its keep on. One ubuntu leg (the detector is OS-independent;
+  # tripling the full matrix would just triple CI time), with -count=1 so a
+  # cached green run can't mask a race that only fires on a fresh execution.
+  # ---------------------------------------------------------------------------
+  race:
+    name: race (linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # Media tests exec ffmpeg/ffprobe, which -race ./... exercises too.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: go test -race
+        run: go test -race -count=1 ./...
+
+  # ---------------------------------------------------------------------------
+  # Desktop (Gio) module. Separate + non-blocking: a break here (e.g. an apt
+  # package rename on the Linux runner) must not red the whole run. The Linux
+  # leg is marked experimental because its dev-lib set is the fiddly part;
+  # macOS and Windows are expected to pass out of the box.
+  # ---------------------------------------------------------------------------
+  desktop:
+    name: desktop / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            experimental: true
+          - os: macos-latest
+            experimental: false
+          - os: windows-latest
+            experimental: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: desktop/go.mod
+          cache: true
+          cache-dependency-path: desktop/go.sum
+
+      # Gio's Linux backend links X11/Wayland/xkbcommon/EGL via cgo. This is
+      # the canonical dev-package set from the Gio install docs (Ubuntu 24.04).
+      - name: Install Gio Linux system deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc pkg-config \
+            libwayland-dev libx11-dev libx11-xcb-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev \
+            libgles2-mesa-dev libegl1-mesa-dev libffi-dev \
+            libxcursor-dev libxfixes-dev libvulkan-dev
+
+      # macOS: Xcode command-line tools ship on the runner; cgo is on by
+      # default for a native build, so no extra setup is needed.
+      # Windows: Gio is pure Go there — cgo explicitly off, no system deps.
+      #
+      # Build-only on purpose: the module ships no _test.go files (GUI code,
+      # exercised manually), so `go test ./...` would only recompile what
+      # `go build` already covers. Revisit if pure-logic tests are added.
+      - name: Build desktop module
+        working-directory: desktop
+        shell: bash
+        env:
+          CGO_ENABLED: ${{ runner.os == 'Windows' && '0' || '1' }}
+        run: |
+          go build ./...
+          go vet ./...
+
+  # ---------------------------------------------------------------------------
+  # macOS packaging (issue #7): assemble + sign + notarize Upcast.app via
+  # scripts/package-macos.sh. Gated on tag pushes / workflow_dispatch AND on
+  # the presence of the signing secret — PRs and forks have no secrets and
+  # skip cleanly. Deliberately a separate, non-blocking job: notarization is
+  # an external Apple round-trip and must never gate the authoritative main
+  # build.
+  # ---------------------------------------------------------------------------
+  package-macos:
+    name: package-macos
+    runs-on: macos-latest
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || github.event_name == 'workflow_dispatch'
+    env:
+      CODESIGN_IDENTITY: ${{ secrets.APPLE_CODESIGN_IDENTITY }}
+      NOTARY_APPLE_ID: ${{ secrets.APPLE_NOTARY_APPLE_ID }}
+      NOTARY_APP_PASSWORD: ${{ secrets.APPLE_NOTARY_APP_PASSWORD }}
+      NOTARY_TEAM_ID: ${{ secrets.APPLE_NOTARY_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          # The desktop module's go.mod currently lags the root go.mod; the
+          # root directive (1.25.10) covers both.
+          go-version-file: go.mod
+          cache: true
+
+      # ffmpeg is a runtime dep of the server's media pipeline (probe +
+      # transcode); the packaged app expects it on PATH, and CI runs only
+      # what the script ships.
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Package the .app (sign + notarize)
+        # No signing secret (forks/PRs/manual dispatch without setup) → the
+        # script assembles an unsigned layout-test bundle; don't upload that
+        # as if it were a release artifact, just pass.
+        if: env.CODESIGN_IDENTITY != ''
+        run: ./scripts/package-macos.sh
+
+      - name: Upload the signed .dmg
+        if: env.CODESIGN_IDENTITY != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: upcast-macos-${{ github.ref_name }}
+          path: dist/Upcast-*.dmg
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # Windows installer packaging (issue #8). Non-blocking on purpose: Inno Setup
+  # version churn or netsh output variance on runners must not red the run —
+  # the installer is a manually-reviewed artifact, not an auto-release. The
+  # firewall self-heal integration test runs here too: it needs administrator
+  # rights (the runner has them) and must stay out of the routine main-matrix
+  # test pass, which keeps the host firewall untouched.
+  # ---------------------------------------------------------------------------
+  package-windows:
+    name: package / windows installer
+    runs-on: windows-latest
+    needs: main
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build desktop binary
+        working-directory: desktop
+        shell: pwsh
+        # CGO off: Gio is pure Go on Windows (see the desktop job) and the
+        # runner has no C compiler.
+        env:
+          CGO_ENABLED: "0"
+        run: go build -o upcast-desktop.exe .
+
+      # The server binary (upcast.exe) lands with the server-main work; build
+      # it here once cmd/upcast exists — the installer's [Files] source and the
+      # [Run] firewall-rule step then activate automatically (ISPP FileExists /
+      # Check: ServerExeInstalled).
+      # - name: Build server binary
+      #   shell: pwsh
+      #   run: go build -o upcast.exe ./cmd/upcast
+
+      - name: Firewall self-heal integration test (add -> assert -> delete)
+        shell: pwsh
+        env:
+          UPCAST_FIREWALL_INTEGRATION: "1"
+        run: go test ./internal/fs/ -run TestFirewallWindowsIntegration -v
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup*\ISCC.exe" |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $iscc) { $iscc = "iscc" }
+          & $iscc "packaging\windows\upcast.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Silent install / uninstall smoke + firewall-rule assertions
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "packaging\windows\Output\upcast-setup*.exe" |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $installer) { throw "installer not compiled" }
+          Start-Process -FilePath $installer -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
+            "/LOG=$PWD\install.log") -Wait
+          if (-not (Test-Path "$env:ProgramFiles\Upcast\upcast-desktop.exe")) {
+            throw "desktop binary missing after install"
+          }
+          Write-Output "SMOKE: desktop binary installed"
+          # The firewall rule is added only when the server binary ships in the
+          # build (see upcast.iss: Check: ServerExeInstalled). Assert it when
+          # it does; until the server-main follow-up lands, note the seam is
+          # dormant (the in-app self-heal covers portable installs).
+          $ruleName = "Upcast - Cast server (TCP 5556-5557)"
+          if (Test-Path "$env:ProgramFiles\Upcast\upcast.exe") {
+            netsh advfirewall firewall show rule name="$ruleName" | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+              Write-Output "SMOKE: firewall rule present after install"
+            } else {
+              throw "firewall rule missing after install"
+            }
+          } else {
+            Write-Output "SMOKE: server binary not in this build - rule-add dormant (server-main follow-up)"
+          }
+          # Uninstall removes the app and the rule.
+          Start-Process -FilePath "$env:ProgramFiles\Upcast\unins000.exe" -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
+            "/LOG=$PWD\uninstall.log") -Wait
+          if (Test-Path "$env:ProgramFiles\Upcast\upcast-desktop.exe") {
+            throw "desktop binary still present after uninstall"
+          }
+          if (Test-Path "$env:ProgramFiles\Upcast\upcast.exe") {
+            throw "server binary still present after uninstall"
+          }
+          netsh advfirewall firewall show rule name="$ruleName" | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            throw "firewall rule still present after uninstall"
+          }
+          Write-Output "SMOKE: app and firewall rule removed after uninstall"
+          # The last netsh "show rule" exits 1 when the rule is gone (the pass
+          # case); pwsh would otherwise report that as the step's exit code.
+          exit 0
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: upcast-windows-installer
+          path: packaging/windows/Output/*.exe
+          if-no-files-found: error

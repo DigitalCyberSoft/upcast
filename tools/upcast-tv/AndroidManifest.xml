@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.dcs.upcast" android:versionCode="10" android:versionName="1.9">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <application android:label="Upcast" android:icon="@mipmap/ic_launcher"
+      android:banner="@drawable/banner" android:usesCleartextTraffic="true"
+      android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+    <!-- singleTop: a deep link that arrives while the app runs must land in onNewIntent, not
+         start a second copy of the receiver on top of the playing one. -->
+    <activity android:name=".MainActivity" android:exported="true"
+        android:launchMode="singleTop"
+        android:configChanges="orientation|screenSize|keyboardHidden|navigation"
+        android:screenOrientation="landscape">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <!-- Deep links: upcast://play?path=<media path or basename>&seconds=<n> plays a title on
+           this TV (adb, a QR code, a script, and a launcher/compatibility card that can send it).
+           BROWSABLE is what makes it reachable from a link. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="upcast"/>
+      </intent-filter>
+    </activity>
+    <!-- Serves the downloaded APK to the system installer as a content:// URI (self-update). -->
+    <provider android:name=".UpdateProvider"
+        android:authorities="io.dcs.upcast.updates"
+        android:exported="false"
+        android:grantUriPermissions="true"/>
+  </application>
+</manifest>

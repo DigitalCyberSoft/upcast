@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- Neutral Upcast placeholder for the desktop header logo (original,
+       non-derivative; NOT final brand art — owner-approved art replaces
+       this, refs #40). Fully opaque: Gio paints alpha PNGs unpredictably,
+       so the tile is a solid square with the chevron. -->
+  <rect width="600" height="600" fill="#14324A"/>
+  <path d="M300 130 L470 300 L425 345 L300 220 L175 345 L130 300 Z" fill="#EF6C00"/>
+</svg>

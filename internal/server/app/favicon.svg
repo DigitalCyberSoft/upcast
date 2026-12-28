@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Neutral Upcast placeholder mark (original, non-derivative; NOT final
+       brand art — owner-approved art replaces this, refs #40):
+       navy rounded tile + orange upward chevron. -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#14324A"/>
+  <path d="M32 18 L50 36 L45 41 L32 28 L19 41 L14 36 Z" fill="#EF6C00"/>
+</svg>
