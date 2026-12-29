@@ -228,7 +228,7 @@ func (s *TranscodeMediaSource) startLowerVariants(startTime float64) {
 			}
 		}); err != nil {
 			hlsDebugf("ABR variant %s start: %v", res, err)
-			os.RemoveAll(dir)
+			transcode.RemoveDir(dir)
 			continue
 		}
 		s.lmu.Lock()
@@ -371,15 +371,15 @@ func (s *TranscodeMediaSource) Stop(cb func()) {
 		mod := s.mod
 		s.mod = nil
 		mod.Stop(func() {
-			os.RemoveAll(s.attachmentsDir)
+			transcode.RemoveDir(s.attachmentsDir)
 			if cb != nil {
 				cb()
 			}
 		})
 		return
 	}
-	os.RemoveAll(s.chunksDir)
-	os.RemoveAll(s.attachmentsDir)
+	transcode.RemoveDir(s.chunksDir)
+	transcode.RemoveDir(s.attachmentsDir)
 	if cb != nil {
 		cb()
 	}
@@ -396,7 +396,7 @@ func (s *TranscodeMediaSource) stopLowers() {
 		if v.mod != nil {
 			v.mod.Stop(nil)
 		} else {
-			os.RemoveAll(v.chunksDir)
+			transcode.RemoveDir(v.chunksDir)
 		}
 	}
 }
@@ -451,7 +451,7 @@ func (s *TranscodeMediaSource) restartRuns(startTime float64, cb func()) {
 			if v.mod != nil {
 				v.mod.Stop(nil)
 			} else {
-				os.RemoveAll(v.chunksDir)
+				transcode.RemoveDir(v.chunksDir)
 			}
 		}
 		if cb != nil {

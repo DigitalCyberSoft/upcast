@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/DigitalCyberSoft/upcast/internal/media/probe"
+	"github.com/DigitalCyberSoft/upcast/internal/media/transcode"
 )
 
 // SeekableEnabled turns the seekable VOD cast delivery on (config
@@ -269,10 +270,10 @@ func (s *TranscodeMediaSource) stopSeekable(cb func()) {
 	s.lmu.Unlock()
 	for _, v := range vs {
 		v.store.stop()
-		os.RemoveAll(v.dir)
+		transcode.RemoveDir(v.dir)
 	}
-	os.RemoveAll(s.chunksDir)
-	os.RemoveAll(s.attachmentsDir)
+	transcode.RemoveDir(s.chunksDir)
+	transcode.RemoveDir(s.attachmentsDir)
 	if cb != nil {
 		cb()
 	}

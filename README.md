@@ -6,13 +6,11 @@ devices natively. It began as a replacement for the discontinued
 Videostream desktop server and speaks the same protocol, so its phone apps can
 still control it. It is not made or endorsed by the makers of Videostream.
 
-Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
-
 <p align="center">
-  <a href="docs/promo/upcast-promo.mp4?raw=1"><img src="docs/promo/upcast-promo.webp" width="800" alt="Short silent preview: a folder of files becomes a library, a phone skips, pauses and drags a film playing on the TV, and the TV remote browses the library"></a>
+  <a href="docs/promo/upcast-promo.mp4?raw=1"><img src="docs/promo/upcast-promo.webp" width="800" alt="Upcast promo video"></a>
+  <br>
+  <a href="docs/promo/upcast-promo.mp4?raw=1">Full video with sound</a> &middot; <a href="docs/promo/CREDITS.txt">Film credits</a>
 </p>
-
-[Get the full 90 second video, with sound](docs/promo/upcast-promo.mp4?raw=1) (9 MB download). Films shown: Blender Foundation and Blender Studio, Creative Commons Attribution, see the [credits](docs/promo/CREDITS.txt).
 
 <p>
   <img src="docs/screenshots/readme/tv-home.png" width="49%" alt="TV app home: a featured title and a Continue watching row">
@@ -27,10 +25,8 @@ Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
   damaged download is flagged.
 - **Playback everywhere.**
   - A phone and browser web app at `/app/`.
-  - An Android TV app:
-    [download it](https://github.com/DigitalCyberSoft/upcast/releases/download/tv-app/upcast-tv.apk)
-    from GitHub, which is also where it gets its updates (see
-    [tools/upcast-tv](tools/upcast-tv/README.md)).
+  - An Android TV app
+    ([download](https://github.com/DigitalCyberSoft/upcast/releases/download/tv-app/upcast-tv.apk)).
   - Native casting to Chromecast and Google TV.
 - **Streaming that fits the device.** Plays the original file directly when the
   device can decode it. Otherwise it streams HLS: it copies the video when the
@@ -49,8 +45,7 @@ Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
   - It plays from whichever server answers.
   - Its progress is written to every server that holds it.
   - Hiding a title on one server hides its copies on the others.
-  - The TV loads its interface, and updates itself, from whichever server has
-    the newest version.
+  - The TV loads its interface from whichever server has the newest version.
 - **Remote access** without a public IP, over Tailscale (see
   [docs/remote-access.md](docs/remote-access.md)) or WebRTC.
 - **Torrents** (optional, off by default): stream a download while it lands.
@@ -63,8 +58,6 @@ Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
   <img src="docs/screenshots/readme/phone-app.png" width="260" alt="Phone web app: Continue watching and an alphabetical library">
 </p>
 
-The screenshots use generated test videos with made-up titles.
-
 ## Running it
 
 ```sh
@@ -76,8 +69,7 @@ UPCAST_PUBLISH_LAN=1 UPCAST_PROBE_RESPONDER=1 ./upcast-server
   - TCP 5557: the web app, the API and the media.
   - TCP 5556: the legacy compatibility endpoint.
   - UDP 5557: the discovery probe the TV app sends.
-- **Web pages:**
-  - Open `http://<server>:5557/app/` on a phone or computer.
+- **Web app:** `http://<server>:5557/app/`, on a phone or computer.
 - **Data:** the library, progress and settings live in `UPCAST_DATA_DIR`.
 
 Binaries in `cmd/`:
@@ -184,10 +176,5 @@ go test ./internal/<package>/
 
 ## License
 
-Copyright (C) 2026 DigitalCyberSoft
-
-Upcast is free software under the [GNU Affero General Public License, version
-3](LICENSE). Whoever passes on a changed version, or lets others use one over a
-network, has to give them its source. There is no warranty.
-
-Work of others in it has licences of its own, see [THIRD_PARTY.md](THIRD_PARTY.md).
+Copyright (C) 2026 DigitalCyberSoft. Licensed under the [AGPL-3.0](LICENSE).
+Third-party work: [THIRD_PARTY.md](THIRD_PARTY.md).

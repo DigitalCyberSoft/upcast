@@ -298,9 +298,15 @@ func (m *Module) Stop(cb func()) {
 }
 
 func (m *Module) cleanup(cb func()) {
-	if err := os.RemoveAll(m.outputDir); err != nil {
-		debugf("%v", err)
+	if m.tail != nil {
+		// It may have the list open, or an ffprobe at the first segment. Not for ever: this can be
+		// the tail itself, when onReady stops the module.
+		select {
+		case <-m.tail.doneCh:
+		case <-time.After(stopGracePeriod):
+		}
 	}
+	RemoveDir(m.outputDir)
 	close(m.cleaned)
 	cb()
 }

@@ -187,8 +187,8 @@ func (r *StreamRun) Stop(cb func()) {
 		}
 		return
 	}
-	if p := r.cmd.Process; p != nil {
-		_ = p.Signal(os.Interrupt)
+	if p := r.cmd.Process; p != nil && p.Signal(os.Interrupt) != nil {
+		_ = p.Kill() // Windows cannot interrupt it; elsewhere it has ended, and nothing happens
 	}
 	go func() {
 		select {
