@@ -145,24 +145,31 @@ func (rw *RootWatcher) add(dir string) {
 		return
 	}
 	rw.mu.Lock()
-	defer rw.mu.Unlock()
 	if rw.closed || rw.w == nil {
+		rw.mu.Unlock()
 		return
 	}
 	if _, ok := rw.watched[dir]; ok {
+		rw.mu.Unlock()
 		return
 	}
 	if len(rw.watched) >= liveWatchMaxDirs {
 		rw.capHit = true
+		rw.mu.Unlock()
 		log.Debugf("upcast:scanner", "live watch cap reached (%d); %s covered by periodic scans", liveWatchMaxDirs, dir)
 		return
 	}
-	if err := rw.w.Add(dir); err != nil {
-		rw.osLimitHit = true // typically ENOSPC = inotify max_user_watches exhausted
-		log.Debugf("upcast:scanner", "watch add failed for %s: %v", dir, err)
-		return
-	}
 	rw.watched[dir] = struct{}{}
+	rw.mu.Unlock()
+	// Not under the lock: on Windows Add waits for the thread that delivers the events, which waits
+	// for run to take them, which waits for the lock. With 50 events on their way that was for ever.
+	if err := rw.w.Add(dir); err != nil {
+		rw.mu.Lock()
+		delete(rw.watched, dir)
+		rw.osLimitHit = true // typically ENOSPC = inotify max_user_watches exhausted
+		rw.mu.Unlock()
+		log.Debugf("upcast:scanner", "watch add failed for %s: %v", dir, err)
+	}
 }
 
 // remove stops watching dir and drops any pending diff for it.
@@ -303,7 +310,12 @@ func (rw *RootWatcher) run() {
 			log.Errorf("upcast:scanner", "live watcher error: %v", err)
 			if err == fsnotify.ErrEventOverflow {
 				log.Infof("upcast:scanner", "inotify queue overflow - forcing a rescan")
-				_ = rw.s.ScanByPriority(PriorityVeryLikely)
+				// Not here: the scan adds watches, for which the events have to keep flowing.
+				go func() {
+					if err := rw.s.ScanByPriority(PriorityVeryLikely); err != nil && err != ErrBusy {
+						log.Errorf("upcast:scanner", "the scan after an overflow failed: %v", err)
+					}
+				}()
 			}
 		}
 	}

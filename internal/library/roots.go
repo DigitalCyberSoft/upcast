@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/DigitalCyberSoft/upcast/internal/log"
 	"github.com/DigitalCyberSoft/upcast/internal/store"
 )
 
@@ -27,16 +28,23 @@ func (s *FileScanner) GetWatchedDirectories() ([]string, error) {
 }
 
 // AddDirectory adds a root and reads it. Its shortest video is the default, store.DefaultMinDuration.
-func (s *FileScanner) AddDirectory(dir string) error { return s.addDirectory(dir, -1) }
+func (s *FileScanner) AddDirectory(dir string) error { return s.addDirectory(dir, -1, false) }
 
 // AddDirectoryWithMinDuration adds a root that takes videos from this many seconds on, 0 for all.
 func (s *FileScanner) AddDirectoryWithMinDuration(dir string, minDurationSec int) error {
-	return s.addDirectory(dir, max(minDurationSec, 0))
+	return s.addDirectory(dir, max(minDurationSec, 0), false)
+}
+
+// WatchDirectory adds a root like AddDirectoryWithMinDuration, -1 for the default, and does not wait
+// until it has been read: each title is a write to the disk of its own, and with a large folder, or a
+// slow disk, that is no time to keep somebody waiting for. A scan is on from here on (Scanning).
+func (s *FileScanner) WatchDirectory(dir string, minDurationSec int) error {
+	return s.addDirectory(dir, max(minDurationSec, -1), true)
 }
 
 // addDirectory adds a root, with minDur -1 to leave it to the default. Roots are never inside each
 // other: one that is in the new one goes up in it, and a new one that is in another adds nothing.
-func (s *FileScanner) addDirectory(dir string, minDur int) error {
+func (s *FileScanner) addDirectory(dir string, minDur int, later bool) error {
 	dir = cleanDir(dir)
 	if dir == "" {
 		return nil // no folder was picked
@@ -67,7 +75,18 @@ func (s *FileScanner) addDirectory(dir string, minDur int) error {
 	if err := s.tellRoots(); err != nil {
 		return err
 	}
-	return s.scanDirWhenReady(dir)
+	if !s.beginFor(dir) {
+		return nil
+	}
+	if !later {
+		return s.readAndEnd(dir)
+	}
+	go func() {
+		if err := s.readAndEnd(dir); err != nil {
+			log.Errorf(scanLog, "reading %s, which was just added: %v", dir, err) // tried again by the next scan
+		}
+	}()
+	return nil
 }
 
 // RemoveDirectory removes a root and all that is known of what is in it.

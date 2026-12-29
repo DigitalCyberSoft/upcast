@@ -790,13 +790,13 @@ func (m *MediaLibrary) GetSubtitlesInFolder(dir string) ([]string, error) {
 
 // --- scanner delegation ------------------------------------------------------
 
-// AddDirectory watches a directory.
-func (m *MediaLibrary) AddDirectory(dir string) error { return m.scanner.AddDirectory(dir) }
+// AddDirectory watches a directory. What is in it follows in the background.
+func (m *MediaLibrary) AddDirectory(dir string) error { return m.scanner.WatchDirectory(dir, -1) }
 
 // AddDirectoryWithMinDuration watches a directory with an explicit per-root
 // minimum video duration in seconds (0 = no minimum).
 func (m *MediaLibrary) AddDirectoryWithMinDuration(dir string, minDurationSec int) error {
-	return m.scanner.AddDirectoryWithMinDuration(dir, minDurationSec)
+	return m.scanner.WatchDirectory(dir, max(minDurationSec, 0))
 }
 
 // RemoveDirectory unwatches a directory.

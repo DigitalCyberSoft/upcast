@@ -259,24 +259,34 @@ func (s *FileScanner) ScanDirectory(dir string) error {
 	return err
 }
 
-// scanDirWhenReady is ScanDirectory, but when a scan is going on that one reads the folder before
-// it ends.
-func (s *FileScanner) scanDirWhenReady(dir string) error {
+// beginFor claims the scanner to read dir. It says no when a scan is going on, which then reads dir
+// before it ends.
+func (s *FileScanner) beginFor(dir string) bool {
 	s.mu.Lock()
-	if s.closed {
-		s.mu.Unlock()
-		return nil
+	begin := !s.closed && !s.busy
+	switch {
+	case begin:
+		s.busy = true
+	case !s.closed && !slices.Contains(s.waiting, dir):
+		s.waiting = append(s.waiting, dir)
 	}
-	if s.busy {
-		if !slices.Contains(s.waiting, dir) {
-			s.waiting = append(s.waiting, dir)
-		}
-		s.mu.Unlock()
-		return nil
-	}
-	s.busy = true
 	s.mu.Unlock()
-	s.scanStarted.tell(struct{}{})
+	if begin {
+		s.scanStarted.tell(struct{}{})
+	}
+	return begin
+}
+
+// scanDirWhenReady is ScanDirectory, but when a scan is going on that one reads the folder.
+func (s *FileScanner) scanDirWhenReady(dir string) error {
+	if !s.beginFor(dir) {
+		return nil
+	}
+	return s.readAndEnd(dir)
+}
+
+// readAndEnd is what follows beginFor.
+func (s *FileScanner) readAndEnd(dir string) error {
 	err := s.read([]string{dir})
 	s.end(err)
 	return err
