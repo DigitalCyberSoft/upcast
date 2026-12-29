@@ -87,10 +87,14 @@ var hwCandidates = []string{
 // smokeArgs returns the smoke-encode argument tail for an encoder name. The
 // encode is 1 frame of lavfi testsrc2 into the null muxer - enough to force
 // encoder+hwcontext init without touching disk.
+//
+// The picture must not be smaller than what encoders take: at 128x128 the AMD
+// one refused HEVC, which it takes from 130x128 on, and so no HEVC film had an
+// adaptive ladder.
 func smokeArgs(name string, renderNode string) []string {
 	base := []string{
 		"-hide_banner", "-loglevel", "error", "-nostats",
-		"-f", "lavfi", "-i", "testsrc2=size=128x128:rate=10:duration=0.1",
+		"-f", "lavfi", "-i", "testsrc2=size=320x240:rate=10:duration=0.1",
 		"-frames:v", "1",
 	}
 	switch name {

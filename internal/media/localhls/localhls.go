@@ -354,7 +354,7 @@ type Plan struct {
 	// fall on source keyframes); when nil the fixed SegmentSec model applies.
 	delivery Delivery
 	videoBSF string         // CopyTS: mp4->annexb bitstream filter for the copied codec
-	videoTag string         // CopyFMP4: sample-entry tag override (hvc1, the HEVC tag MSE expects)
+	videoTag string         // fMP4: sample-entry tag override (hvc1 for an HEVC copy, the HEVC tag MSE expects)
 	segMap   *source.SegMap // keyframe-aligned segment timeline (copy mode; nil = fixed)
 	// Subs are the file's embedded text-subtitle streams, extractable to
 	// WebVTT for the local "This device" player (issue #113). The local player
@@ -2077,7 +2077,7 @@ func buildPlan(path string, seg float64, maxHeight int, delivery Delivery) (*Pla
 			if node := encodeNodeFor(delivery, plan.VideoCodec); node != "" && maxHeight > 0 {
 				ok, plan.encodeNode = true, node
 				if RungCodec(plan.VideoCodec) == "hevc" {
-					tag = "hvc1" // the HEVC sample entry MSE expects, as for the HEVC copy
+					tag = "hev1" // becomes hvc1 with the settings the GPU used (transcode.hevcInit)
 				}
 			}
 		case videoCopyEnabled && maxHeight <= 0:

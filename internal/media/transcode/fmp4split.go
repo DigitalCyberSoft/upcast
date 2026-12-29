@@ -69,6 +69,7 @@ func SplitFMP4(r io.Reader, spec SplitSpec, onInit func(init []byte)) (tailIdx i
 // fetches once. EOF before any moof returns what was read if it holds a moov.
 func ReadFMP4Init(r io.Reader) ([]byte, error) {
 	br := bufio.NewReaderSize(r, 64*1024)
+	s := &fmp4Split{br: br, tracks: map[uint32]*fmp4Track{}}
 	var init []byte
 	sawMoov := false
 	for {
@@ -83,7 +84,11 @@ func ReadFMP4Init(r io.Reader) ([]byte, error) {
 			if !sawMoov {
 				return nil, errors.New("fmp4 init: moof before moov")
 			}
-			return init, nil
+			body, err := readFMP4Body(br, hdr, size)
+			if err != nil {
+				return init, nil // the run was stopped here, and what it made before is whole
+			}
+			return hevcInit(init, s.firstVideo(hdr, body)), nil
 		}
 		body, err := readFMP4Body(br, hdr, size)
 		if err != nil {
@@ -93,8 +98,33 @@ func ReadFMP4Init(r io.Reader) ([]byte, error) {
 		init = append(init, body...)
 		if typ == "moov" {
 			sawMoov = true
+			s.parseMoov(body)
 		}
 	}
+}
+
+// firstVideo is the start of the first video sample of a fragment, whose mdat has not been read yet.
+// Nothing is taken from the reader.
+func (s *fmp4Split) firstVideo(moofHdr, moof []byte) (sample []byte) {
+	const enough = 4096 // for the parameter sets before the picture
+	forEachFMP4Box(moof, func(typ string, traf []byte) {
+		if typ != "traf" || sample != nil {
+			return
+		}
+		run, tr, ok := parseFMP4Run(traf, s.tracks)
+		if !ok || !tr.video || len(run.samples) == 0 {
+			return
+		}
+		at := run.dataOffset - int64(len(moofHdr)+len(moof))
+		end := at + min(int64(run.samples[0].size), enough)
+		if at < 0 || end > int64(s.br.Size()) {
+			return
+		}
+		if b, _ := s.br.Peek(int(end)); int64(len(b)) > at { // shorter only at the end of the stream
+			sample = b[at:]
+		}
+	})
+	return sample
 }
 
 type fmp4Track struct {
@@ -139,7 +169,7 @@ func (s *fmp4Split) run() (int, error) {
 			if !s.initDone {
 				s.initDone = true
 				if s.onInit != nil {
-					s.onInit(s.init)
+					s.onInit(hevcInit(s.init, s.firstVideo(hdr, body)))
 				}
 			}
 			if pts, ok := s.cutPoint(body); ok {
