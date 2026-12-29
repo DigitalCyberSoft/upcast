@@ -239,7 +239,6 @@ func TestQRFullloopbackMintToRemotePair(t *testing.T) {
 	}
 
 	// 6. Timeout: an expired minted secret refuses confirm (burned).
-	h.ks.pairing.ttl = 40 * time.Millisecond
 	rec = httptest.NewRecorder()
 	req = httptest.NewRequest(http.MethodGet, "/pair/qr.json", nil)
 	req.RemoteAddr = "127.0.0.1:1234"
@@ -251,7 +250,7 @@ func TestQRFullloopbackMintToRemotePair(t *testing.T) {
 	if _, out := claimAs(t, h, secret, clientID); out["success"] != true {
 		t.Fatalf("third claim refused: %v", out)
 	}
-	time.Sleep(60 * time.Millisecond)
+	h.ks.pairing.now = func() time.Time { return time.Now().Add(h.ks.pairing.ttl + time.Second) } // later
 	if _, out := confirmAs(t, h, secret, p.Code, clientID); out["success"] == true {
 		t.Error("confirm of an expired secret succeeded")
 	}
