@@ -378,8 +378,7 @@ func (s *TranscodeMediaSource) Stop(cb func()) {
 		})
 		return
 	}
-	transcode.RemoveDir(s.chunksDir)
-	transcode.RemoveDir(s.attachmentsDir)
+	transcode.RemoveDir(s.chunksDir, s.attachmentsDir)
 	if cb != nil {
 		cb()
 	}

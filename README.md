@@ -12,9 +12,11 @@ still control it. It is not made or endorsed by the makers of Videostream.
   <a href="docs/promo/upcast-promo.mp4?raw=1">Full video with sound</a> &middot; <a href="docs/promo/CREDITS.txt">Film credits</a>
 </p>
 
-<p>
-  <img src="docs/screenshots/readme/tv-home.png" width="49%" alt="TV app home: a featured title and a Continue watching row">
-  <img src="docs/screenshots/readme/tv-library.png" width="49%" alt="TV app library: Movies, TV Series and Newest filters over a poster grid">
+<p align="center">
+  <img src="docs/screenshots/readme/tv-home.webp" width="49%" alt="Home screen on the TV">
+  <img src="docs/screenshots/readme/tv-library.webp" width="49%" alt="Film library on the TV">
+  <img src="docs/screenshots/readme/tv-series.webp" width="49%" alt="A series on the TV">
+  <img src="docs/screenshots/readme/tv-playing.webp" width="49%" alt="A film playing on the TV">
 </p>
 
 ## What it does
@@ -50,12 +52,10 @@ still control it. It is not made or endorsed by the makers of Videostream.
   [docs/remote-access.md](docs/remote-access.md)) or WebRTC.
 - **Torrents** (optional, off by default): stream a download while it lands.
 
-<p>
-  <img src="docs/screenshots/readme/tv-series.png" width="49%" alt="TV app series page: Resume, Play from beginning, Episodes and Shuffle">
-  <img src="docs/screenshots/readme/tv-settings.png" width="49%" alt="TV app Settings: the connected server, the servers the library is merged from, and Switch server">
-</p>
-<p>
-  <img src="docs/screenshots/readme/phone-app.png" width="260" alt="Phone web app: Continue watching and an alphabetical library">
+<p align="center">
+  <img src="docs/screenshots/readme/phone-library.webp" width="30%" alt="Library on the phone">
+  <img src="docs/screenshots/readme/phone-remote.webp" width="30%" alt="Phone as the remote for the TV">
+  <img src="docs/screenshots/readme/phone-subtitles.webp" width="30%" alt="Choosing subtitles on the phone">
 </p>
 
 ## Running it

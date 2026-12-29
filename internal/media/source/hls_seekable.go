@@ -268,12 +268,12 @@ func (s *TranscodeMediaSource) stopSeekable(cb func()) {
 	vs := s.vstores
 	s.vstores = nil
 	s.lmu.Unlock()
+	dirs := []string{s.chunksDir, s.attachmentsDir}
 	for _, v := range vs {
 		v.store.stop()
-		transcode.RemoveDir(v.dir)
+		dirs = append(dirs, v.dir)
 	}
-	transcode.RemoveDir(s.chunksDir)
-	transcode.RemoveDir(s.attachmentsDir)
+	transcode.RemoveDir(dirs...)
 	if cb != nil {
 		cb()
 	}
