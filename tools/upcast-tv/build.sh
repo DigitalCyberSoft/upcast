@@ -71,7 +71,7 @@ if [ ! -f "$KS" ]; then
   ( umask 077; mkdir -p "$(dirname "$KS")"
     head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' > "$KS.pass"
     "$(dirname "$JAVAC")/keytool" -genkeypair -storetype PKCS12 -keystore "$KS" -storepass:file "$KS.pass" \
-      -alias upcast -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Upcast TV app" )
+      -alias upcast -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Upcast" )
   echo "made a signing key: $KS (keep it, with $KS.pass)"
 fi
 SIGN=(--ks "$KS" --ks-pass "file:$KS.pass" --ks-key-alias upcast)

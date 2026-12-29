@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put the built TV app on GitHub, where every installed one looks for its update (Updates.java): the
+# Put Upcast for Android TV on GitHub, where every installed one looks for its update (Updates.java): the
 # release "tv-app", whose two files are replaced each time.
 #
 #   bash tools/upcast-tv/release.sh [owner/repo]
@@ -23,12 +23,12 @@ WORK=$(mktemp -d)
 trap 'rm -f "$WORK/upcast-tv.json"; rmdir "$WORK"' EXIT
 printf '{"versionCode": %s, "versionName": "%s"}\n' "$CODE" "$NAME" > "$WORK/upcast-tv.json"
 
-NOTES="The Upcast app for Android TV and Google TV, version $NAME. Install upcast-tv.apk; from then on the app finds its updates here."
+NOTES="Install upcast-tv.apk on an Android TV or Google TV. Updates come from here."
 if gh release view tv-app -R "$REPO" >/dev/null 2>&1; then
-  gh release edit tv-app -R "$REPO" --title "TV app $NAME" --notes "$NOTES"
+  gh release edit tv-app -R "$REPO" --title "Upcast $NAME for Android TV" --notes "$NOTES"
 else
-  gh release create tv-app -R "$REPO" --title "TV app $NAME" --notes "$NOTES"
+  gh release create tv-app -R "$REPO" --title "Upcast $NAME for Android TV" --notes "$NOTES"
 fi
 gh release upload tv-app -R "$REPO" --clobber "$APK"
 gh release upload tv-app -R "$REPO" --clobber "$WORK/upcast-tv.json"
-echo "TV app $NAME ($CODE) is on https://github.com/$REPO/releases/tag/tv-app"
+echo "Upcast $NAME ($CODE) for Android TV is on https://github.com/$REPO/releases/tag/tv-app"

@@ -27,7 +27,7 @@ still control it. It is not made or endorsed by the makers of Videostream.
   damaged download is flagged.
 - **Playback everywhere.**
   - A phone and browser web app at `/app/`.
-  - An Android TV app
+  - Upcast for Android TV and Google TV
     ([download](https://github.com/DigitalCyberSoft/upcast/releases/download/tv-app/upcast-tv.apk)).
   - Native casting to Chromecast and Google TV.
 - **Streaming that fits the device.** Plays the original file directly when the
@@ -41,7 +41,7 @@ still control it. It is not made or endorsed by the makers of Videostream.
 - **Subtitles and audio.** Embedded and side-car subtitles, OpenSubtitles
   search, per-series subtitle, audio track and volume boost that carry on to
   the next episode.
-- **Several servers, one library.** The TV app finds every Upcast server on the
+- **Several servers, one library.** On the TV, Upcast finds every server on the
   network and merges their libraries:
   - A file on two servers (same name and size) is one title.
   - It plays from whichever server answers.
@@ -68,7 +68,7 @@ UPCAST_PUBLISH_LAN=1 UPCAST_PROBE_RESPONDER=1 ./upcast-server
 - **Ports:**
   - TCP 5557: the web app, the API and the media.
   - TCP 5556: the legacy compatibility endpoint.
-  - UDP 5557: the discovery probe the TV app sends.
+  - UDP 5557: the probe a TV finds the server with.
 - **Web app:** `http://<server>:5557/app/`, on a phone or computer.
 - **Data:** the library, progress and settings live in `UPCAST_DATA_DIR`.
 
@@ -86,9 +86,9 @@ Configuration is by environment variable. The ones a home setup needs:
 | Variable | Default | Effect |
 |---|---|---|
 | `UPCAST_DATA_DIR` | `~/.upcast` | Where the database, art cache and logs live. |
-| `UPCAST_PUBLISH_LAN` | off | Let other devices on the LAN or tailnet use the web app and API. Media is always reachable, because a cast device pulls it. Needed for the TV app. |
-| `UPCAST_PROBE_RESPONDER` | off | Answer the TV app's discovery probe. |
-| `UPCAST_PROBE_NAME` | hostname | The name the TV app shows for this server. |
+| `UPCAST_PUBLISH_LAN` | off | Let other devices on the LAN or tailnet use the web app and API. Media is always reachable, because a cast device pulls it. Needed for Upcast on the TV. |
+| `UPCAST_PROBE_RESPONDER` | off | Let TVs find this server. |
+| `UPCAST_PROBE_NAME` | hostname | The name TVs show for this server. |
 | `UPCAST_WATCH_DOWNLOADS` | on | Add `~/Downloads` to the library on first run. `0` disables it. |
 | `UPCAST_ART_CAP` | `0` | `1` or more serves fetched posters; `0` uses video thumbnails only. |
 | `UPCAST_CAST_ABR` | on | Adaptive quality for casts. `0` sends one quality per device. |
@@ -144,7 +144,7 @@ firewall rule casting needs.
 
 ### Build stamps
 
-Stamp the version and commit time, so the TV app can tell which server is
+Stamp the version and commit time, so a TV can tell which server is
 newest:
 
 ```sh
@@ -171,7 +171,7 @@ go test ./internal/<package>/
 - With `UPCAST_DEV_ASSETS=<repo>`, edits to the TV interface and the web app
   take effect without rebuilding: `internal/keystone/receiver-patch.js`,
   `mock-receiver.html` and `internal/server/app/`.
-- The TV app is built with `tools/upcast-tv/build.sh` (see its
+- Upcast for Android TV is built with `tools/upcast-tv/build.sh` (see its
   [README](tools/upcast-tv/README.md)).
 
 ## License

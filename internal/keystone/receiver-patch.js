@@ -2428,7 +2428,7 @@
     { id: 'audlang', label: 'Audio language', hint: 'Played when a title has it. Original keeps the first track of the file. A track you pick while watching is remembered for that series. Left/right to change.', dyn: function () { return audLangLabel(); } },
     { id: 'maxres', label: 'Default quality', hint: 'Auto picks the best quality your connection can carry and adjusts as it changes. HD always plays the original; a resolution caps it. OK or left/right to change.', dyn: function () { return maxDefaultLabel(); } },
     { id: 'refresh', label: 'Refresh receiver', hint: 'Reload the latest patch from the server now.' },
-    { id: 'getapp', label: 'Get the latest app', hint: 'Show a QR + link to download and sideload the newest Upcast TV app.' },
+    { id: 'getapp', label: 'Get the latest app', hint: 'Show a QR + link to download and install the newest Upcast.' },
     { id: 'debug', label: 'Send debug to server', hint: 'Log this TV\'s player state + recent actions to the server (also shows a QR for your phone).' }
   ];
   // Switch server: the app (1.7+) reopens its server picker. Older apps have no way to do it from

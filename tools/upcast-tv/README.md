@@ -1,4 +1,4 @@
-# Upcast Android TV app (`io.dcs.upcast`)
+# Upcast for Android TV (`io.dcs.upcast`)
 
 A thin Android TV **WebView** that loads the Upcast receiver
 (`/mock-receiver?app=1&host=<name>`) from a server on the LAN. It is what
