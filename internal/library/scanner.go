@@ -542,11 +542,14 @@ func (s *FileScanner) updateFiles(dir string, found map[string]foundFile, record
 			if _, err := s.files.Insert(fileRecord(folderKey(dir), path, now)); err != nil {
 				return false, err
 			}
-			if from := s.takePendingRemoval(now); from != "" {
+			if from := s.takePendingRemoval(now); from != "" && from != path {
 				s.fileMoved.tell(fileMove{from, path})
-			} else {
-				s.fileAdded.tell(path)
+				continue
 			}
+			// Another file came under the name of one that is still held back as gone: said later,
+			// that would take the new one out of the library.
+			s.flushPendingRemovalsUnder(path)
+			s.fileAdded.tell(path)
 			continue
 		}
 		changed := now.mtimeMS != before.stat.mtimeMS || now.size != before.stat.size

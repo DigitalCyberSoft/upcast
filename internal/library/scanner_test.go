@@ -174,7 +174,11 @@ func (f *scannerFixture) scan() {
 // every tracked directory; ScanDirectory only walks new subdirectories).
 func (f *scannerFixture) rescanAll() {
 	f.t.Helper()
-	if err := f.library.ScanByPriority(""); err != nil {
+	err := f.library.ScanByPriority("")
+	for end := time.Now().Add(10 * time.Second); err == ErrBusy && time.Now().Before(end); err = f.library.ScanByPriority("") {
+		time.Sleep(5 * time.Millisecond) // the live watcher is reading a folder
+	}
+	if err != nil {
 		f.t.Fatal(err)
 	}
 	f.waitReady()
